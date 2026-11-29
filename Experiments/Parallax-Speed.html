@@ -5,25 +5,27 @@
 .capture-status{margin:0;font-size:16px;font-weight:550;line-height:1.35;color:#f5faf9}.capture-evidence,.capture-hint,.hud-interval{margin:9px 0 0;font-size:14px;line-height:1.45;color:#d1dcdf;font-variant-numeric:tabular-nums}.capture-hint{color:#b5c3c9}.hud-interval{color:#a4efda}.checks{display:flex;gap:8px;margin-top:13px;justify-content:center}.checks span{flex:1;min-width:0;font-size:12px;color:#b8c3c9;border-top:3px solid #ffffff24;padding-top:6px}.checks span[data-pass="true"]{border-color:#97e4d0;color:#b1f0df}.feedback[data-state="tentative"] .capture-status,.feedback[data-state="tentative"] .hud-interval{color:#f4d499}.feedback[data-state="blocked"] .capture-status,.feedback[data-state="error"] .capture-status{color:#f4d499}#speed[data-tentative="true"]{color:#f4d499}.feedback .button{margin-top:12px}.feedback[data-state="idle"] .checks{display:none}body:not(.active) .feedback{margin-top:16px}.active .hud{padding-top:max(7svh,42px)}
 @media(max-height:700px){.active .hud{padding-top:28px}.active .readout{font-size:90px}.active .unit{margin-top:7px}.feedback{margin-top:13px;padding:10px 14px}.capture-evidence,.capture-hint,.hud-interval{margin-top:6px}}
 .feedback[data-state="idle"]{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);margin:0}.feedback[data-state="idle"] .capture-evidence,.feedback[data-state="idle"] .capture-hint{display:none}
-#trackingOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;margin:0}.live-plot{margin-top:12px;text-align:left;border-top:1px solid #ffffff16;padding-top:10px}.live-plot p{margin:0;color:#cee4e4;font-size:12px;line-height:1.4}.live-plot #livePlotNote{color:#a9bdc4;font-size:12px}#liveEvidence{display:block;width:100%;height:84px;margin:5px 0}.feedback[data-state="idle"] .live-plot{display:none}
+.hud-readout{position:relative}.direction-arrow{position:absolute;inset:0;display:grid;place-items:center}.direction-arrow i{display:block;position:relative;width:54px;height:2px;background:#f1f8f7;border-radius:2px;box-shadow:0 1px 7px #0009}.direction-arrow i::after{content:"";position:absolute;right:1px;top:50%;width:12px;height:12px;border-top:2px solid #f1f8f7;border-right:2px solid #f1f8f7;transform:translateY(-50%) rotate(45deg)}.hud[data-direction-only="true"] #speed,.hud[data-direction-only="true"] #unit{visibility:hidden}
+#lineSpeedLegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;color:#e2eeef;font-size:12px}#lineSpeedLegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#lineSpeedLegend i{width:13px;height:3px;border-radius:2px;background:var(--line-color)}#trackingOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;margin:0}.live-plot{margin-top:12px;text-align:left;border-top:1px solid #ffffff16;padding-top:10px}.live-plot p{margin:0;color:#cee4e4;font-size:12px;line-height:1.4}.live-plot #livePlotNote{color:#a9bdc4;font-size:12px}#liveEvidence{display:block;width:100%;height:84px;margin:5px 0}.feedback[data-state="idle"] .live-plot{display:none}
 </style></head>
 <body>
 <div id="camera"><video id="video" autoplay muted playsinline disablepictureinpicture></video><canvas id="scene" hidden></canvas><div class="shade"></div><canvas id="trackingOverlay" aria-hidden="true"></canvas></div>
 <main id="view" aria-label="Camera speed view">
- <div class="hud"><div class="readout" id="speed" aria-live="off">—</div><div class="unit" id="unit">km/h</div>
+ <div class="hud" id="cameraHud"><div class="hud-readout"><div class="readout" id="speed" aria-live="off">—</div><div class="direction-arrow" id="directionArrow" role="img" aria-label="Locked direction of outside motion" hidden><i aria-hidden="true"></i></div></div><div class="unit" id="unit">km/h</div>
   <div id="feedback" class="feedback" data-state="idle">
    <p id="captureStatus" class="capture-status" role="status">Tap the camera to start</p>
    <p id="hudInterval" class="hud-interval" hidden></p>
    <div class="checks" aria-label="Current evidence checks">
     <span id="checkFeatures">Features</span><span id="checkMotion">Motion</span><span id="checkPlane">Ground fit</span><span id="checkSpeed">Speed</span>
    </div>
-   <div class="live-plot"><p id="livePlotLabel">Image motion · pixels/second</p><canvas id="liveEvidence" aria-label="Live image motion and spread, followed by conditional speed intervals when available"></canvas><p id="livePlotNote">Band: 10th–90th percentile across tracked features. Includes rotation; not travel speed.</p></div>
+   <div class="live-plot"><p id="livePlotLabel">Image motion · pixels/second</p><canvas id="liveEvidence" aria-label="Live image motion and spread, followed by conditional speed intervals when available"></canvas><p id="livePlotNote">Band: 10th–90th percentile across tracked features. Includes rotation; not travel speed.</p><div id="lineSpeedLegend" aria-label="Arrow colors by speed in pixels per second" hidden></div></div>
    <p id="captureEvidence" class="capture-evidence">Live tracking will appear here.</p>
    <p id="captureHint" class="capture-hint">Keep the road and fixed scenery in view.</p>
    <button id="retry" class="button" hidden>Restart camera</button>
   </div>
  </div>
  <button id="start" class="start glass" aria-label="Start camera and optional GPS benchmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h6l2-4h8l2 4h6v17H4Z"/><circle cx="16" cy="18" r="5"/></svg></button>
+ <label class="button glass" style="position:absolute;bottom:27px;left:26px;border-radius:26px;display:flex;gap:8px;align-items:center"><input id="windowMode" type="checkbox"> Train window</label>
  <span id="demoBadge" hidden>SYNTHETIC TEST</span>
  <button id="expand" class="float glass" aria-label="Open advanced analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
 </main>
@@ -36,6 +38,7 @@
   <div class="row"><span>Tracking</span><strong id="tracking">Not started</strong></div>
   <div class="row"><span>Scene geometry</span><strong id="geometry">Automatic hypotheses</strong></div>
   <div class="row"><span>Scale source</span><strong id="scale">Assumed height · broad</strong></div>
+  <div class="row" id="distanceRangeRow" hidden><span>Distance-based range</span><strong id="distanceRangeValue"></strong></div>
   <div class="row"><span>GPS <small>benchmark only</small></span><strong id="gpsValue">—</strong></div>
  </div>
  <div class="timeline-head"><span>Last 30 seconds</span><span class="legend"><i></i> Camera <b></b> GPS</span></div><canvas id="timeline" aria-label="Camera intervals and independent GPS speed"></canvas>
@@ -47,7 +50,8 @@
   <p>Intervals combine resampled feature fits with persistent scale, lens and model-error samples. They are an approximate conditional distribution, not a rigorously calibrated posterior or a 95% real-world coverage guarantee.</p>
   <label class="control"><span>GPS benchmark on camera start</span><input id="gpsToggle" type="checkbox"></label>
   <label class="control"><span>Units</span><select id="units"><option value="kmh">km/h</option><option value="mph">mph</option></select></label>
-  <label class="control"><span>Optional measured lens height <small>Metres above ground · leave blank for the prior</small></span><input id="height" type="number" min="0.2" max="6" step="0.01" placeholder="Auto prior" aria-label="Optional measured lens height in metres"></label><p class="small">An entered height uses an assumed 8% measurement uncertainty. Changing it restarts visual hypotheses. There is no mandatory calibration screen.</p>
+  <label class="control"><span>Assumed scenery distance <small>Train window · distance to stationary scenery on the middle-speed tracked line</small></span><select id="distanceBin"><option value="">Off</option><option value="2:5">2–5 m</option><option value="5:15">5–15 m</option><option value="15:50">15–50 m</option><option value="50:150">50–150 m</option></select></label>
+  <label class="control"><span>Optional measured lens height <small>Metres above the visible ground · required for a train-window ground estimate</small></span><input id="height" type="number" min="0.2" max="6" step="0.01" placeholder="Auto prior" aria-label="Optional measured lens height in metres"></label><p class="small">An entered height uses an assumed 8% measurement uncertainty. Changing it restarts visual hypotheses. There is no mandatory calibration screen.</p>
   <button id="flip" class="button">Switch camera</button>
  </div></details>
  <details><summary>Test & export <span>+</span></summary><div class="details-body">
@@ -198,20 +202,956 @@ class AutoEstimator{
 root.AutoEstimator=AutoEstimator;
 })(typeof self!=='undefined'?self:globalThis);
 
-let previous=null,engine=null,W=0,H=0;const T=ParallaxTracker,roi=[{x:.03,y:.03},{x:.97,y:.03},{x:.97,y:.97},{x:.03,y:.97}];
+let previous=null,engine=null,W=0,H=0,settings={},night=false,nightGain=1;
+let windowTracker=null;
+class WindowTracker {
+ constructor(w,h,height){
+  this.w=w;this.h=h;this.height=height;this.background=null;this.frames=[];this.groundHistory=[];
+  this.trainSpeed=null;this.speedCandidate=null;this.arrowTracks=[];this.motionWindows=[];this.bandFrames=[];this.lastScan=-Infinity;this.pooled=null;this.geometry=null;this.directionLock=null;this.directionVotes=[];this.headingWindow=[];this.stabilityLocked=false;this.pixelSpeed=null;this.opticalHistory=[];this.darkReference=null;
+  this.previousRaw=null;this.lastInput=null;this.shiftX=0;this.shiftY=0;
+  this.lowLight=null;
+ }
+ process(image,time){
+  const prior=this.lastInput;
+  this.lastInput=image.data;
+  // A fresh timestamp alone is not motion evidence. Skip repeated frames
+  // before adaptive gain or a changing background can create new tracks.
+  if(prior&&image.data.every((value,i)=>value===prior[i])){
+   const headingFresh=this.directionLock&&time-this.directionLock.time<.22;
+   return {directionLocked:Boolean(headingFresh),
+    reason:'Waiting for a new camera frame.'};
+  }
+  const {w,h}=this;
+  image=this.stabilize(this.prepareFrame(image,time));
+  const pixels=image.data;
+  const latest=this.frames.at(-1);
+  if(!this.background||!latest||time-latest.time>.28||time<=latest.time){
+   this.background=pixels.slice();this.frames=[{time,spots:[]}];this.groundHistory=[];this.arrowTracks=[];this.motionWindows=[];this.bandFrames=[];this.lastScan=-Infinity;this.pooled=null;this.geometry=null;this.directionLock=null;this.directionVotes=[];this.headingWindow=[];this.stabilityLocked=false;this.pixelSpeed=null;this.opticalHistory=[];this.darkReference=null;
+   return {reason:'Learning the fixed reflection. Hold the phone steady.'};
+  }
+
+  // Change relative to the persistent reflection. Correct a global lighting
+  // shift before thresholding so camera auto-exposure does not create tracks.
+  const background=this.background;
+  const differences=[];
+  for(let i=0;i<pixels.length;i+=29)differences.push(pixels[i]-background[i]);
+  const offset=G.q(differences,.5);
+  const noise=G.q(differences.map(d=>Math.abs(d-offset)),.65);
+  const threshold=Math.max(3.5,4*noise,2.2*this.lowLight.filteredNoise);
+  const residual=new Float32Array(pixels.length);
+  const innovation=(this.geometry||this.lowLight.mid<105)?new Float32Array(pixels.length):null;
+  let changed=0;
+  for(let i=w+1;i<pixels.length-w-1;i++){
+   const delta=pixels[i]-background[i]-offset;
+   if(Math.abs(delta)>Math.max(7,threshold))changed++;
+   if(innovation)innovation[i]=delta;
+   // Follow both bright streaks and dark exterior details.
+   if(Math.abs(delta)>threshold)residual[i]=delta;
+   const rate=Math.abs(delta)>threshold?.025:.16;
+   background[i]+=offset+rate*delta;
+  }
+  if(changed>pixels.length*.22){
+   this.background=pixels.slice();this.frames=[{time,spots:[]}];this.groundHistory=[];this.arrowTracks=[];this.motionWindows=[];this.bandFrames=[];this.lastScan=-Infinity;this.pooled=null;this.geometry=null;this.directionLock=null;this.directionVotes=[];this.headingWindow=[];this.stabilityLocked=false;this.pixelSpeed=null;this.opticalHistory=[];this.darkReference=null;
+   return {reason:'Most of the image changed at once. Hold the phone against the glass while tracking recovers.'};
+  }
+  const spots=this.spots(residual);
+  const tracks=this.lowLight.longBaselineOnly?[]:this.trajectories(spots,time);
+  this.frames=[...this.frames,{time,spots}].filter(frame=>time-frame.time<.25).slice(-6);
+  const patchTracks=this.bandMotion(image,time,innovation);
+  this.motionWindows=[...this.motionWindows,{time,tracks:[...tracks,...patchTracks]}]
+   .filter(frame=>time-frame.time<1.05);
+  if(time-this.lastScan>=.09){
+   this.pooled=this.poolMotion(time);
+   this.updateDirectionLock(this.pooled?.direction,time);
+   this.updateStabilityLock(time);
+   this.lastScan=time;
+  }
+  const pooled=this.pooled;
+  const directionLocked=Boolean(this.directionLock);
+  const counts={spots:spots.length,tracks:tracks.length+patchTracks.length,directionLocked,stabilityLocked:this.stabilityLocked};
+  if(!directionLocked){
+   this.arrowTracks=[];
+   return {...counts,reason:'Waiting for the same motion direction across several time slices.'};
+  }
+  const direction=this.directionLock;
+  const model=pooled?.model;
+  const aligned=model&&pooled.direction.x*direction.x+pooled.direction.y*direction.y>.96;
+  const ground=aligned&&(pooled.inherited?this.followGroundModel(model,this.lastScan):this.checkGroundModel(model,pooled.direction,this.lastScan));
+  const optical=pooled?.optical&&this.checkOpticalProfile(pooled.optical,this.lastScan);
+  if(!this.stabilityLocked){
+   this.pixelSpeed=null;
+   this.arrowTracks=[];
+   return {...counts,reason:'Direction is locked. Checking that the arrow stays steady.'};
+  }
+  const local=!ground&&!optical&&pooled?.local;
+  const darkCandidate=pooled?.dark;
+  const dark=!ground&&darkCandidate&&direction.x*darkCandidate.direction.x+direction.y*darkCandidate.direction.y>.96?darkCandidate:null;
+  const darkReferencePending=!ground&&!optical&&this.darkReference&&this.lowLight.mid<60&&!dark;
+  const lanes=ground?model.inliers:dark?[dark]:darkReferencePending?null:optical||(local?[local]:null);
+  if(!lanes){
+   this.arrowTracks=[];
+   return {...counts,reason:darkReferencePending?'Waiting for the same dark scenery band to reappear.':'Direction is steady. Waiting for repeatable pixel motion to show a speed.'};
+  }
+  const lines=lanes.flatMap(lane=>lane.group);
+  const regions=new Set(lines.map(({track})=>this.region(track.end))).size;
+  const speeds=lanes.map(lane=>lane.speed);
+  const low=Math.min(...speeds),high=Math.max(...speeds);
+  const {slope,intercept}=ground||{};
+  // Report speed at a fixed image row so the pixel readout does not jump
+  // when the closest visible object disappears.
+  const referenceDepth=(Math.abs(direction.y)*this.w+Math.abs(direction.x)*this.h)*.25;
+  const middle=[...lanes].sort((a,b)=>a.speed-b.speed)[Math.floor((lanes.length-1)/2)];
+  const flowSource=dark?'dark-band':ground?'ground':'band';
+  const flowDepth=dark?this.darkReference.depth:ground?referenceDepth:middle.depth;
+  const measuredFlow=dark?dark.speed:ground?Math.max(0,slope*referenceDepth+intercept):G.q(speeds,.5);
+  const flow=this.averagePixelSpeed(measuredFlow,this.lastScan,flowSource,flowDepth);
+  const groundMps=ground&&this.height>0?slope*this.height:null;
+  const observed=middle.group.map(p=>p.speed).filter(Number.isFinite);
+  const depthFlowLow=Math.min(middle.speed*.9,G.q(observed,.15)||middle.speed);
+  const depthFlowHigh=Math.max(middle.speed*1.1,G.q(observed,.85)||middle.speed);
+  return {...counts,inliers:lines.length,regions,
+   windowFlow:flow,flowSource,flowDepth,flowLow:Math.min(flow,low),flowHigh:Math.max(flow,high),
+   lineCount:lanes.length,slowLine:low,fastLine:high,groundSlope:slope,groundMps,depthFlowLow,depthFlowHigh,
+   preview:this.updateArrows(time,lanes,this.directionLock),
+   reason:groundMps?'Only lines that fit the steady sideways ground model are shown.':
+    ground?'Only lines that fit the speed gradient are shown. Enter the lens height above the visible ground for a travel-speed estimate.':
+    dark?'Pixel speed in a consistent band of moving exterior detail.':
+    local?'Pixel speed along one tracked line. Waiting for a ground fit to estimate train speed.':
+    'Stable pixel motion through the glass. Waiting for a ground fit to estimate train speed.'};
+ }
+ lanes(tracks,direction){
+  // Position across the lines is signed toward the bottom of the image.
+  const sign=direction.x<0?-1:1,nx=-direction.y*sign,ny=direction.x*sign;
+  const spacing=Math.max(5,Math.min(this.w,this.h)*.035);
+  const groups=new Map();
+  for(const track of tracks){
+   const depth=nx*(track.start.x+track.end.x-this.w)/2+ny*(track.start.y+track.end.y-this.h)/2;
+   const speed=track.vx*direction.x+track.vy*direction.y,key=Math.round(depth/spacing);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push({speed,depth,track});
+  }
+  return [...groups.values()].map(group=>({group,depth:G.q(group.map(p=>p.depth),.5),speed:G.q(group.map(p=>p.speed),.5)}));
+ }
+ groundModel(lanes,pooled=false){
+  const minimumSpan=Math.min(this.w,this.h)*.16;
+  if(lanes.length<3)return null;
+  const ordered=[...lanes].sort((a,b)=>a.depth-b.depth);
+  const select=(slope,intercept)=>ordered.filter(lane=>{
+   const predicted=slope*lane.depth+intercept;
+   return predicted>0&&Math.abs(lane.speed-predicted)<=Math.max(10,predicted*.10);
+  });
+  const coverage=inliers=>{
+   if(inliers.length<Math.max(pooled?4:3,Math.ceil(lanes.length*(pooled?.50:.55))))return 0;
+   const near=inliers.at(-1),far=inliers[0],span=near.depth-far.depth;
+   if(span<minimumSpan||near.speed<far.speed*1.2)return 0;
+   return inliers.some(l=>l.depth-far.depth>span*.2&&near.depth-l.depth>span*.2)?span:0;
+  };
+  let best=null;
+  // For steady lateral translation, ground speed in pixels is affine in
+  // distance below the projected horizon. Try every spaced pair, then
+  // require independent lines in between to agree with the same slope.
+  for(let i=0;i<ordered.length-2;i++)for(let j=i+2;j<ordered.length;j++){
+   const a=ordered[i],b=ordered[j],span=b.depth-a.depth,slope=(b.speed-a.speed)/span;
+   if(span<minimumSpan||!(slope>0))continue;
+   const intercept=a.speed-slope*a.depth;
+   const inliers=select(slope,intercept),covered=coverage(inliers);
+   if(!covered)continue;
+   const error=G.q(inliers.map(l=>Math.abs(l.speed-(slope*l.depth+intercept))/Math.max(10,l.speed)),.5);
+   const score=inliers.length+Math.min(.5,covered/this.h*.5)-error;
+   if(!best||score>best.score)best={inliers,score};
+  }
+  if(!best)return null;
+  // Refit using all agreeing lines, giving every line equal weight.
+  const meanDepth=best.inliers.reduce((sum,l)=>sum+l.depth,0)/best.inliers.length;
+  const meanSpeed=best.inliers.reduce((sum,l)=>sum+l.speed,0)/best.inliers.length;
+  const slope=best.inliers.reduce((sum,l)=>sum+(l.depth-meanDepth)*(l.speed-meanSpeed),0)/
+   best.inliers.reduce((sum,l)=>sum+(l.depth-meanDepth)**2,0);
+  const intercept=meanSpeed-slope*meanDepth,inliers=select(slope,intercept);
+  return slope>0&&coverage(inliers)?{slope,intercept,inliers,score:best.score}:null;
+ }
+ repeatedLanes(pool,direction,time){
+  const tracks=pool.filter(p=>time-p.time<.9&&(p.vx*direction.x+p.vy*direction.y)/p.speed>.96);
+  const candidates=[];
+  for(const lane of this.lanes(tracks,direction)){
+   const byTime=new Map();
+   for(const observation of lane.group){
+    const stamp=Math.floor(observation.track.time/.13);
+    if(!byTime.has(stamp))byTime.set(stamp,[]);
+    byTime.get(stamp).push(observation.speed);
+   }
+   const speeds=[...byTime.values()].map(group=>G.q(group,.5));
+   if(speeds.length<3)continue;
+   const speed=G.q(speeds,.5),margin=Math.max(10,speed*.22);
+   const group=lane.group.filter(p=>Math.abs(p.speed-speed)<=margin);
+   const stamps=new Set(group.map(p=>Math.floor(p.track.time/.13)));
+   if(stamps.size<3||Math.max(...stamps)-Math.min(...stamps)<3||
+    time-Math.max(...group.map(p=>p.track.time))>.34)continue;
+   candidates.push({speed,depth:lane.depth,group});
+  }
+  return candidates;
+ }
+ opticalProfile(candidates){
+  candidates.sort((a,b)=>a.depth-b.depth);
+  const gap=Math.max(9,Math.min(this.w,this.h)*.055);
+  let best=null;
+  for(let i=0;i<candidates.length-2;i++)for(let j=i+2;j<candidates.length;j++){
+   const a=candidates[i],b=candidates[j],span=b.depth-a.depth;
+   if(span<gap*2||b.speed-a.speed<Math.max(7,a.speed*.13))continue;
+   const slope=(b.speed-a.speed)/span;
+   const inliers=[a];
+   for(const lane of candidates.slice(i+1,j)){
+    if(lane.depth-inliers.at(-1).depth<gap||b.depth-lane.depth<gap)continue;
+    const prediction=a.speed+(lane.depth-a.depth)*slope;
+    if(lane.speed<inliers.at(-1).speed||lane.speed>b.speed||
+     Math.abs(lane.speed-prediction)>Math.max(10,prediction*.18))continue;
+    inliers.push(lane);
+   }
+   if(inliers.length<2)continue;
+   inliers.push(b);
+   const score=inliers.length+Math.min(span/this.h,.9);
+   if(!best||score>best.score)best={inliers,score};
+  }
+  return best?.inliers;
+ }
+ checkOpticalProfile(lanes,time){
+  const last=this.opticalHistory.at(-1);
+  if(last?.time!==time){
+   const compatible=prior=>lanes.filter(lane=>prior.lanes.some(other=>
+    Math.abs(lane.depth-other.depth)<Math.max(10,this.h*.05)&&
+    Math.abs(lane.speed-other.speed)<Math.max(12,lane.speed*.22))).length>=3;
+   this.opticalHistory=[...this.opticalHistory.filter(p=>time-p.time<.48&&compatible(p)),{lanes,time}].slice(-5);
+  }
+  if(this.opticalHistory.length<3||time-this.opticalHistory[0].time<.17)return null;
+  return lanes;
+ }
+ checkGroundModel(model,direction,time){
+  const horizon=-model.intercept/model.slope;
+  if(this.geometry&&time-this.geometry.time>2.2)this.geometry=null;
+  if(this.geometry){
+   const previous=this.geometry;
+   if(direction.x*previous.direction.x+direction.y*previous.direction.y<.97||
+    Math.abs(horizon-previous.horizon)>this.h*.09)return null;
+   const weight=1-Math.exp(-(time-previous.time)/.65);
+   previous.horizon+=(horizon-previous.horizon)*weight;
+   previous.time=time;
+  }
+  const last=this.groundHistory.at(-1);
+  if(last?.time!==time){
+   this.groundHistory=[...this.groundHistory.filter(f=>time-f.time<.55&&
+    f.direction.x*direction.x+f.direction.y*direction.y>.97&&
+    Math.abs(f.horizon-horizon)<this.h*.09&&Math.abs(f.slope/model.slope-1)<.28),
+    {slope:model.slope,horizon,direction,time}].slice(-6);
+  }
+  if(this.groundHistory.length<3)return null;
+  if(!this.geometry)this.geometry={direction,horizon:G.q(this.groundHistory.map(f=>f.horizon),.5),time};
+  const slope=G.q(this.groundHistory.map(f=>f.slope),.5);
+  this.geometry.slope=slope;
+  return {slope,intercept:-slope*this.geometry.horizon};
+ }
+ updateDirectionLock(direction,time){
+  if(this.directionLock&&time-this.directionLock.time>.42){
+   this.directionLock=null;this.directionVotes=[];this.headingWindow=[];this.stabilityLocked=false;this.pixelSpeed=null;this.opticalHistory=[];this.darkReference=null;this.groundHistory=[];this.geometry=null;
+  }
+  if(!direction)return;
+  if(this.directionLock){
+   const fixed=this.directionLock;
+   if(fixed.x*direction.x+fixed.y*direction.y<.95)return;
+   const weight=1-Math.exp(-(time-fixed.time)/.45);
+   const x=fixed.x+(direction.x-fixed.x)*weight,y=fixed.y+(direction.y-fixed.y)*weight;
+   const norm=Math.hypot(x,y);
+   this.directionLock={x:x/norm,y:y/norm,time};
+   return;
+  }
+  this.directionVotes=[...this.directionVotes.filter(v=>time-v.time<.42&&
+   v.x*direction.x+v.y*direction.y>.96),{...direction,time}];
+  if(this.directionVotes.length<3||time-this.directionVotes[0].time<.17)return;
+  const x=G.q(this.directionVotes.map(v=>v.x),.5),y=G.q(this.directionVotes.map(v=>v.y),.5);
+  const norm=Math.hypot(x,y);
+  this.directionLock={x:x/norm,y:y/norm,time};
+ }
+ averagePixelSpeed(measured,time,source,depth){
+  const estimate=this.pixelSpeed;
+  if(!estimate||time-estimate.time>.55||estimate.source!==source||
+   (source!=='ground'&&Math.abs(estimate.depth-depth)>this.h*.08)){
+   this.pixelSpeed={value:measured,time,source,depth,samples:[{value:measured,time}]};
+   return measured;
+  }
+  if(time===estimate.time)return estimate.value;
+  estimate.samples=[...estimate.samples.filter(sample=>time-sample.time<=.55),{value:measured,time}];
+  const median=G.q(estimate.samples.map(sample=>sample.value),.5);
+  const weight=1-Math.exp(-(time-estimate.time)/.50);
+  estimate.value+=(median-estimate.value)*weight;
+  estimate.time=time;
+  return estimate.value;
+ }
+ updateStabilityLock(time){
+  const heading=this.directionLock;
+  if(!heading||time-heading.time>.22){
+   this.headingWindow=[];this.stabilityLocked=false;
+   return;
+  }
+  this.headingWindow=this.headingWindow.filter(sample=>time-sample.time<=.52);
+  if(this.headingWindow.at(-1)?.time!==heading.time)this.headingWindow.push(heading);
+  const first=this.headingWindow[0];
+  const degrees=this.stabilityLocked?11:6;
+  // Dot products measure angular drift without a wraparound at +/-180°.
+  const tolerance=Math.cos(degrees*Math.PI/180);
+  this.stabilityLocked=this.headingWindow.length>=4&&heading.time-first.time>=.34&&
+   this.headingWindow.every(sample=>sample.x*heading.x+sample.y*heading.y>=tolerance);
+ }
+ region(point){
+  return Math.floor(point.x/this.w*4)+4*Math.floor(point.y/this.h*4);
+ }
+ poolMotion(time){
+  // One contribution per region, direction and time slice. A dense patch
+  // of reflections cannot win by producing more points in one frame.
+  const bins=new Map();
+  for(const frame of this.motionWindows)for(const track of frame.tracks){
+   const angle=Math.atan2(track.vy,track.vx);
+   const sector=Math.round(angle/(Math.PI/6));
+   const x=Math.floor(track.end.x/this.w*6),y=Math.floor(track.end.y/this.h*14);
+   const interval=Math.floor(frame.time/.13);
+   const key=[x,y,sector,interval,track.darkBand?1:0].join(',');
+   const entry={...track,time:frame.time};
+   if(!bins.has(key))bins.set(key,[]);
+   bins.get(key).push(entry);
+  }
+  const votes=[...bins.values()].map(group=>{
+   group.sort((a,b)=>a.speed-b.speed);
+   return group[Math.floor(group.length/2)];
+  });
+  // Difference patches can identify a reliable optical band, while a
+  // ground fit needs independent evidence across several depths.
+  const pool=votes.filter(p=>!p.darkBand);
+  const changes=votes.filter(p=>p.darkBand);
+  let best=null,heading=null,alignedHeading=null;
+  const candidates=[];
+  for(const sign of [-1,1])for(const angle of [-.52,-.35,-.17,0,.17,.35,.52]){
+   const axis={x:sign*Math.cos(angle),y:sign*Math.sin(angle)};
+   const coherent=pool.filter(p=>(p.vx*axis.x+p.vy*axis.y)/p.speed>.96);
+   if(coherent.length>=7)candidates.push({axis,coherent});
+  }
+  candidates.sort((a,b)=>b.coherent.length-a.coherent.length);
+  for(const {axis,coherent} of candidates.slice(0,5)){
+   const recent=coherent.filter(track=>time-track.time<.45);
+   const timeVotes=new Set(recent.map(track=>Math.floor(track.time/.13)));
+   if(recent.length>=5&&timeVotes.size>=3&&time-Math.max(...recent.map(track=>track.time))<.20){
+    const agreement=recent.length+Math.min(timeVotes.size,4)*2-
+     15*G.q(recent.map(track=>Math.abs(track.vx*axis.y-track.vy*axis.x)/track.speed),.5);
+    const option={direction:axis,score:agreement};
+    if(!heading||agreement>heading.score)heading=option;
+    const locked=this.directionLock;
+    if(locked&&axis.x*locked.x+axis.y*locked.y>.96&&
+     (!alignedHeading||agreement>alignedHeading.score))alignedHeading=option;
+   }
+   const model=this.groundModel(this.lanes(coherent,axis),true);
+   if(model&&Math.abs(model.intercept/model.slope)>.45*(Math.abs(axis.y)*this.w+Math.abs(axis.x)*this.h))continue;
+   if(!model)continue;
+   const votes=model.inliers.flatMap(lane=>lane.group);
+   const stamps=[...new Set(votes.map(v=>Math.floor(v.track.time/.13)))];
+   if(stamps.length<4||Math.max(...stamps)-Math.min(...stamps)<3||
+    time-Math.max(...votes.map(v=>v.track.time))>.20)continue;
+   const angleError=G.q(votes.map(({track})=>Math.abs(track.vx*axis.y-track.vy*axis.x)/track.speed),.5);
+   const score=model.score+Math.min(stamps.length,7)*.1-angleError*4;
+   if(!best||score>best.score)best={direction:axis,model,score};
+  }
+  if(alignedHeading){
+   heading=alignedHeading;
+   if(best&&best.direction.x*heading.direction.x+best.direction.y*heading.direction.y<.96)best=null;
+  }
+  const repeated=this.directionLock?this.repeatedLanes(pool,this.directionLock,time):[];
+  const dark=this.lowLight.mid<60?this.selectDarkReference(changes,time):null;
+  const optical=this.opticalProfile(repeated);
+  // One line can report local pixel speed after sustained observations.
+  // It cannot supply a ground fit or a travel-speed estimate.
+  let local=null,localScore=0;
+  for(const lane of repeated){
+   const stamps=[...new Set(lane.group.map(p=>Math.floor(p.track.time/.13)))];
+   const freshest=Math.max(...lane.group.map(p=>p.track.time));
+   const span=freshest-Math.min(...lane.group.map(p=>p.track.time));
+   if(stamps.length<5||span<.62||time-freshest>.22)continue;
+   // A fast local match needs independent support in separated bands.
+   // This filters repeated features on passing cars and reflections.
+   if(lane.speed>1000){
+    const gap=Math.min(this.h,this.w)*.09;
+    const agreeing=repeated.filter(other=>Math.abs(other.speed-lane.speed)<lane.speed*.16&&
+     Math.max(...other.group.map(p=>p.track.time))>time-.18);
+    const separated=[];
+    for(const other of agreeing){
+     if(separated.every(prior=>Math.abs(prior.depth-other.depth)>gap))separated.push(other);
+    }
+    if(separated.length<3)continue;
+   }
+   const existing=this.arrowTracks.some(arrow=>Math.abs(arrow.depth-lane.depth)<8);
+   const score=stamps.length+span+(existing?1:0);
+   if(score>localScore){local=lane;localScore=score;}
+  }
+  if(best&&(!this.geometry||time-this.geometry.time>2.2||
+   (best.direction.x*this.geometry.direction.x+best.direction.y*this.geometry.direction.y>.97&&
+    Math.abs(-best.model.intercept/best.model.slope-this.geometry.horizon)<this.h*.09)))return {...best,optical,local,dark};
+  const inherited=this.followGeometry(pool,time);
+  if(inherited)return {...inherited,optical,local,dark};
+  const compatible=dark&&(!alignedHeading||dark.direction.x*alignedHeading.direction.x+
+   dark.direction.y*alignedHeading.direction.y>.96);
+  return {...(compatible?{direction:dark.direction}:heading),optical,local,dark};
+ }
+ selectDarkReference(changes,time){
+  if(this.darkReference&&time-this.darkReference.time>1.55)this.darkReference=null;
+  const anchor=this.darkReference;
+  const axes=anchor?[anchor.direction]:[-1,1].map(x=>({x,y:0}));
+  let best=null;
+  for(const direction of axes){
+   const tracks=changes.filter(p=>time-p.time<.88&&(p.vx*direction.x+p.vy*direction.y)/p.speed>.96);
+   const lanes=this.lanes(tracks,direction);
+   for(const lane of lanes){
+    if(anchor&&Math.abs(lane.depth-anchor.depth)>this.h*.038)continue;
+    const nearby=lanes.filter(other=>Math.abs(other.depth-lane.depth)<this.h*.029&&
+     Math.abs(other.speed-lane.speed)<Math.max(75,lane.speed*.16));
+    const group=nearby.flatMap(other=>other.group);
+    const stamps=new Map();
+    for(const observation of group){
+     const stamp=Math.floor(observation.track.time/.13);
+     if(!stamps.has(stamp))stamps.set(stamp,[]);
+     stamps.get(stamp).push(observation.speed);
+    }
+    const times=group.map(p=>p.track.time),last=Math.max(...times);
+    if(stamps.size<(anchor?3:4)||last-Math.min(...times)<(anchor?.23:.48)||time-last>.30||
+     new Set(group.map(p=>Math.floor(p.track.end.x/this.w*6))).size<2)continue;
+    const values=[...stamps.values()].map(speeds=>G.q(speeds,.5));
+    const speed=G.q(values,.5),spread=G.q(values,.85)-G.q(values,.15);
+    if(spread>Math.max(60,speed*.22)||
+     (anchor&&Math.abs(speed-anchor.speed)>Math.max(90,anchor.speed*.32)))continue;
+    const continuity=anchor?Math.abs(speed-anchor.speed)/Math.max(100,anchor.speed):0;
+    const score=stamps.size+Math.min(group.length,18)*.04-spread/Math.max(100,speed)-2*continuity;
+    if(!best||score>best.score)best={depth:lane.depth,speed,group,score,direction};
+   }
+  }
+  if(best){
+   const weight=anchor?1-Math.exp(-(time-anchor.time)/.65):1;
+   const speed=anchor?anchor.speed+(best.speed-anchor.speed)*weight:best.speed;
+   this.darkReference={depth:anchor?.depth??best.depth,direction:best.direction,time,speed};
+  }
+  return best;
+ }
+ followGeometry(pool,time){
+  const fixed=this.geometry;
+  if(!fixed||time-fixed.time>2.2)return null;
+  const direction=fixed.direction;
+  const current=pool.filter(track=>time-track.time<.31&&
+   (track.vx*direction.x+track.vy*direction.y)/track.speed>.97);
+  const laneVotes=this.lanes(current,direction).filter(lane=>
+   lane.depth-fixed.horizon>Math.min(this.w,this.h)*.095);
+  const estimates=laneVotes.map(lane=>({lane,slope:lane.speed/(lane.depth-fixed.horizon)}))
+   .filter(c=>Math.abs(c.slope/fixed.slope-1)<.24);
+  if(estimates.length<2)return null;
+  const slope=G.q(estimates.map(c=>c.slope),.5);
+  const inliers=estimates.filter(c=>Math.abs(c.slope/slope-1)<.14).map(c=>c.lane);
+  const depths=inliers.map(lane=>lane.depth),span=Math.max(...depths)-Math.min(...depths);
+  if(inliers.length<2||span<Math.min(this.w,this.h)*.11||
+   new Set(inliers.flatMap(l=>l.group.map(v=>Math.floor(v.track.time/.13)))).size<2)return null;
+  return {direction,model:{slope,intercept:-slope*fixed.horizon,inliers},inherited:true};
+ }
+ followGroundModel(model,time){
+  const fixed=this.geometry;
+  const weight=1-Math.exp(-(time-fixed.time)/.40);
+  fixed.slope+=(model.slope-fixed.slope)*weight;
+  fixed.time=time;
+  return {slope:fixed.slope,intercept:-fixed.slope*fixed.horizon};
+ }
+ prepareFrame(image,time){
+  const {w,h,data}=image,samples=[],grain=[];
+  for(let y=3;y<h-3;y+=9)for(let x=3+(y%7);x<w-3;x+=9){
+   const i=y*w+x,value=data[i];
+   samples.push(value);
+   // A cross Laplacian responds to uncorrelated grain much more than a
+   // smooth gradient. The median limits contamination from scene edges.
+   if(value<64)grain.push(Math.abs(4*value-data[i-1]-data[i+1]-data[i-w]-data[i+w]));
+  }
+  const mid=G.q(samples,.55)||0;
+  const strength=Math.max(0,Math.min(1,(30-mid)/22));
+  const noise=Math.max(.45,(G.q(grain,.50)||0)/3);
+  const targetGain=strength*Math.min(19,150/(mid+5));
+  const old=this.lowLight;
+  const weight=old&&time>old.time&&time-old.time<.28?1-Math.exp(-(time-old.time)/.60):1;
+  const gain=old?old.gain+(targetGain-old.gain)*weight:targetGain;
+  const denoise=old?old.denoise+(strength-old.denoise)*weight:strength;
+  const bright=G.q(samples,.95)||0,shadow=G.q(samples,.20)||0;
+  const longBaselineOnly=bright<25&&noise>Math.max(.75,(bright-shadow)*.085);
+  this.lowLight={time,mid,gain,denoise,filteredNoise:0,longBaselineOnly};
+  if(gain<.08&&denoise<.03)return image;
+
+  // Denoise within each frame so a moving streak keeps its true position.
+  // Give the most weight to neighbours along a continuous edge.
+  const output=data.slice(),range=Math.max(2,noise*3.3),logScale=Math.log1p(gain);
+  const tone=new Float32Array(256);
+  for(let i=0;i<tone.length;i++)tone[i]=gain>.001?255*Math.log1p(gain*i/255)/logScale:i;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+   const i=y*w+x,value=data[i],left=data[i-1],right=data[i+1],up=data[i-w],down=data[i+w];
+   const acrossX=1/(1+(Math.abs(left-right)/range)**2);
+   const acrossY=1/(1+(Math.abs(up-down)/range)**2);
+   const smoothed=(value*2+(left+right)*acrossX+(up+down)*acrossY)/(2+2*acrossX+2*acrossY);
+   const blend=denoise*(.62+.25*Math.max(acrossX,acrossY));
+   const v=value+(smoothed-value)*blend,lo=Math.floor(v);
+   output[i]=tone[lo]+(tone[Math.min(255,lo+1)]-tone[lo])*(v-lo);
+  }
+  const remaining=[];
+  for(let y=3;y<h-3;y+=11)for(let x=4+(y%5);x<w-3;x+=11){
+   const i=y*w+x;
+   if(data[i]<64)remaining.push(Math.abs(4*output[i]-output[i-1]-output[i+1]-output[i-w]-output[i+w]));
+  }
+  this.lowLight.filteredNoise=(G.q(remaining,.50)||0)/3;
+  return {w,h,data:output};
+ }
+ stabilize(image){
+  const {w,h,data}=image,older=this.previousRaw;
+  this.previousRaw=data;
+  if(!older)return image;
+  const votes=new Map();
+  let textured=0;
+  for(let row=0;row<4;row++)for(let col=0;col<5;col++){
+   const left=Math.max(5,Math.floor(col*w/5)),right=Math.min(w-5,Math.floor((col+1)*w/5));
+   const top=Math.max(5,Math.floor(row*h/4)),bottom=Math.min(h-5,Math.floor((row+1)*h/4));
+   const samples=[];
+   for(let y=top;y<bottom;y+=7)for(let x=left;x<right;x+=7){
+    const i=y*w+x,horizontal=data[i+1]-data[i-1],vertical=data[i+w]-data[i-w];
+    if(Math.abs(horizontal)+Math.abs(vertical)>16)samples.push([i,horizontal,vertical]);
+   }
+   if(samples.length<6)continue;
+   textured++;
+   let best=Infinity,zero=Infinity,bestX=0,bestY=0;
+   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+    const offset=dy*w+dx;
+    let error=0;
+    for(const [i,hx,hy] of samples){
+     const j=i-offset;
+     error+=Math.min(35,Math.abs(hx-older[j+1]+older[j-1])+Math.abs(hy-older[j+w]+older[j-w]));
+    }
+    if(!dx&&!dy)zero=error;
+    if(error<best){best=error;bestX=dx;bestY=dy;}
+   }
+   if((!bestX&&!bestY)||best>=.74*zero)continue;
+   const key=bestX+2+(bestY+2)*5;
+   if(!votes.has(key))votes.set(key,{x:bestX,y:bestY,count:0,regions:new Set()});
+   const vote=votes.get(key);vote.count++;vote.regions.add((row>=2?2:0)+(col>=2?1:0));
+  }
+  for(const vote of votes.values()){
+   if(vote.count>=Math.max(5,textured*.65)&&vote.regions.size>=3){
+    this.shiftX+=vote.x;this.shiftY+=vote.y;
+    break;
+   }
+  }
+  if(Math.abs(this.shiftX)>10||Math.abs(this.shiftY)>10){
+   // A changed camera framing starts a new scene coordinate system.
+   this.shiftX=0;this.shiftY=0;this.background=null;
+  }
+  if(!this.shiftX&&!this.shiftY)return image;
+  const aligned=new Float32Array(data.length);
+  for(let y=0;y<h;y++){
+   const row=Math.max(0,Math.min(h-1,y+this.shiftY))*w;
+   for(let x=0;x<w;x++)aligned[y*w+x]=data[row+Math.max(0,Math.min(w-1,x+this.shiftX))];
+  }
+  return {w,h,data:aligned};
+ }
+ bandFeatures(image,stride){
+  const w=Math.floor(image.w/stride),h=Math.floor(image.h/stride),data=new Float32Array(w*h);
+  const pixels=image.data;
+  if(stride===2){
+   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const i=y*2*image.w+x*2;
+    const edge=pixels[i+2]+pixels[i+2+image.w]-pixels[i-2]-pixels[i-2+image.w];
+    data[y*w+x]=Math.max(-55,Math.min(55,edge));
+   }
+   return {data,w,h,stride};
+  }
+  const average=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let sum=0;
+   for(let v=0;v<stride;v++){
+    const start=(y*stride+v)*image.w+x*stride;
+    for(let u=0;u<stride;u++)sum+=pixels[start+u];
+   }
+   average[y*w+x]=sum/(stride*stride);
+  }
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+   const i=y*w+x;
+   data[i]=Math.max(-55,Math.min(55,2*(average[i+1]-average[i-1])));
+  }
+  return {data,w,h,stride};
+ }
+ bandMotion(image,time,innovation){
+  const fine=this.bandFeatures(image,2),coarse=this.bandFeatures(image,4);
+  const outside=innovation?this.bandFeatures({w:image.w,h:image.h,data:innovation},4):null;
+  const previous=this.bandFrames.at(-1);
+  const deltaTime=previous?time-previous.time:0;
+  const difference=previous&&this.lowLight.mid<60&&deltaTime>=.016&&deltaTime<.075?
+   {...coarse,data:coarse.data.map((value,i)=>value-previous.coarse.data[i])}:null;
+  const short=this.bandFrames.findLast(frame=>time-frame.time>=.022&&time-frame.time<.09);
+  const recent=this.bandFrames.find(frame=>time-frame.time>.035&&time-frame.time<.105);
+  const distant=this.bandFrames.find(frame=>time-frame.time>.26&&time-frame.time<.42);
+  const guidedFrames=outside?this.bandFrames.filter(frame=>frame.outside&&time-frame.time>=.022&&time-frame.time<.22):[];
+  this.bandFrames=[...this.bandFrames.filter(frame=>time-frame.time<.42),{time,fine,coarse,outside,difference,deltaTime}];
+
+  // A long baseline brings slow motion above sensor noise. A short one
+  // at coarser resolution keeps fast scenery inside the search window.
+  const severe=this.lowLight.longBaselineOnly;
+  const fineFrames=severe?[distant]:[recent,distant];
+  const fineTracks=fineFrames.filter(Boolean).flatMap(frame=>this.correlateBands(fine,frame.fine,time-frame.time));
+  const coarseFrame=severe?distant:short;
+  if(!coarseFrame)return fineTracks;
+  const coarseTracks=this.correlateBands(coarse,coarseFrame.coarse,time-coarseFrame.time);
+  // Give a coarse match a vote only if other patches see the same
+  // displacement. One coincidental match to a reflection cannot steer it.
+  const agreed=coarseTracks.filter(track=>{
+   if(!severe&&track.speed<900)return false;
+   const matching=coarseTracks.filter(other=>
+    Math.hypot(other.vx-track.vx,other.vy-track.vy)<Math.max(45,track.speed*.16));
+   return matching.length>=3&&new Set(matching.map(other=>this.region(other.end))).size>=2;
+  });
+  const guided=this.guidedMotion(outside,guidedFrames,time);
+  const intermittent=difference&&previous.difference&&Math.abs(deltaTime/previous.deltaTime-1)<.32?
+   this.darkBandMotion(difference,previous.difference,deltaTime):[];
+  const anchor=this.darkReference;
+  const nearAnchor=p=>Math.abs(p.end.y-this.h/2-anchor.depth)<this.h*.066&&
+   p.vx*anchor.direction.x>0&&Math.abs(p.speed-anchor.speed)<Math.max(110,anchor.speed*.25);
+  const pair=anchor&&difference&&intermittent.filter(nearAnchor).length<3?
+   this.bandFrames.findLast(frame=>frame.difference&&time-frame.time>deltaTime*1.65&&
+    time-frame.time<deltaTime*2.35&&Math.abs(deltaTime/frame.deltaTime-1)<.32):null;
+  const longer=pair?this.darkBandMotion(difference,pair.difference,time-pair.time).filter(nearAnchor):[];
+  return [...fineTracks,...agreed,...guided,...intermittent,...longer];
+ }
+ darkBandMotion(difference,previous,dt){
+  // Find translating patches in the difference of successive frames.
+  // Stationary reflected detail cancels even when it is brighter than
+  // the exterior, while moving highlights retain their spatial pattern.
+  const matches=this.correlateBands(difference,previous,dt,null,'difference');
+  const supported=matches.filter(p=>matches.some(q=>q!==p&&
+   Math.abs(q.end.y-p.end.y)<this.h*.09&&Math.abs(q.end.x-p.end.x)>=12&&
+   Math.hypot(p.vx-q.vx,p.vy-q.vy)<Math.max(65,p.speed*.16)));
+  return this.groupPatchMotion(supported,dt).map(track=>({...track,darkBand:true}));
+ }
+ guidedMotion(features,frames,time){
+  if(frames.length<2)return [];
+  const geometry=this.geometry&&time-this.geometry.time<2.2?this.geometry:null;
+  // Use a shorter second interval when exterior features are moving fast.
+  const recent=frames.filter(frame=>time-frame.time<.105);
+  const pairs=[recent,frames.filter(frame=>time-frame.time>=.055)];
+  for(const pair of pairs){
+   if(pair.length<2)continue;
+   const short=pair.at(-1),long=pair[0];
+   const current=this.correlateBands(features,short.outside,time-short.time,geometry,'background');
+   const other=this.correlateBands(features,long.outside,time-long.time,geometry,'background');
+   const lookup=new Map(other.map(p=>[p.end.y*this.w+p.end.x,p]));
+   const verified=[];
+   for(const p of current){
+    const q=lookup.get(p.end.y*this.w+p.end.x);
+    if(!q||Math.hypot(p.vx-q.vx,p.vy-q.vy)>=Math.max(65,p.speed*.19))continue;
+    // A longer displacement contributes more because pixel rounding is
+    // proportionally smaller over the longer interval.
+    const recent=time-short.time,older=time-long.time;
+    const vx=(p.vx*recent+q.vx*older)/(recent+older),vy=(p.vy*recent+q.vy*older)/(recent+older);
+    verified.push({...p,vx,vy,speed:Math.hypot(vx,vy)});
+   }
+   if(verified.length>=3)return this.groupPatchMotion(verified,time-short.time);
+  }
+  return [];
+ }
+ groupPatchMotion(patches,dt){
+  const groups=[];
+  for(const patch of patches){
+   const group=groups.find(({seed:p})=>
+    Math.abs(p.end.y-patch.end.y)<this.h/16&&Math.abs(p.end.x-patch.end.x)<this.w/5&&
+    Math.hypot(p.vx-patch.vx,p.vy-patch.vy)<Math.max(55,p.speed*.16));
+   if(group)group.patches.push(patch);
+   else groups.push({seed:patch,patches:[patch]});
+  }
+  return groups.map(({patches})=>{
+   const middle=key=>G.q(patches.map(key),.5);
+   const end={x:middle(p=>p.end.x),y:middle(p=>p.end.y)},vx=middle(p=>p.vx),vy=middle(p=>p.vy);
+   const start={x:end.x-vx*dt,y:end.y-vy*dt};
+   return {start,end,vx,vy,speed:Math.hypot(vx,vy)};
+  });
+ }
+ correlateBands(features,reference,dt,geometry=null,kind='raw'){
+  const temporal=kind==='difference',backgroundRemoved=kind!=='raw';
+  const {data:band,w,h,stride}=features,previous=reference.data;
+  const coarse=stride===4,tracks=[],radius=coarse?4:5;
+  const maxShift=Math.min(36,Math.floor(w*(temporal?.66:coarse?.46:.35)),coarse?36:Math.ceil(dt*w*3.2));
+  const stepX=temporal?3:Math.max(coarse?6:10,Math.floor(w/(coarse?9:5)));
+  const stepY=temporal?3:Math.max(coarse?3:6,Math.floor(h/(coarse?13:11)));
+  const lowLight=this.lowLight;
+  const energyFloor=temporal?Math.max(15,16*lowLight.filteredNoise**2):backgroundRemoved?Math.max(110,20*lowLight.filteredNoise**2):
+   lowLight.gain>.5?Math.max(160,22*(lowLight.filteredNoise*1.45)**2):420;
+  const sampleCount=(2*radius+1)*3;
+  const template=new Float32Array(sampleCount),scores=new Float32Array((maxShift*2+1)*3);
+  for(let y=5;y<h-5;y+=stepY)for(let x=radius+2;x<w-radius-2;x+=stepX){
+   let expected=null;
+   if(geometry){
+    const {x:dx,y:dy}=geometry.direction,sign=dx<0?-1:1;
+    const nx=-dy*sign,ny=dx*sign;
+    // Match at the midpoint along the flow, accounting for small roll.
+    const depth=nx*(x*stride-this.w/2)+ny*(y*stride-this.h/2);
+    const displacement=geometry.slope*(depth-geometry.horizon)*dt/stride;
+    expected=dx*displacement;
+    if(displacement<1.8||Math.abs(expected)>maxShift*1.12)continue;
+   }
+   let n=0,energy=0;
+   for(let dy=-2;dy<=2;dy+=2)for(let dx=-radius;dx<=radius;dx++){
+    const value=band[(y+dy)*w+x+dx];
+    template[n++]=value;energy+=value*value;
+   }
+   if(energy<energyFloor*sampleCount/33)continue;
+   let best=-1,bx=0,by=0;
+   scores.fill(-1);
+   for(const dy of [0,-1,1]){
+    const from=dy?Math.max(-maxShift,bx-2):-maxShift;
+    const to=dy?Math.min(maxShift,bx+2):maxShift;
+    for(let dx=from;dx<=to;dx++){
+    if(x-dx<radius+1||x-dx>=w-radius-1)continue;
+    let product=0,priorEnergy=0,k=0;
+    for(let v=-2;v<=2;v+=2){
+     const start=(y+v-dy)*w+x-dx-radius;
+     for(let u=0;u<=2*radius;u++){
+      const value=previous[start+u];
+      product+=value*template[k++];priorEnergy+=value*value;
+     }
+    }
+    if(priorEnergy<.25*energy||priorEnergy>4*energy)continue;
+    const score=product/Math.sqrt(energy*priorEnergy);
+    scores[(dy+1)*(2*maxShift+1)+dx+maxShift]=score;
+    if(score>best){best=score;bx=dx;by=dy;}
+    }
+   }
+   if(best<(temporal?.69:backgroundRemoved?.76:coarse?.81:.72)||Math.abs(bx)<2)continue;
+   if(expected!==null&&Math.abs(bx-expected)>Math.max(2.4,Math.abs(expected)*.32))continue;
+   let alternate=-1;
+   for(let i=0;i<scores.length;i++){
+    const dx=i%(2*maxShift+1)-maxShift;
+    if(Math.abs(dx-bx)>1)alternate=Math.max(alternate,scores[i]);
+   }
+   if(best-alternate<(backgroundRemoved?.10:coarse?.14:.10))continue;
+   let fractional=0;
+   if(temporal&&Math.abs(bx)<maxShift){
+    const peak=(by+1)*(2*maxShift+1)+bx+maxShift;
+    const left=scores[peak-1],right=scores[peak+1],curve=left+right-2*best;
+    if(left>0&&right>0&&curve<-.015)fractional=Math.max(-.5,Math.min(.5,.5*(left-right)/curve));
+   }
+   const vx=stride*(bx+fractional)/dt,vy=stride*by/dt;
+   tracks.push({start:{x:(x-bx)*stride,y:(y-by)*stride},end:{x:x*stride,y:y*stride},vx,vy,speed:Math.hypot(vx,vy)});
+  }
+  return tracks;
+ }
+ updateArrows(time,lanes=[],direction=null){
+  const {w,h}=this,spacing=Math.max(10,Math.min(w,h)*.075);
+  this.arrowTracks=this.arrowTracks.filter(arrow=>time-arrow.last<.23&&
+   (!direction||arrow.dx*direction.x+arrow.dy*direction.y>.93));
+  if(direction){
+   const used=new Set();
+   for(const lane of [...lanes].sort((a,b)=>b.group.length-a.group.length)){
+    const x=G.q(lane.group.map(({track})=>(track.start.x+track.end.x)/2),.5);
+    const y=G.q(lane.group.map(({track})=>(track.start.y+track.end.y)/2),.5);
+    const candidates=this.arrowTracks.filter(arrow=>!used.has(arrow)&&Math.abs(arrow.depth-lane.depth)<spacing*.65);
+    let arrow=candidates.reduce((nearest,other)=>Math.abs(other.depth-lane.depth)<Math.abs(nearest.depth-lane.depth)?other:nearest,candidates[0]);
+    if(!arrow){
+     arrow={x,y,dx:direction.x,dy:direction.y,depth:lane.depth,last:time,history:[],first:time,support:0};
+     this.arrowTracks.push(arrow);
+    }else{
+     const dt=time-arrow.last,weight=1-Math.exp(-dt/.24);
+     // Only follow drift perpendicular to the line. Features translating
+     // along it update the speed without dragging its arrow across the glass.
+     const nx=-direction.y,ny=direction.x,drift=(x-arrow.x)*nx+(y-arrow.y)*ny;
+     arrow.x+=nx*drift*weight;arrow.y+=ny*drift*weight;
+     const dx=arrow.dx+(direction.x-arrow.dx)*weight,dy=arrow.dy+(direction.y-arrow.dy)*weight;
+     const length=Math.hypot(dx,dy);
+     arrow.dx=dx/length;arrow.dy=dy/length;
+     arrow.depth+=(lane.depth-arrow.depth)*weight;
+    }
+    used.add(arrow);arrow.last=time;arrow.support=lane.group.length;
+    arrow.history=[...arrow.history,{time,speed:lane.speed}].filter(sample=>time-sample.time<.27).slice(-9);
+    arrow.speed=G.q(arrow.history.map(sample=>sample.speed),.5);
+   }
+  }
+  if(direction)this.arrowTracks=this.arrowTracks.filter(arrow=>arrow.last===time);
+  // Select a small set of spatially separated, established lines.
+  const selected=[];
+  const ranked=[...this.arrowTracks].sort((a,b)=>
+   Math.min(.5,time-b.first)-Math.min(.5,time-a.first)+.04*(b.support-a.support));
+  for(const arrow of ranked){
+   if(selected.some(other=>Math.abs(arrow.depth-other.depth)<spacing))continue;
+   selected.push(arrow);
+   if(selected.length===5)break;
+  }
+  return selected.map(({x,y,dx,dy,speed})=>[(x+this.shiftX)/w,(y+this.shiftY)/h,dx,dy,speed]);
+ }
+ smoothTrainSpeed(measured,time){
+  const holdSeconds=1.2,maxAcceleration=1.5,responseSeconds=.7;
+  const state=this.trainSpeed;
+  if(state&&time-state.lastSupport>holdSeconds){
+   this.trainSpeed=null;this.speedCandidate=null;
+  }
+  if(!Number.isFinite(measured)||measured<0){
+   this.speedCandidate=null;
+   return this.trainSpeed?{groundMps:this.trainSpeed.speed,groundHeld:true}:{groundMps:null};
+  }
+  if(!this.trainSpeed){
+   this.trainSpeed={speed:measured,time,lastSupport:time};
+   return {groundMps:measured,groundHeld:false};
+  }
+  const dt=Math.min(.2,Math.max(0,time-state.time));
+  state.time=time;
+  const difference=measured-state.speed;
+  if(Math.abs(difference)>Math.max(1.4,state.speed*.12)){
+   const candidate=this.speedCandidate;
+   if(!candidate||time-candidate.last>.24||Math.abs(measured-candidate.speed)>Math.max(.8,measured*.08)){
+    this.speedCandidate={speed:measured,first:time,last:time};
+   }else{
+    candidate.last=time;
+   }
+   if(time-this.speedCandidate.first<.18)return {groundMps:state.speed,groundHeld:true};
+  }else{
+   this.speedCandidate=null;
+  }
+  // Low-pass the measurement in real time and bound how far the estimate
+  // can move per second, even when a different surface enters the view.
+  const change=difference*(1-Math.exp(-dt/responseSeconds)),limit=maxAcceleration*dt;
+  state.speed+=Math.max(-limit,Math.min(limit,change));
+  state.lastSupport=time;
+  return {groundMps:state.speed,groundHeld:false};
+ }
+ spots(residual){
+  const {w,h}=this, spots=[], stack=[];
+  // Connected streaks may have no corners. Measure each as one signed,
+  // contrast-weighted observation, including clipped cores.
+  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
+   const i=y*w+x,value=residual[i];
+   if(!value)continue;
+   const sign=Math.sign(value);
+   let strength=0,area=0,px=0,py=0,minX=x,maxX=x,minY=y,maxY=y;
+   stack.push(i,Math.abs(value));residual[i]=0;
+   while(stack.length){
+    const weight=stack.pop(),j=stack.pop(),u=j%w,v=Math.floor(j/w);
+    area++;strength+=weight;px+=u*weight;py+=v*weight;
+    minX=Math.min(minX,u);maxX=Math.max(maxX,u);minY=Math.min(minY,v);maxY=Math.max(maxY,v);
+    for(const k of [j-1,j+1,j-w,j+w]){
+     const kx=k%w,ky=Math.floor(k/w);
+     if(kx<2||kx>=w-2||ky<2||ky>=h-2||residual[k]*sign<=0)continue;
+     stack.push(k,Math.abs(residual[k]));residual[k]=0;
+    }
+   }
+   if(area>=4&&area<450&&strength>=22&&maxX-minX<w*.28&&maxY-minY<h*.28){
+    spots.push({x:px/strength,y:py/strength,area,sign,strength,width:maxX-minX+1,height:maxY-minY+1});
+   }
+  }
+  const regionCounts=new Map();
+  return spots.sort((a,b)=>b.strength-a.strength).filter(spot=>{
+   const region=Math.floor(spot.x/w*4)+4*Math.floor(spot.y/h*4),count=regionCounts.get(region)??0;
+   if(count>=5)return false;
+   regionCounts.set(region,count+1);return true;
+  });
+ }
+ trajectories(spots,time,frames=this.frames,direction=null){
+  const recent=frames.at(-1),dt=time-recent.time;
+  if(dt<.012||dt>.2)return [];
+  const diagonal=Math.hypot(this.w,this.h);
+  const compatible=(a,b)=>a.sign===b.sign&&
+   Math.abs(Math.log(a.width/b.width))+Math.abs(Math.log(a.height/b.height))<(direction?1.65:1.25)&&
+   Math.abs(Math.log(a.strength/b.strength))<(direction?1.85:1.45);
+  const tracks=[],olderFrames=frames.slice(-4,-1);
+  for(const end of spots){
+   let best=null;
+   for(const mid of recent.spots){
+    const dx=end.x-mid.x,dy=end.y-mid.y,distance=Math.hypot(dx,dy);
+    if(distance<Math.max(1.4,dt*26)||distance>Math.min(diagonal*.36,dt*diagonal*8)||!compatible(end,mid))continue;
+    if(direction&&(dx*direction.x+dy*direction.y<distance*.93||
+     Math.abs(dx*direction.y-dy*direction.x)>Math.max(1.6,distance*.28)))continue;
+    const vx=dx/dt,vy=dy/dt;
+    for(const older of olderFrames){
+     const lag=recent.time-older.time;
+     if(lag<.012||lag>.17)continue;
+     const targetX=mid.x-vx*lag,targetY=mid.y-vy*lag;
+     const tolerance=Math.max(1.7,.23*distance*lag/dt);
+     for(const start of older.spots){
+      const error=Math.hypot(start.x-targetX,start.y-targetY);
+      if(error>tolerance||!compatible(start,mid))continue;
+      if(direction&&Math.abs((end.x-start.x)*direction.y-(end.y-start.y)*direction.x)>Math.max(2,distance*.4))continue;
+      const cost=error/tolerance+.24*Math.abs(Math.log(end.strength/mid.strength))+.18*Math.abs(Math.log(start.strength/mid.strength));
+      if(!best||cost<best.cost){
+       const span=time-older.time,fx=(end.x-start.x)/span,fy=(end.y-start.y)/span;
+       best={start,mid,end,cost,vx:fx,vy:fy,speed:Math.hypot(fx,fy)};
+      }
+     }
+    }
+   }
+   if(best)tracks.push(best);
+  }
+  const used=new Set();
+  return tracks.sort((a,b)=>a.cost-b.cost).filter(track=>{
+   if(used.has(track.mid)||used.has(track.start))return false;
+   used.add(track.mid);used.add(track.start);return true;
+  });
+ }
+}
+function expose(image){
+ const pixels=image.data,histogram=new Uint32Array(256);
+ for(let i=0;i<pixels.length;i+=5)histogram[Math.round(pixels[i])]++;
+ function percentile(fraction){
+  let remaining=Math.ceil(pixels.length/5*fraction);
+  for(let i=0;i<histogram.length;i++){remaining-=histogram[i];if(remaining<=0)return i;}
+  return 255;
+ }
+ const median=percentile(.5),shadow=percentile(.15),highlight=percentile(.98);
+ const nextNight=night?median<48:median<32;
+ const changed=nextNight!==night;
+ night=nextNight;
+ if(!night){nightGain=1;return {lighting:'normal',changed};}
+ if(highlight<8||highlight-shadow<5)return {lighting:'too dark',changed:true};
+ // Use bounded, slowly changing gain so consecutive frames retain similar brightness.
+ const target=Math.max(1,Math.min(8,150/Math.max(12,percentile(.85)-shadow)));
+ nightGain=changed?target:.94*nightGain+.06*target;
+ const {w,h}=image;
+ const raw=pixels.slice();
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x;
+  // A small spatial filter suppresses sensor noise without blending across time.
+  const smooth=(4*raw[i]+raw[i-(x>0)]+raw[i+(x<w-1)]+raw[i-(y>0?w:0)]+raw[i+(y<h-1?w:0)])/8;
+  const lifted=Math.max(0,smooth-shadow)*nightGain;
+  pixels[i]=255*lifted/(lifted+96);
+ }
+ return {lighting:'low light',changed};
+}const T=ParallaxTracker,roi=[{x:.03,y:.03},{x:.97,y:.03},{x:.97,y:.97},{x:.03,y:.97}];
 self.onmessage=({data:m})=>{try{
- if(m.type==='init'){W=m.width;H=m.height;engine=new AutoEstimator(W,H,m.settings);previous=null;return;}
+ if(m.type==='init'){W=m.width;H=m.height;settings=m.settings;engine=new AutoEstimator(W,H,settings);previous=null;windowTracker=settings.windowMode?new WindowTracker(W,H,settings.height):null;night=false;nightGain=1;return;}
  if(m.type!=='frame'||!engine)return;
- const begin=performance.now(),image=T.gray(new Uint8ClampedArray(m.buffer),W,H),pyr=T.pyramid(image);
- if(!previous){previous={pyr,time:m.time,points:T.corners(image,roi,170)};self.postMessage({ok:false,reason:'Finding features in the scene.',status:'acquiring',stage:'features',features:previous.points.length,tracks:0,computeMs:performance.now()-begin,epoch:m.epoch});return;}
+ const begin=performance.now(),image=T.gray(new Uint8ClampedArray(m.buffer),W,H);
+ if(windowTracker){
+  const result=windowTracker.process(image,m.time),tracked=Number.isFinite(result.windowFlow);
+  const speedState=windowTracker.smoothTrainSpeed(result.groundMps,m.time);
+  const filteredSpeed=result.stabilityLocked?speedState:{groundMps:null};
+  const preview=result.preview??windowTracker.updateArrows(m.time);
+  const heading=result.directionLocked?windowTracker.directionLock:null;
+  const directionAngle=heading?Math.atan2(heading.y,heading.x):null;
+  self.postMessage({ok:false,windowMode:true,stage:'window',status:tracked?'tracking':'acquiring',
+   flow:result.windowFlow,epoch:m.epoch,time:m.time,computeMs:performance.now()-begin,...result,...filteredSpeed,preview,directionAngle});
+  return;
+ }
+ const {lighting,changed}=expose(image);
+ if(changed){
+  if(previous)engine=new AutoEstimator(W,H,settings);
+  previous=null;
+ }
+ if(lighting==='too dark'){
+  self.postMessage({ok:false,status:'acquiring',stage:'lighting',lighting,reason:'Too dark for a camera speed estimate. Aim toward a textured area with more light.',tracks:0,epoch:m.epoch});
+  return;
+ }
+ const pyr=T.pyramid(image);
+ if(!previous){previous={pyr,time:m.time,points:T.corners(image,roi,170)};self.postMessage({ok:false,reason:lighting==='low light'?'Low-light tracking is active. Looking for stable features.':'Finding features in the scene.',lighting,status:'acquiring',stage:'features',features:previous.points.length,tracks:0,computeMs:performance.now()-begin,epoch:m.epoch});return;}
  const dt=m.time-previous.time,matches=dt>0&&dt<.75?T.track(previous.pyr,pyr,previous.points,roi):[],motion=G.q(matches.map(p=>Math.hypot(p.u-p.x,p.v-p.y)),.5);
  const speeds=matches.map(p=>Math.hypot(p.u-p.x,p.v-p.y)/dt).filter(Number.isFinite);
- const telemetry={tracks:matches.length,features:previous.points.length,flow:Number.isFinite(motion)&&dt>0?motion/dt:0,flowLow:speeds.length?G.q(speeds,.1):null,flowHigh:speeds.length?G.q(speeds,.9):null,displacementPx:Number.isFinite(motion)?motion:0,baselineMs:dt*1000,preview:matches.slice(0,55).map(p=>[p.x/W,p.y/H,p.u/W,p.v/H])};
+ const telemetry={lighting,tracks:matches.length,features:previous.points.length,flow:Number.isFinite(motion)&&dt>0?motion/dt:0,flowLow:speeds.length?G.q(speeds,.1):null,flowHigh:speeds.length?G.q(speeds,.9):null,displacementPx:Number.isFinite(motion)?motion:0,baselineMs:dt*1000,preview:matches.slice(0,55).map(p=>[p.x/W,p.y/H,p.u/W,p.v/H])};
  if(matches.length>=24&&motion<2.4&&dt<.33){self.postMessage({ok:false,progressOnly:true,status:'acquiring',stage:'motion',reason:'Collecting a longer motion interval.',...telemetry,computeMs:performance.now()-begin,epoch:m.epoch});return;}
  const result=engine.process(matches,dt,m.time,m.epoch);
  previous={pyr,time:m.time,points:T.corners(image,roi,170)};
  self.postMessage({...telemetry,...result,epoch:m.epoch,time:m.time,computeMs:performance.now()-begin});
-}catch(e){previous=null;self.postMessage({ok:false,reason:'Vision pipeline reset: '+e.message,status:'error',epoch:Date.now()});}};
+}catch(e){previous=null;if(windowTracker)windowTracker=new WindowTracker(W,H,settings.height);self.postMessage({ok:false,reason:'Vision pipeline reset: '+e.message,status:'error',epoch:Date.now()});}};
 </script>
 <script>/* Synthetic planar-world IMAGE generator. The estimator receives only pixels.
  * Ground-truth speed goes to the display/logger, never to the vision worker. */
@@ -248,15 +1188,35 @@ function expand(){window.scrollTo({top:$('analysis').offsetTop-innerHeight*.3,be
 function collapse(){window.scrollTo({top:0,behavior:'smooth'});}
 function message(text){$('reason').textContent=text;}
 function usable(e){return Boolean((e?.ok||e?.provisional)&&Number.isFinite(e.median)&&Number.isFinite(e.low)&&Number.isFinite(e.high));}
+function distanceSpeedRange(e){
+ const choice=$('distanceBin');
+ if(!e?.windowMode||!e.stabilityLocked||!choice.value||!Number.isFinite(e.depthFlowLow)||!Number.isFinite(e.depthFlowHigh))return null;
+ const [near,far]=choice.value.split(':').map(Number);
+ const diagonal=Math.hypot(S.width,S.height);
+ if(!diagonal)return null;
+ // Lateral speed is image speed times optical-axis depth divided by
+ // focal length in pixels. Use a broad 60°–100° diagonal lens assumption.
+ const focalLong=diagonal/(2*Math.tan(60*Math.PI/360));
+ const focalShort=diagonal/(2*Math.tan(100*Math.PI/360));
+ const speedLow=e.depthFlowLow*near/focalLong,speedHigh=e.depthFlowHigh*far/focalShort;
+ return `${number(speedLow,1)}–${number(speedHigh,1)} ${unit()} at ${near}–${far} m`;
+}
 function feedback(e){
  const measured=usable(e),active=Boolean(S.source),error=e?.status==='error'||e?.status==='stalled';
- const tracks=e?.tracks??0,flow=e?.flow,plane=Boolean(e?.normal);
+ const tracks=e?.tracks??0,flow=e?.windowMode?e.windowFlow:e?.flow,plane=Boolean(e?.normal);
+ $('checkPlane').hidden=$('checkSpeed').hidden=Boolean(e?.windowMode);
+ const directionOnly=active&&!error&&e?.windowMode&&e.directionLocked&&!Number.isFinite(e.windowFlow)&&Number.isFinite(e.directionAngle);
+ $('cameraHud').dataset.directionOnly=String(Boolean(directionOnly));
+ const arrow=$('directionArrow');
+ arrow.hidden=!directionOnly;
+ if(directionOnly)arrow.firstElementChild.style.transform=`rotate(${e.directionAngle}rad)`;
  let title='Tap the camera to start',hint=e?.reason||'Keep the road and fixed scenery in view.',state='idle';
  if(S.requesting){title='Waiting for camera permission';hint='Allow camera access in the browser prompt.';state='waiting';}
  else if(error){title=e.status==='stalled'?(/processing reply/.test(e.reason||'')?'Waiting for processing':'Waiting for fresh frames'):'Camera needs attention';state='error';}
  else if(measured){title=e.provisional?'Tentative · checking another interval':'Approximate camera speed';state=e.provisional?'tentative':'ready';hint=e.provisional?'One usable fit. The next interval may confirm or reject it.':'Range depends on assumed camera height and lens; it is not calibrated accuracy.';}
  else if(active){state='blocked';
   if(!S.frames){title='Camera open · waiting for frames';hint='The preview is open. Waiting for an image to process.';state='waiting';}
+  else if(e?.windowMode){title=Number.isFinite(e.windowFlow)?'Outside motion':e.stabilityLocked?'Direction steady':e.directionLocked?'Checking stability':'Finding direction';state=e.stabilityLocked?'ready':'waiting';}
   else if(e?.stage==='features'){title='Finding trackable features';hint=`Found ${e.features??0} points. Comparing the next frame.`;state='waiting';}
   else if(tracks<24){title='Not enough stable features';hint='Include textured road or fixed scenery. Avoid sky, blur and window reflections.';}
   else if(e?.stage==='motion'){title='Tracking · collecting motion';hint='Waiting for more displacement between frames. This is not a speed reading.';state='waiting';}
@@ -267,27 +1227,67 @@ function feedback(e){
   else{title='Ground fit · speed unresolved';}
  }
  $('feedback').dataset.state=state;if($('captureStatus').textContent!==title)$('captureStatus').textContent=title;$('captureHint').textContent=hint;
- const parts=[];if(active){parts.push(`${S.frames} ${S.frames===1?'frame':'frames'}`);if(e?.tracks!==undefined)parts.push(`${tracks} tracked`);if(Number.isFinite(flow))parts.push(`${flow.toFixed(1)} px/s`);if(e?.inliers)parts.push(`${e.inliers} fit points`);}
- $('captureEvidence').textContent=parts.length?parts.join(' · '):'Live tracking will appear here.';
- for(const[id,pass]of[['checkFeatures',tracks>=24],['checkMotion',Number.isFinite(flow)&&flow>1],['checkPlane',plane],['checkSpeed',Boolean(e?.ok)]])$(id).dataset.pass=String(active&&!error&&pass);
- $('hudInterval').hidden=!measured;$('hudInterval').textContent=measured?`${number(e.low,1)}–${number(e.high,1)} ${unit()} · ${e.provisional?'tentative range':'95% model interval'}`:'';
+ const parts=[];if(active){if(e?.windowMode)parts.push(`${e.spots??0} changing details`);parts.push(`${S.frames} ${S.frames===1?'frame':'frames'}`);if(e?.tracks!==undefined)parts.push(`${tracks} tracked`);if(Number.isFinite(flow))parts.push(`${flow.toFixed(1)} px/s`);if(e?.regions>1)parts.push(`${e.regions} regions agree`);if(e?.lineCount)parts.push(`${e.lineCount} parallel ${e.lineCount===1?'line':'lines'}`);if(e?.inliers)parts.push(e.windowMode?`${e.inliers} supporting trajectories`:`${e.inliers} fit points`);}
+ $('captureEvidence').textContent=e?.windowMode&&!e.stabilityLocked?'':parts.length?parts.join(' · '):'Live tracking will appear here.';
+ $('checkFeatures').textContent=e?.windowMode?'Direction lock':'Features';
+ $('checkMotion').textContent=e?.windowMode?'Stability lock':'Motion';
+ for(const[id,pass]of[['checkFeatures',e?.windowMode?e.directionLocked:tracks>=24],['checkMotion',e?.windowMode?e.stabilityLocked:Number.isFinite(flow)&&flow>1],['checkPlane',plane],['checkSpeed',Boolean(e?.ok)]])$(id).dataset.pass=String(active&&!error&&pass);
+ const distanceRange=distanceSpeedRange(e);
+ $('distanceRangeRow').hidden=!distanceRange;
+ $('distanceRangeValue').textContent=distanceRange??'';
+ $('hudInterval').hidden=!measured&&!Number.isFinite(e?.groundMps)&&!distanceRange;$('hudInterval').textContent=Number.isFinite(e?.groundMps)?`≈ ${number(e.groundMps,1)} ${unit()} · ${e.groundHeld?'last stable ground speed':'smoothed ground estimate'}`:measured?`${number(e.low,1)}–${number(e.high,1)} ${unit()} · ${e.provisional?'tentative range':'95% model interval'}`:distanceRange??'';
  $('retry').hidden=!error||S.requesting;
- livePlot();
+ const waitingForLock=Boolean(e?.windowMode&&!Number.isFinite(e.windowFlow));
+ $('liveEvidence').closest('.live-plot').hidden=waitingForLock;
+ if(!waitingForLock)livePlot();
+}
+const lineSpeedColors=[
+ {upper:100,label:'<100',color:'#70b9ff'},
+ {upper:250,label:'100–249',color:'#6cf5bf'},
+ {upper:500,label:'250–499',color:'#ffe078'},
+ {upper:Infinity,label:'500+',color:'#ff7fba'}
+];
+function lineSpeedColor(speed){
+ return lineSpeedColors.find(band=>speed<band.upper)?.color;
+}
+for(const band of lineSpeedColors){
+ const label=document.createElement('span'),swatch=document.createElement('i');
+ swatch.style.setProperty('--line-color',band.color);
+ label.append(swatch,band.label+' px/s');
+ $('lineSpeedLegend').append(label);
 }
 function overlay(points=[]){
  const c=$('trackingOverlay'),r=$('camera').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
  c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const t=c.getContext('2d');t.scale(d,d);t.clearRect(0,0,r.width,r.height);
  if(!S.source||!S.width||!S.height)return;
  const scale=Math.max(r.width/S.width,r.height/S.height),w=S.width*scale,h=S.height*scale,ox=(r.width-w)/2,oy=(r.height-h)/2;
- t.strokeStyle='#a5f7ddaa';t.fillStyle='#c2ffeccc';t.lineWidth=1;
- for(const[x,y,u,v]of points){t.beginPath();t.moveTo(ox+x*w,oy+y*h);t.lineTo(ox+u*w,oy+v*h);t.stroke();t.beginPath();t.arc(ox+u*w,oy+v*h,2,0,Math.PI*2);t.fill();}
+ for(const[x,y,u,v,speed]of points){
+  const color=Number.isFinite(speed)?lineSpeedColor(speed):null;
+  const px=ox+x*w,py=oy+y*h;
+  if(color){
+   const length=Math.max(15,Math.min(76,speed*scale*.085));
+   const tx=px+u*length/2,ty=py+v*length/2,head=5,spread=2.6;
+   t.beginPath();t.moveTo(px-u*length/2,py-v*length/2);t.lineTo(tx,ty);
+   t.moveTo(tx-u*head-v*spread,ty-v*head+u*spread);t.lineTo(tx,ty);
+   t.lineTo(tx-u*head+v*spread,ty-v*head-u*spread);
+   t.lineCap='round';t.lineJoin='round';
+   t.strokeStyle='#10151b99';t.lineWidth=2.6;t.stroke();
+   t.strokeStyle=color;t.lineWidth=1.2;t.stroke();
+  }else{
+   const tx=ox+u*w,ty=oy+v*h;
+   t.beginPath();t.moveTo(px,py);t.lineTo(tx,ty);
+   t.strokeStyle='#a5f7ddaa';t.lineWidth=1;t.stroke();
+   t.beginPath();t.arc(tx,ty,2,0,Math.PI*2);t.fillStyle='#c2ffeccc';t.fill();
+  }
+ }
 }
 function livePlot(){
  const{t,w,h}=drawSize('liveEvidence'),now=performance.now(),start=now-10000;
- const rows=S.evidence.filter(e=>e.received>=start),speedMode=rows.some(e=>usable(e));
- $('livePlotLabel').textContent=speedMode?`Recent speed fits · ${unit()}`:'Image motion · pixels/second';
- $('livePlotNote').textContent=speedMode?'Band: 95% model interval. Amber = tentative; gaps = no fit. The range can widen or disappear.':'Band: 10th–90th percentile across tracked features. Includes rotation; not travel speed.';
- const points=rows.map(e=>({x:e.received,valid:speedMode?usable(e):e.tracks>0&&Number.isFinite(e.flowLow)&&Number.isFinite(e.flowHigh),skip:speedMode&&e.progressOnly,mid:(speedMode?e.median*factor():e.flow),low:speedMode?e.low*factor():e.flowLow,high:speedMode?e.high*factor():e.flowHigh,tentative:e.provisional}));
+ const rows=S.evidence.filter(e=>e.received>=start),speedMode=rows.some(e=>usable(e)),windowMode=Boolean(S.latest?.windowMode);
+ $('lineSpeedLegend').hidden=!windowMode;
+ $('livePlotLabel').textContent=speedMode?`Recent speed fits · ${unit()}`:windowMode?'Outside detail · pixels/second':'Image motion · pixels/second';
+ $('livePlotNote').textContent=speedMode?'Band: 95% model interval. Amber = tentative; gaps = no fit. The range can widen or disappear.':windowMode?'Breaks mark changes between the ground reference and a tracked band.':'Band: 10th–90th percentile across tracked features. Includes rotation; not travel speed.';
+ const points=rows.map(e=>({x:e.received,valid:speedMode?usable(e):e.tracks>0&&Number.isFinite(e.flowLow)&&Number.isFinite(e.flowHigh),skip:speedMode&&e.progressOnly,mid:(speedMode?e.median*factor():e.flow),low:speedMode?e.low*factor():e.flowLow,high:speedMode?e.high*factor():e.flowHigh,tentative:e.provisional,source:e.flowSource,depth:e.flowDepth}));
  const valid=points.filter(p=>p.valid),max=Math.max(1,...valid.map(p=>p.high))*1.12,X=v=>29+(v-start)/10000*(w-36),Y=v=>h-17-v/max*(h-25);
  t.clearRect(0,0,w,h);t.font='11px system-ui';t.strokeStyle='#ffffff18';t.fillStyle='#a9bdc4';
  for(const v of [0,max/2,max]){const y=Y(v);t.beginPath();t.moveTo(29,y);t.lineTo(w,y);t.stroke();t.fillText(v>=10?v.toFixed(0):v.toFixed(1),0,y+3);}
@@ -296,7 +1296,8 @@ function livePlot(){
  let previous=null;
  for(const p of points){if(p.skip)continue;if(!p.valid){previous=null;continue;}
   const color=p.tentative?'#f4d499':'#9ce9d5';
-  if(previous&&p.x-previous.x<1600){t.fillStyle=p.tentative?'#f4d49930':'#9ce9d530';t.beginPath();t.moveTo(X(previous.x),Y(previous.low));t.lineTo(X(p.x),Y(p.low));t.lineTo(X(p.x),Y(p.high));t.lineTo(X(previous.x),Y(previous.high));t.closePath();t.fill();t.strokeStyle=color;t.lineWidth=1.5;t.beginPath();t.moveTo(X(previous.x),Y(previous.mid));t.lineTo(X(p.x),Y(p.mid));t.stroke();}
+  if(previous&&p.x-previous.x<1600&&previous.source===p.source&&
+   (!p.source||p.source==='ground'||Math.abs(previous.depth-p.depth)<S.height*.08)){t.fillStyle=p.tentative?'#f4d49930':'#9ce9d530';t.beginPath();t.moveTo(X(previous.x),Y(previous.low));t.lineTo(X(p.x),Y(p.low));t.lineTo(X(p.x),Y(p.high));t.lineTo(X(previous.x),Y(previous.high));t.closePath();t.fill();t.strokeStyle=color;t.lineWidth=1.5;t.beginPath();t.moveTo(X(previous.x),Y(previous.mid));t.lineTo(X(p.x),Y(p.mid));t.stroke();}
   t.strokeStyle=color;t.lineWidth=1;t.beginPath();t.moveTo(X(p.x),Y(p.low));t.lineTo(X(p.x),Y(p.high));t.moveTo(X(p.x)-2,Y(p.low));t.lineTo(X(p.x)+2,Y(p.low));t.moveTo(X(p.x)-2,Y(p.high));t.lineTo(X(p.x)+2,Y(p.high));t.stroke();previous=p;
  }
 }
@@ -311,22 +1312,31 @@ function timeline(){const{t,w,h}=drawSize('timeline'),now=Date.now(),start=now-3
 function updateGPS(){const g=S.gps,fresh=g&&Date.now()-g.epoch<5000;$('gpsValue').textContent=fresh&&g.speedMps!==null?number(g.speedMps,1)+' '+unit():'—';}
 function pairs(){const ps=[];for(const g of S.gpsLogs){if(g.speedMps===null||g.accuracyM===null||g.accuracyM>30)continue;let best=null,delta=1000;for(let i=S.logs.length-1;i>=0;i--){const e=S.logs[i];if(e.epoch<g.epoch-2500)break;if(e.source!=='camera'||!e.ok||e.run!==g.run)continue;const d=Math.abs(e.midEpoch-g.epoch);if(d<delta){best=e;delta=d;}}if(best)ps.push({gps:g.speedMps,estimate:best.median,hit:g.speedMps>=best.low&&g.speedMps<=best.high});}return ps;}
 function stats(){const ps=pairs(),n=ps.length;$('benchmarkInfo').textContent=n?`${n} unique GPS fixes paired (within 1 s). Mean absolute difference: ${number(ps.reduce((s,p)=>s+Math.abs(p.gps-p.estimate),0)/n,1)} ${unit()}. Interval agreement: ${Math.round(ps.filter(p=>p.hit).length/n*100)}%. This is not ground-truth coverage.`:'No paired GPS fixes yet. Poor position accuracy (>30 m) is excluded from comparison, but this does not establish speed accuracy.';}
-function render(e){S.latest=e;const ok=usable(e);$('speed').dataset.tentative=String(Boolean(e?.provisional));$('speed').innerHTML=ok?'<span class="approx">≈</span>'+number(e.median):'—';$('detailSpeed').textContent=ok?number(e.median):'—';$('unit').textContent=unit();for(const a of document.querySelectorAll('.unitText'))a.textContent=unit();$('low').textContent=ok?number(e.low,1):'—';$('high').textContent=ok?number(e.high,1):'—';$('tracking').textContent=ok?(e.provisional?'Tentative fit':'Coherent motion'):S.source?'Acquiring / unresolved':'Not running';$('geometry').textContent=e?.normal?'Ground-like plane':'Automatic hypotheses';$('scale').textContent=$('height').value?'Entered lens height':'Assumed height · broad';$('tracks').textContent=e?.tracks??'—';$('support').textContent=e?.inliers?e.inliers+' / '+e.tracks:'—';$('residual').textContent=e?.reprojectionPx!==undefined?e.reprojectionPx.toFixed(2)+' px':'—';$('timing').textContent=e?.computeMs!==undefined?Math.round(e.computeMs)+' ms':'—';if(e?.reason)message(e.reason);posterior(e);updateGPS();feedback(e);}
+function render(e){S.latest=e;const ok=usable(e);$('speed').dataset.tentative=String(Boolean(e?.provisional));$('speed').innerHTML=ok?'<span class="approx">≈</span>'+number(e.median):'—';$('detailSpeed').textContent=ok?number(e.median):'—';$('unit').textContent=unit();for(const a of document.querySelectorAll('.unitText'))a.textContent=unit();$('low').textContent=ok?number(e.low,1):'—';$('high').textContent=ok?number(e.high,1):'—';$('tracking').textContent=ok?(e.provisional?'Tentative fit':'Coherent motion'):S.source?'Acquiring / unresolved':'Not running';if(e?.lighting==='low light')$('tracking').textContent+=' · Low light';if(e?.lighting==='too dark')$('tracking').textContent='Too dark';$('geometry').textContent=e?.normal?'Ground-like plane':'Automatic hypotheses';$('scale').textContent=$('height').value?'Entered lens height':'Assumed height · broad';$('tracks').textContent=e?.tracks??'—';$('support').textContent=e?.inliers?e.inliers+' / '+e.tracks:'—';$('residual').textContent=e?.reprojectionPx!==undefined?e.reprojectionPx.toFixed(2)+' px':'—';$('timing').textContent=e?.computeMs!==undefined?Math.round(e.computeMs)+' ms':'—';if(e?.reason)message(e.reason);posterior(e);updateGPS();feedback(e);
+ if(e?.windowMode){
+  const value=Number.isFinite(e.windowFlow)?Math.round(e.windowFlow):'—';
+  $('speed').textContent=value;$('detailSpeed').textContent=value;
+  $('unit').textContent=e.flowSource==='ground'?'px/s · ground reference':e.flowSource==='dark-band'?'px/s · fixed exterior band':e.flowSource==='band'?'px/s · tracked band':'px/s';
+  document.querySelectorAll('.unitText').forEach(label=>label.textContent='px/s');
+  $('tracking').textContent=e.status==='tracking'?'Outside motion':e.lighting==='too dark'?'Too dark':'Finding outside motion';
+  $('geometry').textContent=e.groundSlope?'Ground-like line gradient':'Parallel motion lines';$('scale').textContent=Number.isFinite(e.groundMps)?`≈ ${number(e.groundMps,1)} ${unit()} · ${e.groundHeld?'last stable estimate':'entered height'}`:'Tracking image pixels';
+ }
+}
 function initWorker(w,h){if(S.worker)S.worker.terminate();if(S.workerURL)URL.revokeObjectURL(S.workerURL);S.width=w;S.height=h;S.busy=false;S.lastFrame=-1;S.lastResultTime=0;S.lastReplyTime=performance.now();input.width=w;input.height=h;
  S.workerURL=URL.createObjectURL(new Blob([$('visionCode').textContent],{type:'application/javascript'}));const worker=new Worker(S.workerURL);S.worker=worker;const run=S.run;
  worker.onmessage=({data:e})=>{if(S.worker!==worker)return;S.busy=false;S.lastReplyTime=performance.now();const{preview,...measurement}=e;S.evidence.push({...measurement,received:S.lastReplyTime});S.evidence=S.evidence.filter(a=>a.received>S.lastReplyTime-10000).slice(-180);overlay(preview);if(!e.progressOnly)S.lastResultTime=S.lastReplyTime;if(e.progressOnly&&usable(S.latest)&&S.lastReplyTime-S.lastResultTime<1600){feedback({...S.latest,tracks:e.tracks,flow:e.flow});}else render(e);const{samples,preview:ignoredPreview,...numeric}=e;append(S.logs,{...numeric,source:S.source,run});$('json').disabled=$('csv').disabled=false;$('logInfo').textContent=`${S.logs.length} visual windows · ${S.gpsLogs.length} GPS fixes. ${S.dropped?'Old records dropped: '+S.dropped+'. ':''}Export before closing.`;};
  worker.onerror=e=>{if(S.worker!==worker)return;const msg=e.message||'Web Worker unavailable';stop();render({ok:false,status:'error',reason:msg});expand();};
- worker.postMessage({type:'init',width:w,height:h,settings:{height:Number($('height').value)||0}});
+ worker.postMessage({type:'init',width:w,height:h,settings:{height:Number($('height').value)||0,windowMode:S.source==='camera'&&$('windowMode').checked}});
  record('vision_start',{width:w,height:h,scaleHeight:Number($('height').value)||null,uncertainty:'conditional_uncalibrated'});
 }
 function stopGPS(){if(S.watch!==null){navigator.geolocation?.clearWatch(S.watch);S.watch=null;}S.gps=null;updateGPS();}
 // Video callbacks are useful frame signals, but must never own the capture loop.
 // Some live streams keep mediaTime unchanged; sampling uses one monotonic clock.
 function startCaptureLoop(token){
- let notices=0,lastNotice=0,lastDecoded=null,lastMedia=null,lastSignature=null,lastResume=-Infinity;
+ let notices=0,lastNotice=0,lastDecoded=null,lastMedia=null,lastSignature=null,lastResume=-Infinity,frameTimestamp=null,lastTimestamp=-Infinity;
  const alive=()=>token===S.token&&S.source==='camera';
  const observe=()=>{if(!alive()||!video.requestVideoFrameCallback)return;
-  try{S.callback=video.requestVideoFrameCallback(()=>{if(!alive())return;notices++;observe();});}catch{S.callback=0;}
+  try{S.callback=video.requestVideoFrameCallback((now,meta)=>{if(!alive())return;notices++;frameTimestamp=meta.expectedDisplayTime??now;observe();});}catch{S.callback=0;}
  };
  function tick(){
   if(!alive())return;S.captureTicks++;
@@ -343,11 +1353,17 @@ function startCaptureLoop(token){
    let signature=2166136261;for(let i=0;i<pixels.length;i+=64){signature=Math.imul(signature^pixels[i],16777619);signature=Math.imul(signature^pixels[i+1],16777619);signature=Math.imul(signature^pixels[i+2],16777619);}
    let mode=lastSignature===null?'first frame':notices!==lastNotice?'video callback':decoded!==null&&decoded!==lastDecoded?'decoded frames':media!==null&&media!==lastMedia?'video clock':signature!==lastSignature?'pixel changes':null;
    if(!mode)return;
+   const windowMode=$('windowMode').checked, freshCallback=notices!==lastNotice;
+   if(windowMode&&lastSignature!==null&&!freshCallback&&signature===lastSignature&&decoded===lastDecoded)return;
    lastNotice=notices;lastDecoded=decoded;lastMedia=media;lastSignature=signature;
    if(mode!==S.frameMode){S.frameMode=mode;record('capture_mode',{mode,timing:'monotonic sampling clock'});}
-   const sampled=performance.now();send(image,sampled/1000,performance.timeOrigin+sampled);
+   const sampled=performance.now();
+   const timestamp=windowMode&&freshCallback&&frameTimestamp>lastTimestamp&&Math.abs(frameTimestamp-sampled)<120?frameTimestamp:sampled;
+   if(timestamp<=lastTimestamp)return;
+   lastTimestamp=timestamp;
+   send(image,timestamp/1000,performance.timeOrigin+timestamp);
   }catch(e){if(alive()){stop();render({ok:false,status:'error',reason:'Could not capture camera frames: '+e.message});}}
-  finally{if(alive())S.captureTimer=setTimeout(tick,80);}
+  finally{if(alive())S.captureTimer=setTimeout(tick,$('windowMode').checked?20:80);}
  }
  observe();tick();
 }
@@ -375,4 +1391,13 @@ function healthCheck(){const now=performance.now();if(S.source){
 setInterval(healthCheck,1000);
 posterior(null);timeline();
 window.parallaxDebug=Object.freeze({version:'0.2.2',snapshot:()=>({source:S.source,latest:S.latest,records:S.logs.length,gpsRecords:S.gpsLogs.length,requesting:S.requesting,frames:S.frames,captureTicks:S.captureTicks,captureMode:S.frameMode,lastReplyAgeMs:S.lastReplyTime?performance.now()-S.lastReplyTime:null,workerInputs:'pixels, timestamps, optional height only',gpsUsedByEstimator:false}),stop,logs:()=>({visual:S.logs,gps:S.gpsLogs,events:S.events})});
+$('windowMode').addEventListener('change',()=>{
+ if(S.source==='camera'&&S.width&&S.height){
+  S.evidence=[];
+  initWorker(S.width,S.height);
+  overlay();
+  render({windowMode:$('windowMode').checked,reason:'Looking for features in the new mode.'});
+ }
+});
+$('distanceBin').addEventListener('change',()=>render(S.latest));
 </script></body></html>
