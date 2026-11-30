@@ -60,6 +60,10 @@ a{text-decoration:none;color:inherit}
 #slide.titled{background:transparent;align-items:flex-end;justify-content:flex-start} #slide.titled .sbox{background:transparent;box-shadow:none;backdrop-filter:none;padding:0 0 9vh 7vw;width:auto}
 #slide.titled h1.title{font-size:clamp(72px,13vw,168px);letter-spacing:-.04em;margin:0;line-height:.9;color:#fffaf2;text-shadow:0 6px 40px hsla(20,60%,20%,.45)}
 #slide.titled .lede{margin-top:14px!important;color:#fffaf2!important;text-shadow:0 2px 16px hsla(20,60%,15%,.6)}
+.alts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px} .alt{background:hsla(222,20%,15%,1);border-radius:16px;padding:14px 16px 16px;position:relative}
+.alt .pic svg{width:100%;height:auto;display:block;border-radius:10px;background:hsla(222,20%,12%,1)} .alt .genre{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:hsla(220,14%,62%,1)}
+.alt h3{margin:4px 0 6px;font-size:21px} .alt p{margin:0!important;font-size:16px;line-height:1.45} .alt .tag{position:absolute;top:22px;right:24px;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px}
+.alt .tag.ok{background:hsla(145,60%,45%,.9);color:#0d1a12} .alt .tag.no{background:hsla(222,15%,30%,.95);color:#cfd4df}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:26px} .cols h3{margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:hsla(38,95%,62%,.85);font-weight:650} .cols p{margin:0!important;font-size:19px;line-height:1.5}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0} .duo>div{background:hsla(222,20%,16%,1);border-radius:16px;padding:16px;text-align:center;color:var(--muted);font-size:18px} .duo svg{width:100%;height:150px}
 </style>
@@ -311,6 +315,21 @@ function zerosSlide(){ const zs=D.zeros.filter(g=>g<=60), W=1000,H=200, X=t=>30+
   <div class="cols"><div><h3>The function</h3><p>The Riemann zeta function. A <b>zero</b> is where it gives 0: the drone home on your roof.</p></div>
   <div><h3>The theory</h3><p>The Riemann hypothesis (1859): all zeros on the line ½. Trillions checked. A proof announced 20 Nov 2026, with human review ongoing.</p></div>
   <div><h3>Why we chose it</h3><p>It is the news the explorers want. And a zero can be felt, not just written: the drone coming home.</p></div></div>`; }
+// The games we built before Tether, each mapping a genre's core action onto one picture of the zeros.
+function alternatives(){
+  const ic={
+   race:`<svg viewBox="0 0 160 90"><line x1="8" x2="152" y1="48" y2="48" stroke="#5fb2e6" stroke-width="2" stroke-dasharray="5 5"/><path d="M8 48 C30 10 50 10 62 48 S95 86 110 48 S140 18 152 40" fill="none" stroke="#ffd36b" stroke-width="3"/><rect x="104" y="0" width="56" height="90" fill="hsla(222,20%,15%,.85)"/></svg>`,
+   shoot:`<svg viewBox="0 0 160 90"><defs><radialGradient id="pg"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#111" stop-opacity="0"/></radialGradient></defs>${[0,60,120,180,240,300].map((a,i)=>`<path d="M80 45 L${80+40*Math.cos(a*Math.PI/180)} ${45+40*Math.sin(a*Math.PI/180)} A40 40 0 0 1 ${80+40*Math.cos((a+60)*Math.PI/180)} ${45+40*Math.sin((a+60)*Math.PI/180)} Z" fill="hsl(${a},75%,55%)"/>`).join('')}<circle cx="80" cy="45" r="14" fill="url(#pg)"/><circle cx="80" cy="45" r="22" fill="none" stroke="#fff" stroke-width="2"/><line x1="80" x2="80" y1="17" y2="73" stroke="#fff"/><line x1="52" x2="108" y1="45" y2="45" stroke="#fff"/></svg>`,
+   fence:`<svg viewBox="0 0 160 90"><rect x="40" y="14" width="80" height="62" fill="none" stroke="#ffd36b" stroke-width="3" stroke-dasharray="8 4"/><circle cx="80" cy="45" r="5" fill="#7ff5e6"/><path d="M80 45 L104 33" stroke="#f0735a" stroke-width="3"/></svg>`,
+   snake:`<svg viewBox="0 0 160 90"><path d="M14 70 C40 70 40 20 70 20 S100 70 126 46" fill="none" stroke="#5fd39a" stroke-width="9" stroke-linecap="round"/><circle cx="140" cy="38" r="6" fill="#f0735a"/></svg>`};
+  const card=(svg,rep,genre,name,line,ok)=>`<div class="alt"><div class="pic">${svg}</div><div class="genre">${rep} → ${genre}</div><h3>${name}</h3><p>${line}</p><span class="tag ${ok?'ok':'no'}">${ok?'passed':'dropped'}</span></div>`;
+  return `<div class="kick">Alternatives</div><h2 style="font-size:32px">Same zeros. Different pictures. Different games.</h2>
+  <div class="alts">${card(ic.race,'A wave','racing','Tide Run','A zero is where the wave crosses the waterline. Call it ahead, in fog.',1)}
+  ${card(ic.shoot,'A colour field','shooter','Spotter','A zero is where every colour meets. Fire there.',1)}
+  ${card(ic.fence,'A loop','territory','Fences','Fence an area: the needle turns once per zero inside.',0)}
+  ${card(ic.snake,'A machine','snake','Spirit','Steer the input until the output reaches zero.',0)}</div>
+  <p class="lede">We kept <b style="color:#ffd36b">Tether</b>: the drone’s height is the distance from zero. Racing feel, one idea, a zero you can feel come home.</p>
+  <p class="src">Dropped: Fences, because hugging the middle line won without counting. Spirit, because greedy steering found zeros with no maths. Prototypes: prototypes/zero-games</p>`; }
 function who0(mine){ return mine?'your':'the autopilot’s'; }
 function borrow(){ const row=(a,an,b,bn)=>`<div class="pair"><figure>${a}<figcaption>${an}</figcaption></figure><div class="arr">→</div><figure>${b}<figcaption>${bn}</figcaption></figure></div>`;
   return `<div class="kick">Theory · play potentials</div><h2>Borrow a game that has already found the play.</h2>
@@ -346,6 +365,7 @@ const DECK=[
   ${codedGraph()}
   <p class="src">143 educational games · one account each · coded blind into a tree of design moves · circle size = number of games</p>`},
  {full:true, html:()=>borrow()},
+ {full:true, html:()=>alternatives()},
  {full:true, html:()=>yourDrive()},
  {full:true, html:`<div class="kick">Back to the musician</div><h1>Mathematics is an art.</h1>
   <div class="duo"><div>${svgStaff()}<div>notation first</div></div><div>${svgRoad()}<div>the song first</div></div></div>
