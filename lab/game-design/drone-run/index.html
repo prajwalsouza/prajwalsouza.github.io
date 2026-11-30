@@ -38,18 +38,20 @@ a{text-decoration:none;color:inherit}
 #slide ul{margin:6px 0;padding-left:22px;color:var(--muted)} #slide li{margin:5px 0}
 #slide table{border-collapse:collapse;width:100%;font-size:18px;margin-top:6px} #slide td{padding:6px 10px;border-top:1px solid hsla(220,15%,40%,0.5);color:var(--muted)} #slide td:first-child{color:var(--text);width:40%}
 #slide .src{font-size:14px;color:hsla(220,14%,60%,1);margin-top:12px}
-#slideBtn{margin-top:18px;border:0;background:var(--accent);color:hsla(222,30%,10%,1);font-weight:600;padding:10px 22px;border-radius:999px;cursor:pointer;font-size:17px}
-#pager{position:fixed;left:16px;bottom:14px;color:hsla(220,25%,95%,0.75);font-size:13px;z-index:8;background:var(--panel);padding:4px 10px;border-radius:999px}
+#slideBtn,#slideBack{margin-top:18px;border:0;background:var(--accent);color:hsla(222,30%,10%,1);font-weight:600;padding:10px 22px;border-radius:999px;cursor:pointer;font-size:17px}
+#pager{position:fixed;left:16px;bottom:14px;color:hsla(220,25%,95%,0.85);font-size:14px;z-index:8;background:var(--panel);padding:3px 4px;border-radius:999px;display:flex;align-items:center;gap:4px}
+#pager button{border:0;background:transparent;color:var(--text);font-size:22px;line-height:1;width:34px;height:30px;border-radius:999px;cursor:pointer} #pager button:hover{background:hsla(222,20%,30%,1)}
+#slide .back, #card .back{background:hsla(222,20%,30%,1)!important;color:var(--text)!important;margin-right:6px}
 #hud{top:16px!important} #hint:empty{display:none}
 </style>
 </head>
 <body>
-<div id="slide" class="hidden"><div class="sbox"><div id="slideBody"></div><button id="slideBtn">Next</button></div></div>
-<div id="pager"></div>
+<div id="slide" class="hidden"><div class="sbox"><div id="slideBody"></div><button id="slideBack" class="back">Back</button> <button id="slideBtn">Next</button></div></div>
+<div id="pager"><button id="pgPrev" aria-label="Previous step">‹</button><span id="pgNum"></span><button id="pgNext" aria-label="Next step">›</button></div>
 <div id="hud"></div><div id="goal"></div><div id="hint"></div>
 <div id="alt"><div class="track"><div class="zone"></div><div class="lvl" id="altlvl"></div></div><div class="lab">drone</div></div>
 <canvas id="c3"></canvas><canvas id="c2"></canvas>
-<div id="card" class="hidden"><div class="box"><h2 id="ct"></h2><div id="cb"></div><button id="cbtn">Continue</button> <button id="cagain" style="background:hsla(222,20%,30%,1);color:var(--text)">Drive it again</button></div></div>
+<div id="card" class="hidden"><div class="box"><h2 id="ct"></h2><div id="cb"></div><button id="cback" class="back">Back</button> <button id="cbtn">Continue</button> <button id="cagain" style="background:hsla(222,20%,30%,1);color:var(--text)">Drive it again</button></div></div>
 <script id="three-src" type="text/plain">/**
  * @license
  * Copyright 2010-2024 Three.js Authors
@@ -237,7 +239,7 @@ function PlanDrive(L){ const LEG=12, zs=[...L.zeros].sort((a,b)=>a[1]-b[1]);
 // ---------------- shell ----------------
 let sel='tether', lvl=1, game=null, last=0, step=0, auto=false;
 function reset(){ game=null; card.classList.add('hidden'); hud.textContent=''; hint.textContent=''; goalEl.style.opacity=0; c2.classList.remove('plan'); alt.style.display='none'; tone(0,false); while(dyn.children.length) dyn.remove(dyn.children[0]); buildWorld(LEVELS[lvl]); }
-function start(){ audio(); reset(); const L=LEVELS[lvl]; game=Tether(L); alt.style.display='block'; hint.textContent=game.hint+'  ·  P autopilot  ·  N skip'; goal(L.goal,6); }
+function start(){ audio(); reset(); const L=LEVELS[lvl]; game=Tether(L); alt.style.display='block'; hint.textContent=game.hint+'  ·  P autopilot  ·  B back  ·  N skip'; goal(L.goal,6); }
 
 // ---------------- the presentation, inside the game ----------------
 // A step is a slide (html, drawn over the world) or a road to drive (play: level).
@@ -286,15 +288,17 @@ const DECK=[
   <p class="big">Tovan didn’t memorise anything. He drove, and found where the zeros live.</p>`, btn:'Start again'},
 ];
 const slideEl=document.getElementById('slide'), slideBody=document.getElementById('slideBody'), slideBtn=document.getElementById('slideBtn'), pager=document.getElementById('pager');
-function show(i){ step=(i+DECK.length)%DECK.length; const s=DECK[step]; auto=false; for(const k in keys) keys[k]=false; card.classList.add('hidden');
-  pager.textContent=`${step+1} / ${DECK.length}`; history.replaceState(null,'','#'+(step+1));
+function show(i){ step=i>=DECK.length?0:Math.max(0,i); const s=DECK[step]; auto=false; for(const k in keys) keys[k]=false; card.classList.add('hidden');
+  document.getElementById('pgNum').textContent=`${step+1} / ${DECK.length}`; history.replaceState(null,'','#'+(step+1)); slideBack.style.visibility=step?'visible':'hidden';
   if(s.play){ slideEl.classList.add('hidden'); lvl=s.play; start(); }
   else { lvl=s.world||lvl; reset(); slideBody.innerHTML=s.html; slideBtn.textContent=s.btn||'Next'; slideEl.classList.remove('hidden'); } }
-slideBtn.onclick=()=>show(step+1); document.getElementById('cbtn').onclick=()=>show(step+1); document.getElementById('cagain').onclick=start;
+const slideBack=document.getElementById('slideBack');
+slideBtn.onclick=()=>show(step+1); slideBack.onclick=()=>show(step-1); document.getElementById('cbtn').onclick=()=>show(step+1); document.getElementById('cback').onclick=()=>show(step-1); document.getElementById('cagain').onclick=start;
+document.getElementById('pgPrev').onclick=e=>{ e.currentTarget.blur(); show(step-1); }; document.getElementById('pgNext').onclick=e=>{ e.currentTarget.blur(); show(step+1); };
 addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); const onSlide=!slideEl.classList.contains('hidden'), onCard=!card.classList.contains('hidden');
   if(onSlide||onCard){ if(['arrowright','pagedown',' ','enter'].includes(k)){ e.preventDefault(); show(step+1); } else if(['arrowleft','pageup','backspace'].includes(k)){ e.preventDefault(); show(step-1); } return; }
   if(k==='p'){ auto=!auto; for(const q in keys) keys[q]=false; toast(auto?'Autopilot on':'Autopilot off',hsl(0,0,92)); }
-  if(k==='n'||k==='pagedown') show(step+1); if(k==='pageup') show(step-1); });
+  if(k==='n'||k==='pagedown') show(step+1); if(k==='b'||k==='pageup') show(step-1); });
 // Demo mode: #demo-<level> starts that road with an autopilot that reads only the drone (its height now and a moment ago).
 const demo=location.hash.match(/^#(demo|plan)-(\d+)/); let prevK=1;
 if(demo){ lvl=+demo[2]; start(); } else { const h=+location.hash.slice(1); show(h>0?h-1:0); }
