@@ -57,6 +57,7 @@ a{text-decoration:none;color:inherit}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:48px} .pair{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:6px}
 .pair figure{margin:0;text-align:center} .pair svg{width:100%;height:auto;background:hsla(222,20%,15%,1);border-radius:16px} .pair figcaption{margin-top:10px;color:hsla(220,15%,72%,1);font-size:16px} .pair .arr{color:hsla(38,95%,62%,.9);font-size:24px;text-align:center}
 .stat{display:flex;align-items:baseline;gap:14px;margin-top:22px!important} .stat b{font-size:72px;line-height:1;color:#ffd36b!important;font-weight:700} .stat span{font-size:24px;color:hsla(220,25%,90%,1)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:26px} .cols h3{margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:hsla(38,95%,62%,.85);font-weight:650} .cols p{margin:0!important;font-size:19px;line-height:1.5}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0} .duo>div{background:hsla(222,20%,16%,1);border-radius:16px;padding:16px;text-align:center;color:var(--muted);font-size:18px} .duo svg{width:100%;height:150px}
 </style>
 </head>
@@ -295,6 +296,18 @@ function yourDrive(){ const L=LEVELS[9], zs=L.zeros.map(z=>z[1]); let R=RUN[9], 
   return `<div class="kick">Your drive</div><h2>Nobody told you what a zero is.</h2>
   ${s}
   <p class="stat"><b>${R.docks}</b><span>of ${R.total} delivered${mine?' by you':''}</span></p>${nul}${note}`; }
+// The news in one slide: the real zeros of zeta (from mpmath) as lanterns on the road, the theory, and why we chose it.
+function zerosSlide(){ const zs=D.zeros.filter(g=>g<=60), W=1000,H=200, X=t=>30+(t-10)/50*(W-60), Y=s=>20+(1-s)*(H-50);
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" aria-label="The zeros of the zeta function, all on the middle line">`;
+  s+=`<rect x="30" y="${Y(1)}" width="${W-60}" height="${Y(0)-Y(1)}" rx="10" fill="hsla(232,10%,24%,1)"/>`;
+  s+=`<line x1="30" x2="${W-30}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#d8d8d8" stroke-dasharray="14 12" stroke-width="2" opacity=".55"/>`;
+  zs.forEach((z,i)=>{ s+=`<circle cx="${X(z)}" cy="${Y(.5)}" r="7" fill="#ffd36b" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(.15+i*.08).toFixed(2)}s" dur=".3s" fill="freeze"/></circle>`; });
+  s+=`<text x="22" y="${Y(.5)+5}" fill="#ffd38a" font-size="15" text-anchor="end">½</text><text x="22" y="${Y(1)+12}" fill="#889" font-size="13" text-anchor="end">1</text><text x="22" y="${Y(0)}" fill="#889" font-size="13" text-anchor="end">0</text>`;
+  s+=`<text x="30" y="${H-6}" fill="#889" font-size="13">the coast road, height 10</text><text x="${W-30}" y="${H-6}" fill="#889" font-size="13" text-anchor="end">height 60 · ${zs.length} zeros, computed</text></svg>`;
+  return `<div class="kick">The news</div><h2>Every zero sits on the middle line.</h2>${s}
+  <div class="cols"><div><h3>The function</h3><p>The Riemann zeta function. A <b>zero</b> is where it gives 0: the drone home on your roof.</p></div>
+  <div><h3>The theory</h3><p>The Riemann hypothesis (1859): all zeros on the line ½. Trillions checked. A proof announced 20 Nov 2026, with human review ongoing.</p></div>
+  <div><h3>Why we chose it</h3><p>It is the news the explorers want. And a zero can be felt, not just written: the drone coming home.</p></div></div>`; }
 function who0(mine){ return mine?'your':'the autopilot’s'; }
 function borrow(){ const row=(a,an,b,bn)=>`<div class="pair"><figure>${a}<figcaption>${an}</figcaption></figure><div class="arr">→</div><figure>${b}<figcaption>${bn}</figcaption></figure></div>`;
   return `<div class="kick">Theory · play potentials</div><h2>Borrow a game that has already found the play.</h2>
@@ -316,10 +329,7 @@ const DECK=[
  {play:3},
  {world:9, html:`<div class="kick">The traders’ road</div><h2>The coast</h2><p>This is the road the traders came by. Its rule is the one from the news.</p><p class="big">Deliver what you can. Watch where the drop spots are.</p>`, btn:'Drive the coast'},
  {play:9},
- {world:9, html:`<div class="kick">The news</div><h2>Every drop spot was in the middle</h2>
-  <p>The coast road’s rule is the <b>Riemann zeta function</b>. Its drop spots are its <b>zeros</b>. The <b>Riemann hypothesis</b> (1859) says every one of them sits on that middle line, forever.</p>
-  <p>People checked trillions by machine, but checking can never finish. On <b>20 November 2026</b> a proof was announced and checked by computer. Human review is still going on.</p>
-  <p class="big">That is the huge thing the traders were talking about.</p>`},
+ {full:true, html:()=>zerosSlide()},
  {world:10, html:`<div class="kick">Who it is for</div><h2>Luma’s explorers, like Tovan</h2>
   <table><tr><td>Curious about the outside world</td><td>The story starts with outside news and an outside gadget</td></tr>
   <tr><td>Trial and error</td><td>You feel where the drone drops, warmer and colder</td></tr>
