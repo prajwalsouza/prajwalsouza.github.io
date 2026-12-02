@@ -150,8 +150,8 @@ let mode='intro',st=null,clock=0,last=0;
 const keys=new Set();
 function fresh(){seed=13;const s={
   T:0,beat:'tender',beatAt:0,
-  press:{on:false,x:W/2,y:H/2,tx:W/2,ty:H/2,ax:W/2,ay:H/2,still:0,r:0,a:0},
-  cur:{x:W/2,y:H/2,seen:false},last:{x:W/2,y:H/2},
+  press:{on:false,x:W/2,y:H/2,tx:W/2,ty:H/2,ax:W/2,ay:H/2,still:0,r:0,a:0,pull:0},
+  cur:{x:W/2,y:H/2,lx:W/2,ly:H/2,a:0,seen:false,touch:false},last:{x:W/2,y:H/2},idle:0,
   ember:{x:W/2,y:H/2,warm:.22,bloom:0,bloomed:false,alive:true,born:0,heldOnce:false},
   spots:SPOTS.map(([deg,k])=>{const sp={deg,k,state:'off',next:0,pressure:0,lastPulse:-9,t:0,wear:[],dim:0,hushA:1,x:0,y:0};placeSpot(sp);return sp}),
   ripples:[],calls:0,ashNext:0,autoNext:0,hushes:0,visitor:null,stepAt:0,stepK:0,songAt:0,ended:false,finAt:0,quietAt:0,reachedAt:0};
@@ -164,7 +164,7 @@ function setBeat(b){
   if(b==='vigil'){activate(0);say('Something at the edge is calling.')}
   if(b==='compulse'){activate(3)}
   if(b==='loss'){s.calls=0;for(const sp of s.spots)if(sp.state==='idle'||sp.state==='off'){sp.state='ping';sp.t=0;sp.lastPulse=s.T-rand(0,1)}}
-  if(b==='hollow'){s.ashNext=s.T+8;s.autoNext=s.T+HOLLOW_AUTO;say('The warm light has gone out.')}
+  if(b==='hollow'){s.ashNext=s.T+4.2;s.autoNext=s.T+HOLLOW_AUTO;say('The warm light has gone out.')}
   if(b==='quiet'){s.quietAt=s.T;say('Everything is quiet.')}
   if(b==='reached'){s.reachedAt=s.T;say('Someone brought the warm light to you.')}
   if(b==='fin'){s.finAt=s.T}
@@ -184,14 +184,25 @@ function update(dt){
   if(keys.size){const v=330*S*dt;let kx=0,ky=0;if(keys.has('ArrowLeft'))kx--;if(keys.has('ArrowRight'))kx++;if(keys.has('ArrowUp'))ky--;if(keys.has('ArrowDown'))ky++;
     s.cur.x=clamp(s.cur.x+kx*v,6,W-6);s.cur.y=clamp(s.cur.y+ky*v,6,H-6);if(P.on){P.tx=s.cur.x;P.ty=s.cur.y}}
 
-  // the pool of attention: follows the hand, widens when the hand is still
-  const k=1-Math.exp(-dt*16);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+  // the pool of attention: follows the hand, widens when the hand is still.
+  // At the opening (and near the ash, after the loss) a press anywhere drifts toward the warm light.
+  const lure=s.beat==='tender'&&E.alive?1:(s.beat==='hollow'&&T>=(s.graceTo||0)&&Math.hypot(P.tx-E.x,P.ty-E.y)<Math.min(W,H)*.32)?1:0;
+  if(P.on&&lure)P.pull=Math.min(1,P.pull+dt*.55);else P.pull=Math.max(0,P.pull-dt*2);
+  const pe=ease(P.pull),k=1-Math.exp(-dt*16);P.x+=(mix(P.tx,E.x,pe)-P.x)*k;P.y+=(mix(P.ty,E.y,pe)-P.y)*k;
   const base=38*S;
-  if(P.on){if(Math.hypot(P.x-P.ax,P.y-P.ay)>14*S){P.ax=P.x;P.ay=P.y;P.still=0}else P.still+=dt;
+  if(P.on){if(Math.hypot(P.tx-P.ax,P.ty-P.ay)>14*S){P.ax=P.tx;P.ay=P.ty;P.still=0}else P.still+=dt;
     if(P.still>.25&&T>=(s.graceTo||0)){const rate=post?(22+30*P.still)*S:26*S,cap=post?Math.hypot(W,H)*1.05:118*S;P.r=Math.min(cap,Math.max(P.r,base)+rate*dt*(REDUCED?.8:1))}
     else P.r+=(base-P.r)*(1-Math.exp(-dt*(P.r<base?10:3)));
     P.a=Math.min(1,P.a+dt*4)}
   else{P.a=Math.max(0,P.a-dt*1.6);P.still=0}
+
+  // the hand's own faint living light, so the world answers the moment you move
+  const C=s.cur,ck=1-Math.exp(-dt*10);C.lx+=(C.x-C.lx)*ck;C.ly+=(C.y-C.ly)*ck;C.a+=((C.seen||P.on?1:C.touch?.4:0)-C.a)*(1-Math.exp(-dt*4));
+  s.idle+=dt;
+  // an idle opening: the ember comes a little closer and calls harder; later it begins on its own
+  const selfWarm=s.beat==='tender'&&!E.heldOnce&&s.idle>=12;
+  if(s.beat==='tender'&&!E.heldOnce&&s.idle>5){const lim=Math.min(W,H)*.22,gx=clamp(C.seen?C.x:W/2,W/2-lim,W/2+lim),gy=clamp(C.seen?C.y:H/2,H/2-lim,H/2+lim),dx=gx-E.x,dy=gy-E.y,d=Math.hypot(dx,dy);
+    if(d>50*S){const v=Math.min(d-50*S,22*S*dt);E.x+=dx/d*v;E.y+=dy/d*v}}
 
   // the ember: warmed by attention, blooming with stillness, cooling when left
   const attended=E.alive&&P.on&&Math.hypot(P.x-E.x,P.y-E.y)<P.r*.9+10*S;
@@ -199,6 +210,7 @@ function update(dt){
     const b=s.beat,lq=b==='loss'?(T-s.beatAt)/LOSS_LEN:0,cap=b==='loss'?1-smooth(.12,1,lq):1;
     const decay={tender:.035,vigil:.05,compulse:.065,loss:.3}[b]||.05,floor={tender:.22,vigil:.1,compulse:.06,loss:0}[b]||0;
     if(attended){E.heldOnce=true;E.warm=Math.min(1,E.warm+dt*.5);E.bloom=Math.min(1,E.bloom+dt*(.09+.16*clamp(P.still/1.5)))}
+    else if(selfWarm){E.warm=Math.min(.85,E.warm+dt*.12);E.bloom=Math.min(.85,E.bloom+dt*.08)}
     else{if(E.warm>floor)E.warm=Math.max(floor,E.warm-dt*decay);E.bloom=Math.max(0,E.bloom-dt*(b==='tender'?.045:.09))}
     E.warm=Math.min(E.warm,cap);E.bloom=Math.min(E.bloom,cap,E.warm+.15);
     if(E.bloom>.72)E.bloomed=true;
@@ -223,7 +235,7 @@ function update(dt){
   if(b==='vigil'){const t=T-s.beatAt;if(t>=12)activate(1);if(t>=20)activate(2);if(t>=VIGIL_LEN)setBeat('compulse')}
   if(b==='compulse'){if(T-s.beatAt>=8)activate(4);if(T-s.beatAt>=COMP_LEN)setBeat('loss')}
   if(b==='hollow'){
-    if(T>=s.ashNext){s.ashNext=T+5;ripple(E.x,E.y,8*S,46*S,2.4,'ash',.32)}
+    if(T>=s.ashNext){s.ashNext=T+3;AU.bell(62,.014,2.4,0,0)}
     if(T>=s.autoNext){s.autoNext=T+3;const sp=s.spots.find(q=>q.state!=='hushed'&&q.state!=='hushing');if(sp)hushSpot(sp)}
     if(s.spots.every(q=>q.state==='hushed'))setBeat('quiet')}
   if(b==='quiet'&&T-s.quietAt>=QUIET_LEN&&!s.visitor){const tx=P.on?P.x:s.last.x,ty=P.on?P.y:s.last.y;
@@ -286,16 +298,21 @@ function render(){
     g.globalAlpha=(open>0?.5:.2+(sp.state==='gather'?.35:0))*fa*(1-sp.dim*.5);g.strokeStyle='hsl(222,9%,70%)';g.lineWidth=1.1;g.beginPath();g.arc(sp.x,sp.y,ringR,0,TAU);g.stroke();
     if(open<.5){g.globalAlpha=dotA*fa*(1-open*2);g.fillStyle='hsl(222,10%,74%)';g.beginPath();g.arc(sp.x,sp.y,2.4*S,0,TAU);g.fill()}}
 
-  // the ember, or its ash
-  if(E.alive){const b=E.bloom,w=E.warm,born=smooth(0,1.5,T-(E.born||0)),fl=s.beat==='loss'&&!REDUCED?.75+.25*Math.sin(clock*23)*Math.sin(clock*6.1):1,breath=REDUCED?1:1+Math.sin(clock*1.3)*.06;
+  // the ember, or its ash. Both lean a little toward an approaching hand.
+  const hx=P.on?P.tx:s.cur.lx,hy=P.on?P.ty:s.cur.ly,hd=Math.hypot(hx-E.x,hy-E.y)||1,lp=(s.cur.a>.05||P.on)?clamp(1-hd/(280*S)):0,lean={x:(hx-E.x)/hd*lp*7*S,y:(hy-E.y)/hd*lp*7*S,p:lp};
+  function callRing(x,y,col,period,boost,a){const ph=(clock%period)/period,r=mix(12,62+28*boost,1-Math.pow(1-ph,2.2))*S;g.globalAlpha=(1-ph)*(.2+.4*lean.p+.25*boost)*a;g.strokeStyle=col;g.lineWidth=1.3+lean.p;g.beginPath();g.arc(x+lean.x*(1+ph*2),y+lean.y*(1+ph*2),r,0,TAU);g.stroke()}
+  if(E.alive){const b=E.bloom,w=E.warm,born=smooth(0,1.5,T-(E.born||0)),fl=s.beat==='loss'&&!REDUCED?.75+.25*Math.sin(clock*23)*Math.sin(clock*6.1):1,breath=REDUCED?1:1+Math.sin(clock*1.3)*(.05+.1*(1-w));
     g.globalCompositeOperation='lighter';
-    glow(AMBER,E.x,E.y,(34+90*w+70*b)*S*breath,(.22+.5*w)*fl*born);
+    glow(AMBER,E.x+lean.x,E.y+lean.y,(64+80*w+70*b)*S*breath,(.32+.45*w)*fl*born);
     const n=7,len=(3+20*b)*S,rot=REDUCED?0:clock*.08;
     for(let i=0;i<n&&b>.02;i++){const a=rot+i*TAU/n;g.save();g.translate(E.x+Math.cos(a)*len*.55,E.y+Math.sin(a)*len*.55);g.rotate(a);g.globalAlpha=.28*b*fl*born;g.fillStyle='hsl(36,92%,64%)';g.beginPath();g.ellipse(0,0,len*.6,len*.2,0,0,TAU);g.fill();g.restore()}
-    g.globalAlpha=Math.min(1,.55+.45*w)*fl*born;g.fillStyle=`hsl(38,96%,${mix(60,76,w)}%)`;g.beginPath();g.arc(E.x,E.y,(2.4+2.6*w+1.2*b)*S,0,TAU);g.fill();
-    if(s.beat==='tender'&&!E.heldOnce&&T>6){const q=(Math.sin(clock*1.6)+1)/2;glow(AMBER,E.x,E.y,120*S,.08+.1*q)}
+    g.globalAlpha=Math.min(1,.55+.45*w)*fl*born;g.fillStyle=`hsl(38,96%,${mix(60,76,w)}%)`;g.beginPath();g.arc(E.x+lean.x,E.y+lean.y,(3.8+2.2*w+1.2*b)*S*(REDUCED?1:1+(breath-1)*.6),0,TAU);g.fill();
+    if(s.beat==='tender'&&!E.heldOnce)callRing(E.x,E.y,'hsl(36,90%,66%)',s.idle>5?1.9:2.7,s.idle>5?1:0,born);
     g.globalCompositeOperation='source-over'}
-  else if(s.beat==='hollow'||s.beat==='quiet'){g.globalAlpha=.22;g.strokeStyle='hsl(36,35%,72%)';g.lineWidth=1;g.beginPath();g.arc(E.x,E.y,9*S,0,TAU);g.stroke()}
+  else if(s.beat==='hollow'||s.beat==='quiet'){const on=s.beat==='hollow'?smooth(0,1.5,T-(s.graceTo||0)):.5,q=REDUCED?.5:(Math.sin(clock*2.1)+1)/2;
+    g.globalCompositeOperation='lighter';glow(AMBER,E.x+lean.x,E.y+lean.y,(50+18*q)*S,(.14+.09*q)*on);g.globalCompositeOperation='source-over';
+    g.globalAlpha=(.28+.2*q+.25*lean.p)*Math.max(.35,on);g.strokeStyle='hsl(36,62%,72%)';g.lineWidth=1.4;g.beginPath();g.arc(E.x+lean.x,E.y+lean.y,13*S,0,TAU);g.stroke();
+    if(s.beat==='hollow'&&!(P.on&&P.still>1.2))callRing(E.x,E.y,'hsl(36,62%,74%)',3,.5,on)}
 
   // the one who comes
   const V=s.visitor;
@@ -303,8 +320,9 @@ function render(){
     if(s.beat==='quiet'){const cx=V.x+Math.cos(clock*1.2)*7*S,cy=V.y-6*S+Math.sin(clock*1.2)*4*S;glow(AMBER,cx,cy,44*S,.6*a);g.globalAlpha=a;g.fillStyle='hsl(38,96%,72%)';g.beginPath();g.arc(cx,cy,3*S,0,TAU);g.fill()}
     g.globalCompositeOperation='source-over'}
 
-  // the hand, when not pressing (mouse only)
-  if(!P.on&&s.cur.seen){g.globalAlpha=.45;g.fillStyle='hsl(40,40%,90%)';g.beginPath();g.arc(s.cur.x,s.cur.y,2.2*S,0,TAU);g.fill()}
+  // the hand's own light, whenever it is not pressing
+  {const C=s.cur;if(!P.on&&C.a>.01){const br=REDUCED?1:1+Math.sin(clock*2.3)*.12;g.globalCompositeOperation='lighter';glow(CREAM,C.lx,C.ly,50*S*br,.34*C.a);g.globalCompositeOperation='source-over';
+    g.globalAlpha=.75*C.a;g.fillStyle='hsl(40,45%,92%)';g.beginPath();g.arc(C.lx,C.ly,2.4*S,0,TAU);g.fill()}}
   if(s.beat==='fin'){g.globalAlpha=smooth(3,10,T-s.finAt)*.4;g.fillStyle='hsl(230,30%,4%)';g.fillRect(0,0,W,H)}
   g.globalAlpha=1;
 }
@@ -314,18 +332,18 @@ function frame(t){requestAnimationFrame(frame);const dt=last?Math.min((t-last)/1
 
 /* ---------- input: one gesture, press and hold ---------- */
 let pid=null;
-function down(x,y){const P=st.press;P.on=true;P.tx=P.x=x;P.ty=P.y=y;P.ax=x;P.ay=y;P.still=0;P.r=Math.min(P.r,14*S);st.last.x=x;st.last.y=y}
+function down(x,y){st.idle=0;const P=st.press;P.a=Math.max(P.a,.6);ripple(x,y,6*S,34*S,.9,'cream',.35);P.on=true;P.tx=P.x=x;P.ty=P.y=y;P.ax=x;P.ay=y;P.still=0;P.r=Math.min(P.r,14*S);st.last.x=x;st.last.y=y}
 function up(){st.press.on=false}
 cv.addEventListener('pointerdown',e=>{if(mode!=='play'||pid!==null)return;e.preventDefault();if(AU.ctx&&AU.ctx.state!=='running'&&!AU.muted)AU.ctx.resume().catch(()=>{});
-  pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}st.cur.x=e.clientX;st.cur.y=e.clientY;down(e.clientX,e.clientY)},{passive:false});
-cv.addEventListener('pointermove',e=>{if(mode!=='play')return;if(e.pointerType==='mouse'){st.cur.x=e.clientX;st.cur.y=e.clientY;st.cur.seen=true}
+  pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}const C=st.cur;C.x=e.clientX;C.y=e.clientY;if(e.pointerType==='mouse')C.seen=true;else{C.touch=true;if(C.a<.05){C.lx=C.x;C.ly=C.y}}down(e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('pointermove',e=>{if(mode!=='play')return;st.idle=0;if(e.pointerType==='mouse'){const C=st.cur;if(!C.seen&&C.a<.05){C.lx=e.clientX;C.ly=e.clientY}C.x=e.clientX;C.y=e.clientY;C.seen=true}else if(e.pointerId===pid){st.cur.x=e.clientX;st.cur.y=e.clientY}
   if(e.pointerId===pid){st.press.tx=e.clientX;st.press.ty=e.clientY;st.last.x=e.clientX;st.last.y=e.clientY}});
 const lift=e=>{if(e.pointerId!==pid)return;pid=null;up()};
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')st.cur.seen=false});
 document.addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){if(mode!=='intro')toggleMute();return}
-  if(mode!=='play')return;
-  if(e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key)}
+  if(mode!=='play')return;st.idle=0;
+  if(e.key.startsWith('Arrow')){st.cur.seen=true;e.preventDefault();keys.add(e.key)}
   if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat&&!st.press.on)down(st.cur.x,st.cur.y)}});
 document.addEventListener('keyup',e=>{keys.delete(e.key);if(e.key===' '&&pid===null)up()});
 window.addEventListener('blur',()=>{keys.clear();if(pid===null)up()});
@@ -336,6 +354,7 @@ function begin(withSound){
   AU.init(!withSound);muteUI();st=fresh();mode='play';pid=null;
   document.body.classList.add('playing');$('intro').classList.add('off');$('intro').inert=true;
   $('end').classList.remove('on');$('end').setAttribute('aria-hidden','true');$('again').tabIndex=-1;
+  ripple(W/2,H/2,10*S,120*S,2.6,'amber',.5);AU.bell(69,.03,3.2,.35,0);
   cv.focus({preventScroll:true});last=performance.now();say('A small warm light. Press and hold to give it your attention.');
 }
 $('begin').onclick=()=>begin(true);$('silent').onclick=()=>begin(false);$('again').onclick=()=>begin(!AU.muted);
