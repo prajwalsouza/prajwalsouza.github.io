@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<meta name="description" content="Unsung. A small, wordless game poem about attention, for one finger and a little time.">
+<title>unsung — a game poem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311131a'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23f0a845' fill-opacity='.18'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f0a845'/%3E%3C/svg%3E">
+<style>
+/* A game poem. One canvas, one held gesture, one warm light. No words inside the poem. */
+:root{
+  color-scheme:dark;
+  --ink:hsla(228,24%,8%,1);
+  --paper:hsla(40,30%,90%,.92);
+  --muted:hsla(40,14%,78%,.55);
+  --glass:hsla(228,30%,14%,.32);
+  --glass-hi:hsla(228,30%,20%,.5);
+  --rim:hsla(40,30%,92%,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none}
+body{font:13px/1.5 system-ui,sans-serif;color:var(--paper)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+@media (pointer:fine){body.playing canvas{cursor:none}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.btn{position:fixed;width:40px;height:40px;border-radius:50%;border:1px solid var(--rim);background:var(--glass);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:0;transition:opacity 1.2s ease,background .3s;z-index:6}
+.btn:hover{background:var(--glass-hi)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#mute{top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));opacity:0;pointer-events:none}
+body.playing #mute{opacity:.55;pointer-events:auto}
+body.playing #mute:hover{opacity:1}
+#intro,#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4;pointer-events:none}
+#intro{justify-content:center;padding-bottom:12vh;transition:opacity 1.4s,visibility 1.4s}
+#intro.off{opacity:0;visibility:hidden}
+#intro>*{pointer-events:auto}
+.over{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+h1,.endtitle{font:italic 400 clamp(72px,15vw,156px)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.06em;margin:0 0 34px;padding-right:.08em;color:var(--paper);text-shadow:0 0 40px hsla(40,60%,80%,.12)}
+#begin{border:1px solid var(--rim);background:hsla(40,30%,92%,.04);border-radius:32px;padding:15px 27px;display:inline-flex;gap:26px;align-items:center;font-size:12px;letter-spacing:.06em;min-height:50px;transition:background .25s,transform .25s}
+#begin:hover{background:hsla(40,30%,92%,.1);transform:translateY(-2px)}
+#silent{border:0;background:none;color:var(--muted);padding:14px;font-size:10px;letter-spacing:.06em;margin-top:4px}
+.fine{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:9px;letter-spacing:.17em;color:var(--muted);pointer-events:none!important}
+#end{justify-content:flex-start;padding-top:calc(15vh + env(safe-area-inset-top,0px));opacity:0;visibility:hidden;transition:opacity 4s,visibility 4s}
+#end.on{opacity:1;visibility:visible}
+#end .endtitle{font-size:clamp(48px,9vw,92px);opacity:.82;margin:0}
+#again{position:fixed;left:50%;bottom:calc(11% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);pointer-events:auto;background:var(--glass);border:1px solid var(--rim);border-radius:30px;padding:14px 25px;letter-spacing:.13em;font-size:10px;transition:background .25s}
+#again:hover{background:var(--glass-hi)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:600px){#intro{padding-bottom:18vh}h1{font-size:25vw;margin-bottom:28px}.over{font-size:9px}.fine{font-size:8px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.3s!important}#begin:hover{transform:none}#end{transition-duration:1.5s!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A wordless game poem. Press and hold to give attention; hold still and it widens. Space also holds, arrow keys move.">This poem needs a browser with Canvas support.</canvas>
+<button id="mute" class="btn" aria-label="Mute sound" aria-pressed="false" title="Sound · M"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path id="mx" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button>
+<main id="intro"><div class="over">a game poem</div><h1>unsung</h1><button id="begin">begin with sound <span aria-hidden="true">↗</span></button><button id="silent">begin without sound</button><div class="fine">2–3 MINUTES &nbsp; / &nbsp; TOUCH OR MOUSE</div></main>
+<div id="end" aria-hidden="true"><div class="endtitle">unsung</div><button id="again" tabindex="-1">once more ↗</button></div>
+<div class="sr" id="status" aria-live="polite"></div>
+<script>
+/* Unsung. After Tagore, Gitanjali 13: "I have spent my days in stringing and in unstringing my instrument."
+   One gesture, press and hold: your attention, a pool of light that widens when you are still.
+   tending → checking → jabbing → trying to save → grieving → stilling → receiving.
+   No frameworks, recordings, fonts or network requests. All sound is Web Audio. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
+const TAU=Math.PI*2,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)},smooth=(a,b,t)=>ease((t-a)/(b-a));
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=13;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296},rand=(a,b)=>mix(a,b,rnd());
+const say=s=>{$('status').textContent=s};
+
+/* ---------- story timings (seconds) ---------- */
+const VIGIL_MIN=14,VIGIL_FORCE=30,VIGIL_LEN=22,COMP_LEN=32,LOSS_LEN=12,HOLLOW_AUTO=40,QUIET_LEN=2.5,FIN_AFTER=11;
+const SONG=[50,57,62,66,69,76],NEW_NOTE=81,HUSH=[79,76,74,71,69];
+
+/* ---------- sound ---------- */
+class Sound{
+  constructor(){this.ctx=null;this.muted=false;this.voices=[];this.vAt=0}
+  init(muted){
+    this.muted=muted;
+    if(this.ctx){this.ctx.resume().catch(()=>{});this.applyMute();return}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    try{
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+      const c=this.ctx=new AC({latencyHint:'interactive'});
+      const u=c.createBufferSource();u.buffer=c.createBuffer(1,1,c.sampleRate);u.connect(c.destination);u.start();
+      this.master=c.createGain();this.master.gain.value=0;
+      const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=3.5;comp.attack.value=.005;comp.release.value=.25;
+      this.master.connect(comp);comp.connect(c.destination);
+      this.rev=c.createConvolver();this.rev.buffer=this.impulse(3.6,2.4);const wet=c.createGain();wet.gain.value=.6;this.rev.connect(wet);wet.connect(this.master);
+      this.fx=c.createGain();this.fx.gain.value=.9;this.fx.connect(this.master);const fs=c.createGain();fs.gain.value=.4;this.fx.connect(fs);fs.connect(this.rev);
+      // the song of the ember: one voice per note, each faded in by how much it has bloomed
+      this.songF=c.createBiquadFilter();this.songF.type='lowpass';this.songF.frequency.value=700;this.songF.Q.value=.4;
+      const sb=c.createGain();sb.gain.value=1;this.songF.connect(sb);sb.connect(this.master);const ss=c.createGain();ss.gain.value=.55;sb.connect(ss);ss.connect(this.rev);
+      for(const m of [...SONG,NEW_NOTE]){const f=440*2**((m-69)/12),vg=c.createGain();vg.gain.value=0;
+        const a=c.createOscillator();a.type='sine';a.frequency.value=f;const b=c.createOscillator();b.type='triangle';b.frequency.value=f;b.detune.value=6;const bg=c.createGain();bg.gain.value=.25;
+        const lfo=c.createOscillator();lfo.frequency.value=rand(.08,.2);const lg=c.createGain();lg.gain.value=3;lfo.connect(lg);lg.connect(a.detune);
+        a.connect(vg);b.connect(bg);bg.connect(vg);vg.connect(this.songF);a.start();b.start();lfo.start();this.voices.push(vg)}
+      const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;this.noise=nb;
+      this.applyMute();
+    }catch(e){this.ctx=null}
+  }
+  impulse(sec,decay){const c=this.ctx,n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){lp=lp*.55+(Math.random()*2-1)*.45;d[i]=lp*Math.pow(1-i/n,decay)}}return b}
+  ok(){return this.ctx&&this.ctx.state==='running'&&!this.muted}
+  applyMute(){if(!this.ctx)return;const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.setTargetAtTime(this.muted?0:.9,t,this.muted?.05:.6)}
+  setMute(m){this.muted=m;if(this.ctx&&!m)this.ctx.resume().catch(()=>{});this.applyMute()}
+  song(levels,cut,tc=.25){if(!this.ctx)return;const t=this.ctx.currentTime;levels.forEach((v,i)=>this.voices[i]&&this.voices[i].gain.setTargetAtTime(v*.03,t,tc));this.songF.frequency.setTargetAtTime(cut,t,tc)}
+  out(pan){const c=this.ctx;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(pan,-.8,.8);p.connect(this.fx);return p}return this.fx}
+  env(t,a,v,d,dest){const e=this.ctx.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+a);e.gain.exponentialRampToValueAtTime(.0001,t+a+d);e.connect(dest);return e}
+  tone(type,f,t,a,v,d,dest,f2){const o=this.ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+a+d);o.connect(this.env(t,a,v,d,dest));o.start(t);o.stop(t+a+d+.05)}
+  bell(m,v=.05,d=2.4,delay=0,pan=0){if(!this.ok())return;const f=440*2**((m-69)/12),t=this.ctx.currentTime+delay,o=this.out(pan);
+    this.tone('sine',f,t,.004,v,d,o);this.tone('sine',f*2.002,t,.003,v*.2,d*.35,o);this.tone('sine',f*3.98,t,.002,v*.06,d*.14,o)}
+  // a messenger: small, dry, grey; louder the longer it is ignored
+  tick(v,pan){if(!this.ok())return;const t=this.ctx.currentTime,o=this.out(pan),f=rand(2200,2600);this.tone('triangle',f,t,.002,v,.04,o);this.tone('sine',f*1.5,t+.07,.002,v*.6,.035,o)}
+  // checking: "is it…?" rising, then the hollow nothing
+  gather(pan){if(!this.ok())return;const t=this.ctx.currentTime,o=this.out(pan);this.tone('sine',988,t,.006,.018,.12,o);this.tone('sine',1319,t+.16,.006,.018,.16,o)}
+  hollow(pan){if(!this.ok())return;const c=this.ctx,t=c.currentTime,o=this.out(pan);const s=c.createBufferSource();s.buffer=this.noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;
+    bp.frequency.setValueAtTime(900,t);bp.frequency.exponentialRampToValueAtTime(220,t+.55);s.connect(bp);bp.connect(this.env(t,.02,.06,.55,o));s.start(t,Math.random()*.3,.7);this.tone('sine',150,t,.006,.035,.3,o,92)}
+  hush(i,pan){this.bell(HUSH[i%HUSH.length],.026,2.6,0,pan)}
+  step(pan,k){if(!this.ok())return;const c=this.ctx,t=c.currentTime,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.connect(this.env(t,.004,.07,.28,this.out(pan)));
+    const o=c.createOscillator();o.type='triangle';o.frequency.value=k?98:73.4;o.connect(lp);o.start(t);o.stop(t+.35)}
+}
+const AU=new Sound();
+
+/* ---------- canvas ---------- */
+let W=1,H=1,DPR=1,S=1,bg=null;
+function sprite(h,s,l,size=128){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),r=size/2,gr=x.createRadialGradient(r,r,0,r,r,r);
+  gr.addColorStop(0,`hsla(${h},${s}%,${l}%,1)`);gr.addColorStop(.18,`hsla(${h},${s}%,${l}%,.55)`);gr.addColorStop(.5,`hsla(${h},${s}%,${l}%,.14)`);gr.addColorStop(1,`hsla(${h},${s}%,${l}%,0)`);x.fillStyle=gr;x.fillRect(0,0,size,size);return c}
+const CREAM=sprite(40,55,90),AMBER=sprite(36,92,62),POOL=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,'hsla(40,50%,88%,.5)');gr.addColorStop(.55,'hsla(40,45%,84%,.2)');gr.addColorStop(.78,'hsla(40,40%,80%,.08)');gr.addColorStop(1,'hsla(40,40%,80%,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return c})();
+function buildBg(){bg=document.createElement('canvas');bg.width=Math.round(W*DPR);bg.height=Math.round(H*DPR);const x=bg.getContext('2d');x.scale(DPR,DPR);
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'hsl(228,24%,10%)');gr.addColorStop(.6,'hsl(230,22%,8%)');gr.addColorStop(1,'hsl(232,20%,6%)');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  const vg=x.createRadialGradient(W/2,H*.48,Math.min(W,H)*.25,W/2,H/2,Math.hypot(W,H)*.62);vg.addColorStop(0,'hsla(230,30%,3%,0)');vg.addColorStop(1,'hsla(230,30%,3%,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  const t=document.createElement('canvas');t.width=t.height=160;const tx=t.getContext('2d'),im=tx.createImageData(160,160);
+  for(let i=0;i<im.data.length;i+=4){const v=Math.random();im.data[i]=im.data[i+1]=im.data[i+2]=v>.5?230:10;im.data[i+3]=Math.random()<.5?Math.floor(Math.random()*10):0}
+  tx.putImageData(im,0,0);x.fillStyle=x.createPattern(t,'repeat');x.fillRect(0,0,W,H)}
+// the messengers' places, as fractions of an ellipse around the centre
+const SPOTS=[[200,.95],[-25,.92],[128,.9],[-102,.88],[58,.95]];
+function placeSpot(sp){const a=sp.deg*Math.PI/180;sp.x=W*.5+Math.cos(a)*W*.36*sp.k;sp.y=H*.5+Math.sin(a)*H*.33*sp.k}
+function resize(){
+  const ow=W,oh=H;W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);DPR=Math.min(2,devicePixelRatio||1);S=clamp(Math.min(W,H)/640,.62,1.3);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);buildBg();
+  if(st&&ow>1){const sx=W/ow,sy=H/oh;for(const o of [st.press,st.cur,st.ember,st.visitor,st.last])if(o){o.x*=sx;o.y*=sy;if('tx' in o){o.tx*=sx;o.ty*=sy;o.ax*=sx;o.ay*=sy}}for(const sp of st.spots)placeSpot(sp)}}
+
+/* ---------- state ---------- */
+let mode='intro',st=null,clock=0,last=0;
+const keys=new Set();
+function fresh(){seed=13;const s={
+  T:0,beat:'tender',beatAt:0,
+  press:{on:false,x:W/2,y:H/2,tx:W/2,ty:H/2,ax:W/2,ay:H/2,still:0,r:0,a:0},
+  cur:{x:W/2,y:H/2,seen:false},last:{x:W/2,y:H/2},
+  ember:{x:W/2,y:H/2,warm:.22,bloom:0,bloomed:false,alive:true,born:0,heldOnce:false},
+  spots:SPOTS.map(([deg,k])=>{const sp={deg,k,state:'off',next:0,pressure:0,lastPulse:-9,t:0,wear:[],dim:0,hushA:1,x:0,y:0};placeSpot(sp);return sp}),
+  ripples:[],calls:0,ashNext:0,autoNext:0,hushes:0,visitor:null,stepAt:0,stepK:0,songAt:0,ended:false,finAt:0,quietAt:0,reachedAt:0};
+  return s}
+st=fresh();
+
+function ripple(x,y,r0,r1,dur,kind,a){st.ripples.push({x,y,r0,r1,dur:REDUCED?dur*1.3:dur,kind,a,t:0})}
+function setBeat(b){
+  const s=st;s.beat=b;s.beatAt=s.T;
+  if(b==='vigil'){activate(0);say('Something at the edge is calling.')}
+  if(b==='compulse'){activate(3)}
+  if(b==='loss'){s.calls=0;for(const sp of s.spots)if(sp.state==='idle'||sp.state==='off'){sp.state='ping';sp.t=0;sp.lastPulse=s.T-rand(0,1)}}
+  if(b==='hollow'){s.ashNext=s.T+8;s.autoNext=s.T+HOLLOW_AUTO;say('The warm light has gone out.')}
+  if(b==='quiet'){s.quietAt=s.T;say('Everything is quiet.')}
+  if(b==='reached'){s.reachedAt=s.T;say('Someone brought the warm light to you.')}
+  if(b==='fin'){s.finAt=s.T}
+}
+function activate(i){const sp=st.spots[i];if(sp.state!=='off')return;sp.state='idle';sp.next=st.T+.6}
+function interval(){const s=st,b=s.beat;if(b==='vigil')return rand(6,8);if(b==='compulse')return mix(5,1.8,clamp((s.T-s.beatAt)/COMP_LEN))*rand(.85,1.15);if(b==='loss')return rand(.8,1.4);return rand(2.2,3)}
+const hushMode=()=>st.beat==='hollow';
+function goOut(){const s=st,E=s.ember;E.alive=false;E.warm=0;E.bloom=0;AU.song([0,0,0,0,0,0,0],400,.18);AU.bell(38,.06,5.5,.05,0);AU.bell(45,.035,5.5,.5,0);
+  ripple(E.x,E.y,6*S,110*S,3.6,'amber',.4);
+  // the loss jolts the hand: attention contracts, and stillness has to be found again
+  const P=s.press;P.still=0;P.ax=P.x;P.ay=P.y;P.r=Math.min(P.r,38*S);s.graceTo=s.T+4;setBeat('hollow')}
+
+/* ---------- update ---------- */
+function update(dt){
+  const s=st,T=(s.T+=dt),P=s.press,E=s.ember,post=s.beat==='hollow'||s.beat==='quiet'||s.beat==='reached'||s.beat==='fin';
+  // keyboard: arrows move the cursor (and the pool while held)
+  if(keys.size){const v=330*S*dt;let kx=0,ky=0;if(keys.has('ArrowLeft'))kx--;if(keys.has('ArrowRight'))kx++;if(keys.has('ArrowUp'))ky--;if(keys.has('ArrowDown'))ky++;
+    s.cur.x=clamp(s.cur.x+kx*v,6,W-6);s.cur.y=clamp(s.cur.y+ky*v,6,H-6);if(P.on){P.tx=s.cur.x;P.ty=s.cur.y}}
+
+  // the pool of attention: follows the hand, widens when the hand is still
+  const k=1-Math.exp(-dt*16);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+  const base=38*S;
+  if(P.on){if(Math.hypot(P.x-P.ax,P.y-P.ay)>14*S){P.ax=P.x;P.ay=P.y;P.still=0}else P.still+=dt;
+    if(P.still>.25&&T>=(s.graceTo||0)){const rate=post?(22+30*P.still)*S:26*S,cap=post?Math.hypot(W,H)*1.05:118*S;P.r=Math.min(cap,Math.max(P.r,base)+rate*dt*(REDUCED?.8:1))}
+    else P.r+=(base-P.r)*(1-Math.exp(-dt*(P.r<base?10:3)));
+    P.a=Math.min(1,P.a+dt*4)}
+  else{P.a=Math.max(0,P.a-dt*1.6);P.still=0}
+
+  // the ember: warmed by attention, blooming with stillness, cooling when left
+  const attended=E.alive&&P.on&&Math.hypot(P.x-E.x,P.y-E.y)<P.r*.9+10*S;
+  if(E.alive&&s.beat!=='reached'&&s.beat!=='fin'){
+    const b=s.beat,lq=b==='loss'?(T-s.beatAt)/LOSS_LEN:0,cap=b==='loss'?1-smooth(.12,1,lq):1;
+    const decay={tender:.035,vigil:.05,compulse:.065,loss:.3}[b]||.05,floor={tender:.22,vigil:.1,compulse:.06,loss:0}[b]||0;
+    if(attended){E.heldOnce=true;E.warm=Math.min(1,E.warm+dt*.5);E.bloom=Math.min(1,E.bloom+dt*(.09+.16*clamp(P.still/1.5)))}
+    else{if(E.warm>floor)E.warm=Math.max(floor,E.warm-dt*decay);E.bloom=Math.max(0,E.bloom-dt*(b==='tender'?.045:.09))}
+    E.warm=Math.min(E.warm,cap);E.bloom=Math.min(E.bloom,cap,E.warm+.15);
+    if(E.bloom>.72)E.bloomed=true;
+    if(b==='loss'){for(const at of [1,5,9])if(s.calls<3&&lq*LOSS_LEN>=at&&s.calls===[1,5,9].indexOf(at)){s.calls++;ripple(E.x,E.y,10*S,190*S,3.2,'amber',.5);AU.bell([69,66,62][s.calls-1],.045,3.4,0,0)}
+      if(T-s.beatAt>=LOSS_LEN)goOut()}}
+  if(E.alive&&(s.beat==='reached'||s.beat==='fin')){E.warm=Math.min(1,E.warm+dt*.6);E.bloom=Math.min(1,E.bloom+dt*.35)}
+  // at the end the two lights drift together to rest below the returning title
+  if(E.alive&&s.beat==='fin'){const q=1-Math.exp(-dt*.35);E.x+=(W*.5-E.x)*q;E.y+=(H*.58-E.y)*q}
+
+  // the song follows the ember
+  if(T-s.songAt>.05){s.songAt=T;let lv=[0,0,0,0,0,0,0],cut=500;
+    if(E.alive){const v=E.bloom*5.4+.85;for(let i=0;i<6;i++)lv[i]=clamp(v-i)*(.25+.75*E.warm);
+      if(s.beat==='loss'&&!REDUCED){const w=.6+.4*Math.sin(T*5.3)*Math.sin(T*1.9);lv=lv.map(x=>x*w)}
+      if(s.beat==='reached'||s.beat==='fin')lv[6]=clamp((T-s.reachedAt-1.5)/3)*.8;
+      if(s.beat==='fin'){const f=1-smooth(2,9,T-s.finAt);lv=lv.map(x=>x*f)}
+      cut=600+E.bloom*1700}
+    AU.song(lv,cut,s.beat==='fin'?.6:.25)}
+
+  // beats
+  const b=s.beat;
+  if(b==='tender'&&((E.bloomed&&T>=VIGIL_MIN)||T>=VIGIL_FORCE))setBeat('vigil');
+  if(b==='vigil'){const t=T-s.beatAt;if(t>=12)activate(1);if(t>=20)activate(2);if(t>=VIGIL_LEN)setBeat('compulse')}
+  if(b==='compulse'){if(T-s.beatAt>=8)activate(4);if(T-s.beatAt>=COMP_LEN)setBeat('loss')}
+  if(b==='hollow'){
+    if(T>=s.ashNext){s.ashNext=T+5;ripple(E.x,E.y,8*S,46*S,2.4,'ash',.32)}
+    if(T>=s.autoNext){s.autoNext=T+3;const sp=s.spots.find(q=>q.state!=='hushed'&&q.state!=='hushing');if(sp)hushSpot(sp)}
+    if(s.spots.every(q=>q.state==='hushed'))setBeat('quiet')}
+  if(b==='quiet'&&T-s.quietAt>=QUIET_LEN&&!s.visitor){const tx=P.on?P.x:s.last.x,ty=P.on?P.y:s.last.y;
+    s.visitor={x:tx<W/2?W+30*S:-30*S,y:mix(ty,H*.5,.4),born:T};say('Someone is coming.')}
+  if(b==='reached'&&T-s.reachedAt>=FIN_AFTER)setBeat('fin');
+  if(b==='fin'&&!s.ended&&T-s.finAt>7){s.ended=true;$('end').classList.add('on');$('end').setAttribute('aria-hidden','false');$('again').tabIndex=0;say('The poem has ended.')}
+
+  // the visitor, carrying a light, comes to wherever you are
+  const V=s.visitor;
+  if(V&&b==='quiet'){const tx=P.on?P.x:s.last.x,ty=P.on?P.y:s.last.y,dx=tx-V.x,dy=ty-V.y,d=Math.hypot(dx,dy)||1;
+    const sp=Math.max(55*S,Math.hypot(W,H)/11);if(d>6*S){const st2=Math.min(d,sp*dt);V.x+=dx/d*st2;V.y+=dy/d*st2}
+    if(T-s.stepAt>.85&&d>30*S){s.stepAt=T;s.stepK^=1;AU.step((V.x/W)*2-1,s.stepK)}
+    if(d<=8*S){E.alive=true;E.x=V.x;E.y=V.y;E.warm=.5;E.bloom=.1;E.born=T;ripple(V.x,V.y,8*S,170*S,2.8,'amber',.55);[74,78,81,86].forEach((m,i)=>AU.bell(m,.04-i*.004,4,i*.3,0));setBeat('reached')}}
+  if(V&&(b==='reached'||b==='fin')){const a=clock*.4,r=44*S;V.x+=(E.x+Math.cos(a)*r-V.x)*(1-Math.exp(-dt*1.2));V.y+=(E.y+Math.sin(a)*r*.7-V.y)*(1-Math.exp(-dt*1.2))}
+
+  // the messengers
+  for(let i=0;i<s.spots.length;i++){const sp=s.spots[i];if(sp.state==='off'||sp.state==='hushed')continue;sp.t+=dt;sp.vis=Math.min(1,(sp.vis||0)+dt*.8);
+    const d=Math.hypot(P.x-sp.x,P.y-sp.y),pan=(sp.x/W)*2-1;
+    // the world answers stillness: near a still pool, the calling slows and dims
+    const dimT=P.on&&P.still>.8&&b!=='loss'?clamp((P.r+90*S-d)/(90*S)):0;sp.dim+=(dimT-sp.dim)*(1-Math.exp(-dt*2.5));
+    if(sp.state==='hushing'){sp.hushA=Math.max(0,1-sp.t/1.8);if(sp.t>=1.8)sp.state='hushed';continue}
+    if(hushMode()&&T>=(s.graceTo||0)&&P.on&&P.still>=1.2&&d<P.r&&(sp.state==='idle'||sp.state==='ping')){hushSpot(sp);continue}
+    if(sp.state==='idle'&&T>=sp.next&&b!=='quiet'){sp.state='ping';sp.t=0;sp.pressure=0;sp.lastPulse=T-9}
+    if(sp.state==='ping'){sp.pressure=Math.min(1,sp.pressure+dt/(b==='loss'?3:14));const period=mix(2.2,.85,sp.pressure)*(1+sp.dim*1.8);
+      if(T-sp.lastPulse>=period){sp.lastPulse=T;ripple(sp.x,sp.y,6*S,mix(22,40,sp.pressure)*S,1.1,'grey',mix(.3,.6,sp.pressure)*(1-sp.dim*.7));AU.tick((.013+.03*sp.pressure)*(1-sp.dim*.7),pan)}
+      if(P.on&&d<P.r+4*S&&!(hushMode()&&P.still>=1.2)){sp.state='gather';sp.t=0;AU.gather(pan)}}
+    if(sp.state==='gather'&&sp.t>=.45){sp.state='open';sp.t=0;AU.hollow(pan);const n=sp.wear.length;sp.wear.push({a:-Math.PI/2+n*.55,r:(19+Math.floor(n/11)*5)*S})}
+    if(sp.state==='open'&&sp.t>=.65){sp.state='close';sp.t=0}
+    if(sp.state==='close'&&sp.t>=.3){sp.state='idle';sp.t=0;sp.next=T+interval()}
+  }
+  for(const r of s.ripples)r.t+=dt;s.ripples=s.ripples.filter(r=>r.t<r.dur);
+}
+function hushSpot(sp){sp.state='hushing';sp.t=0;AU.hush(st.hushes++,(sp.x/W)*2-1);ripple(sp.x,sp.y,4*S,30*S,2,'cream',.25)}
+
+/* ---------- render ---------- */
+function glow(img,x,y,size,a){if(a<=.002||size<=0)return;g.globalAlpha=a;g.drawImage(img,x-size/2,y-size/2,size,size)}
+function render(){
+  const s=st,T=s.T,P=s.press,E=s.ember,playing=mode!=='intro';
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(bg,0,0);g.setTransform(DPR,0,0,DPR,0,0);
+  if(!playing){g.globalCompositeOperation='lighter';const b=.5+.5*Math.sin(clock*1.1);glow(AMBER,W/2,H*.5,40*S,.12+b*.05);g.globalCompositeOperation='source-over';return}
+
+  // the pool of attention
+  if(P.a>0){const r=Math.max(P.r,4*S);g.globalCompositeOperation='lighter';glow(POOL,P.x,P.y,r*2.3,P.a*.85*Math.pow(Math.min(1,150*S/r),.75));g.globalCompositeOperation='source-over';
+    g.globalAlpha=P.a*.16*Math.min(1,600*S/r);g.strokeStyle='hsl(40,40%,86%)';g.lineWidth=1;g.beginPath();g.arc(P.x,P.y,r,0,TAU);g.stroke()}
+
+  // ripples
+  for(const r of s.ripples){const f=r.t/r.dur,rad=mix(r.r0,r.r1,1-Math.pow(1-f,2));g.globalAlpha=(1-f)*r.a;
+    g.strokeStyle=r.kind==='amber'?'hsl(36,90%,66%)':r.kind==='ash'?'hsl(36,40%,72%)':r.kind==='cream'?'hsl(40,40%,88%)':'hsl(222,9%,64%)';g.lineWidth=r.kind==='grey'?1:1.2;g.beginPath();g.arc(r.x,r.y,rad,0,TAU);g.stroke()}
+
+  // the messengers' places
+  for(const sp of s.spots){if(sp.state==='off'||sp.state==='hushed')continue;const fa=sp.hushA*(sp.vis||0);
+    for(const w of sp.wear){g.globalAlpha=.3*fa;g.fillStyle='hsl(222,8%,70%)';g.beginPath();g.arc(sp.x+Math.cos(w.a)*w.r,sp.y+Math.sin(w.a)*w.r,1.2*S,0,TAU);g.fill()}
+    let ringR=8*S,dotA=.38,open=0;
+    if(sp.state==='ping'){const ph=clamp((T-sp.lastPulse)/.35);dotA=mix(.85,.45,ph)*(1-sp.dim*.55);ringR=(8+sp.pressure*3)*S}
+    if(sp.state==='gather'){const q=ease(sp.t/.45);ringR=mix(9,22,q)*S;dotA=.9}
+    if(sp.state==='open'){open=1;ringR=24*S}
+    if(sp.state==='close'){open=1-ease(sp.t/.3);ringR=mix(24,8,ease(sp.t/.3))*S}
+    if(sp.state==='hushing'){ringR=8*S*sp.hushA}
+    if(open>0){g.globalAlpha=open*.96*fa;g.fillStyle='hsl(230,30%,3%)';g.beginPath();g.arc(sp.x,sp.y,ringR,0,TAU);g.fill()}
+    g.globalAlpha=(open>0?.5:.2+(sp.state==='gather'?.35:0))*fa*(1-sp.dim*.5);g.strokeStyle='hsl(222,9%,70%)';g.lineWidth=1.1;g.beginPath();g.arc(sp.x,sp.y,ringR,0,TAU);g.stroke();
+    if(open<.5){g.globalAlpha=dotA*fa*(1-open*2);g.fillStyle='hsl(222,10%,74%)';g.beginPath();g.arc(sp.x,sp.y,2.4*S,0,TAU);g.fill()}}
+
+  // the ember, or its ash
+  if(E.alive){const b=E.bloom,w=E.warm,born=smooth(0,1.5,T-(E.born||0)),fl=s.beat==='loss'&&!REDUCED?.75+.25*Math.sin(clock*23)*Math.sin(clock*6.1):1,breath=REDUCED?1:1+Math.sin(clock*1.3)*.06;
+    g.globalCompositeOperation='lighter';
+    glow(AMBER,E.x,E.y,(34+90*w+70*b)*S*breath,(.22+.5*w)*fl*born);
+    const n=7,len=(3+20*b)*S,rot=REDUCED?0:clock*.08;
+    for(let i=0;i<n&&b>.02;i++){const a=rot+i*TAU/n;g.save();g.translate(E.x+Math.cos(a)*len*.55,E.y+Math.sin(a)*len*.55);g.rotate(a);g.globalAlpha=.28*b*fl*born;g.fillStyle='hsl(36,92%,64%)';g.beginPath();g.ellipse(0,0,len*.6,len*.2,0,0,TAU);g.fill();g.restore()}
+    g.globalAlpha=Math.min(1,.55+.45*w)*fl*born;g.fillStyle=`hsl(38,96%,${mix(60,76,w)}%)`;g.beginPath();g.arc(E.x,E.y,(2.4+2.6*w+1.2*b)*S,0,TAU);g.fill();
+    if(s.beat==='tender'&&!E.heldOnce&&T>6){const q=(Math.sin(clock*1.6)+1)/2;glow(AMBER,E.x,E.y,120*S,.08+.1*q)}
+    g.globalCompositeOperation='source-over'}
+  else if(s.beat==='hollow'||s.beat==='quiet'){g.globalAlpha=.22;g.strokeStyle='hsl(36,35%,72%)';g.lineWidth=1;g.beginPath();g.arc(E.x,E.y,9*S,0,TAU);g.stroke()}
+
+  // the one who comes
+  const V=s.visitor;
+  if(V){const a=smooth(0,1.5,T-V.born);g.globalCompositeOperation='lighter';glow(CREAM,V.x,V.y,110*S,.55*a);g.globalAlpha=.9*a;g.fillStyle='hsl(40,50%,93%)';g.beginPath();g.arc(V.x,V.y,4*S,0,TAU);g.fill();
+    if(s.beat==='quiet'){const cx=V.x+Math.cos(clock*1.2)*7*S,cy=V.y-6*S+Math.sin(clock*1.2)*4*S;glow(AMBER,cx,cy,44*S,.6*a);g.globalAlpha=a;g.fillStyle='hsl(38,96%,72%)';g.beginPath();g.arc(cx,cy,3*S,0,TAU);g.fill()}
+    g.globalCompositeOperation='source-over'}
+
+  // the hand, when not pressing (mouse only)
+  if(!P.on&&s.cur.seen){g.globalAlpha=.45;g.fillStyle='hsl(40,40%,90%)';g.beginPath();g.arc(s.cur.x,s.cur.y,2.2*S,0,TAU);g.fill()}
+  if(s.beat==='fin'){g.globalAlpha=smooth(3,10,T-s.finAt)*.4;g.fillStyle='hsl(230,30%,4%)';g.fillRect(0,0,W,H)}
+  g.globalAlpha=1;
+}
+
+/* ---------- loop ---------- */
+function frame(t){requestAnimationFrame(frame);const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(document.hidden)return;clock+=dt;try{if(mode==='play')update(dt);render()}catch(e){console.error(e)}}
+
+/* ---------- input: one gesture, press and hold ---------- */
+let pid=null;
+function down(x,y){const P=st.press;P.on=true;P.tx=P.x=x;P.ty=P.y=y;P.ax=x;P.ay=y;P.still=0;P.r=Math.min(P.r,14*S);st.last.x=x;st.last.y=y}
+function up(){st.press.on=false}
+cv.addEventListener('pointerdown',e=>{if(mode!=='play'||pid!==null)return;e.preventDefault();if(AU.ctx&&AU.ctx.state!=='running'&&!AU.muted)AU.ctx.resume().catch(()=>{});
+  pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}st.cur.x=e.clientX;st.cur.y=e.clientY;down(e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('pointermove',e=>{if(mode!=='play')return;if(e.pointerType==='mouse'){st.cur.x=e.clientX;st.cur.y=e.clientY;st.cur.seen=true}
+  if(e.pointerId===pid){st.press.tx=e.clientX;st.press.ty=e.clientY;st.last.x=e.clientX;st.last.y=e.clientY}});
+const lift=e=>{if(e.pointerId!==pid)return;pid=null;up()};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')st.cur.seen=false});
+document.addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){if(mode!=='intro')toggleMute();return}
+  if(mode!=='play')return;
+  if(e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key)}
+  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat&&!st.press.on)down(st.cur.x,st.cur.y)}});
+document.addEventListener('keyup',e=>{keys.delete(e.key);if(e.key===' '&&pid===null)up()});
+window.addEventListener('blur',()=>{keys.clear();if(pid===null)up()});
+function toggleMute(){AU.setMute(!AU.muted);if(!AU.ctx&&!AU.muted)AU.init(false);muteUI()}
+function muteUI(){$('wv').style.display=AU.muted?'none':'';$('mx').style.display=AU.muted?'':'none';$('mute').setAttribute('aria-pressed',String(AU.muted));$('mute').setAttribute('aria-label',AU.muted?'Turn sound on':'Mute sound')}
+$('mute').addEventListener('click',e=>{e.stopPropagation();toggleMute()});
+function begin(withSound){
+  AU.init(!withSound);muteUI();st=fresh();mode='play';pid=null;
+  document.body.classList.add('playing');$('intro').classList.add('off');$('intro').inert=true;
+  $('end').classList.remove('on');$('end').setAttribute('aria-hidden','true');$('again').tabIndex=-1;
+  cv.focus({preventScroll:true});last=performance.now();say('A small warm light. Press and hold to give it your attention.');
+}
+$('begin').onclick=()=>begin(true);$('silent').onclick=()=>begin(false);$('again').onclick=()=>begin(!AU.muted);
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend().catch(()=>{});else if(mode==='play')AU.ctx.resume().catch(()=>{});last=performance.now()});
+window.addEventListener('resize',resize);
+resize();requestAnimationFrame(frame);
+
+if(new URLSearchParams(location.search).has('test'))window.__unsung={
+  snapshot:()=>({mode,beat:st.beat,T:+st.T.toFixed(2),warm:+st.ember.warm.toFixed(2),bloom:+st.ember.bloom.toFixed(2),alive:st.ember.alive,
+    press:{on:st.press.on,r:Math.round(st.press.r),still:+st.press.still.toFixed(2)},spots:st.spots.map(q=>q.state[0]+q.wear.length).join(' '),visitor:!!st.visitor,ended:st.ended,audio:AU.ctx&&AU.ctx.state,W,H,reduced:REDUCED}),
+  advance:(sec,fn)=>{for(let i=0;i<Math.ceil(sec*60);i++){if(fn)fn(st);clock+=1/60;update(1/60)}render()},
+  hold:(x,y)=>{if(!st.press.on)down(x,y);else{st.press.tx=x;st.press.ty=y}},release:()=>up(),
+  ember:()=>({x:st.ember.x,y:st.ember.y}),spot:i=>({x:st.spots[i].x,y:st.spots[i].y,state:st.spots[i].state}),
+  jump:b=>{const E=st.ember;E.bloomed=true;if(b==='vigil')setBeat('vigil');
+    if(b==='compulse'||b==='loss'||b==='hollow'){[0,1,2,3,4].forEach(activate);setBeat('compulse')}
+    if(b==='loss'||b==='hollow')setBeat('loss');if(b==='hollow')goOut()},
+  begin};
+})();
+</script>
+</body>
+</html>
