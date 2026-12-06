@@ -907,7 +907,7 @@ gph2.sliderLabel.innerHTML = gph2.slider.value
 
 gph2.slider.addEventListener('input', function() {
     gph2.sliderLabel.innerHTML = gph2.slider.value
-    gph2.sliderInfo.innerHTML = "Move the <span class='p-lightPink'>slider</span> to choose your answer...  and also, the points <span class='p-lightBlue'>A</span> and <span class='p-lightPurple'>B</span> above are draggable. :)"
+    gph2.sliderInfo.innerHTML = "Set your guess with the <span class='p-lightPink'>slider</span>. You can drag <span class='p-lightBlue'>A</span> and <span class='p-lightPurple'>B</span> to get a feel for it."
 });
 
 
@@ -920,7 +920,7 @@ gph2.lastError = null;
 gph2.checkAnswer = function() {
     let currentError = Math.abs(parseFloat(gph2.slider.value) - gph2.correctAnswer);
     if (currentError < gph2.acceptableError) {
-        gph2.sliderInfo.innerHTML = "Correct! 🎉 The answer you gave is less than " + gph2.acceptableError + " away from the actual value.";
+        gph2.sliderInfo.innerHTML = "Correct! 🎉 You are within " + gph2.acceptableError + " of the answer.";
         upcApp.anim.show();
         upcApp.anim.goToAndPlay(0);
         upcApp.anim.setSpeed(2)
@@ -933,10 +933,10 @@ gph2.checkAnswer = function() {
         if (gph2.lastError === null) {
             gph2.sliderInfo.innerHTML = "Keep trying!";
         } else if (currentError < gph2.lastError) {
-            gph2.sliderInfo.innerHTML = "Warmer! 🔥 Getting closer to the answer. ";
+            gph2.sliderInfo.innerHTML = "Warmer! 🔥";
             document.getElementById("warmerMusic").play();
         } else if (currentError > gph2.lastError) {
-            gph2.sliderInfo.innerHTML = "Colder! 😃 Going far away from the answer.";
+            gph2.sliderInfo.innerHTML = "Colder. 🧊";
             document.getElementById("colderMusic").play();
         }
     }
@@ -1061,7 +1061,7 @@ gph3.sliderLabel.innerHTML = gph3.slider.value
 
 gph3.slider.addEventListener('input', function() {
     gph3.sliderLabel.innerHTML = gph3.slider.value
-    gph3.sliderInfo.innerHTML = "Point <span class='p-lightPurple'>B</span> above is draggable. :)"
+    gph3.sliderInfo.innerHTML = "You can drag point <span class='p-lightPurple'>B</span>."
 });
 
 
@@ -1074,7 +1074,7 @@ gph3.lastError = null;
 gph3.checkAnswer = function() {
     let currentError = Math.abs(parseFloat(gph3.slider.value) - gph3.correctAnswer);
     if (currentError < gph3.acceptableError) {
-        gph3.sliderInfo.innerHTML = "Correct! 🎉 The answer you gave is less than " + gph3.acceptableError + " away from the actual value.";
+        gph3.sliderInfo.innerHTML = "Correct! 🎉 You are within " + gph3.acceptableError + " of the answer.";
         upcApp.anim.show();
         upcApp.anim.goToAndPlay(0);
         upcApp.anim.setSpeed(2)
@@ -1085,10 +1085,10 @@ gph3.checkAnswer = function() {
         if (gph3.lastError === null) {
             gph3.sliderInfo.innerHTML = "Keep trying!";
         } else if (currentError < gph3.lastError) {
-            gph3.sliderInfo.innerHTML = "Warmer! 🔥 Getting closer to the answer. ";
+            gph3.sliderInfo.innerHTML = "Warmer! 🔥";
             document.getElementById("warmerMusic").play();
         } else if (currentError > gph3.lastError) {
-            gph3.sliderInfo.innerHTML = "Colder! 😃 Going far away from the answer.";
+            gph3.sliderInfo.innerHTML = "Colder. 🧊";
             document.getElementById("colderMusic").play();
         }
     }
@@ -1212,7 +1212,7 @@ gph4.sliderLabel.innerHTML = gph4.slider.value
 
 gph4.slider.addEventListener('input', function() {
     gph4.sliderLabel.innerHTML = gph4.slider.value
-    gph4.sliderInfo.innerHTML = "Click/Tap to move Point <span class='p-lightPurple'>B</span>. :)"
+    gph4.sliderInfo.innerHTML = "Click or tap to move point <span class='p-lightPurple'>B</span>."
 });
 
 
@@ -1225,7 +1225,7 @@ gph4.lastError = null;
 gph4.checkAnswer = function() {
     let currentError = Math.abs(parseFloat(gph4.slider.value) - gph4.correctAnswer);
     if (currentError < gph4.acceptableError) {
-        gph4.sliderInfo.innerHTML = "Correct! 🎉 The answer you gave is less than " + gph4.acceptableError + " away from the actual value.";
+        gph4.sliderInfo.innerHTML = "Correct! 🎉 You are within " + gph4.acceptableError + " of the answer.";
         upcApp.anim.show();
         upcApp.anim.goToAndPlay(0);
         upcApp.anim.setSpeed(2)
@@ -1236,10 +1236,10 @@ gph4.checkAnswer = function() {
         if (gph4.lastError === null) {
             gph4.sliderInfo.innerHTML = "Keep trying!";
         } else if (currentError < gph4.lastError) {
-            gph4.sliderInfo.innerHTML = "Warmer! 🔥 Getting closer to the answer. ";
+            gph4.sliderInfo.innerHTML = "Warmer! 🔥";
             document.getElementById("warmerMusic").play();
         } else if (currentError > gph4.lastError) {
-            gph4.sliderInfo.innerHTML = "Colder! 😃 Going far away from the answer.";
+            gph4.sliderInfo.innerHTML = "Colder. 🧊";
             document.getElementById("colderMusic").play();
         }
     }
@@ -1369,7 +1369,7 @@ gph5.setAtValue = function(toSetSliderAt) {
     gph5.sliderLabel.innerHTML = gph5.slider.value + " step" + (gph5.slider.value == 1 ? "" : "s")
     gph5.generateWalk(gph5.slider.value)
     gph5.drawShrinkingRandomWalkPath()
-    gph5.sliderInfo.innerHTML = "There's a lot of steps in this walk. Let's just look at the first " + gph5.slider.value + " step" + (gph5.slider.value == 1 ? "" : "s") +  ". :)"
+    gph5.sliderInfo.innerHTML = "Showing the first " + gph5.slider.value + " step" + (gph5.slider.value == 1 ? "" : "s") + " of an endless walk."
 }
 var sliderProperties = {
     minwidth: '200px',
@@ -1533,7 +1533,7 @@ gph6.displayTrial = function() {
     gph6.eraseWalk()
     gph6.walkedPointsCurrent = gph6.trials[gph6.trialDisplayed]
     gph6.drawShrinkingRandomWalkPath()
-    document.getElementById('random-shrinking-walk-trials-info-for-trial').innerHTML= 'For trial <span class="p-lightPink">' + (gph6.trialDisplayed + 1) + '</span>, the distance was  <span class="p-lightPink">' + gph6.trialsDistances[gph6.trialDisplayed].toFixed(4) + '.</span>. '
+    document.getElementById('random-shrinking-walk-trials-info-for-trial').innerHTML= 'Trial <span class="p-lightPink">' + (gph6.trialDisplayed + 1) + '</span> ended <span class="p-lightPink">' + gph6.trialsDistances[gph6.trialDisplayed].toFixed(4) + '</span> from the origin.'
 
     trialsHolder = document.getElementById("random-shrinking-walk-trials-holder")
     trialsHolder.innerHTML = ""
@@ -1541,7 +1541,7 @@ gph6.displayTrial = function() {
         trialsHolder.innerHTML += "<div class='commonButtonTrial p-2 pl-3 pr-3 mt-1 btn-ignus' id='random-shrinking-walk-trial-" + i + "-button' onclick='gph6.trialDisplayed = " + i + "; gph6.displayTrial()' " + (i == gph6.trialDisplayed ? "style='background-color: var(--lightPink); color: black;'" : "") + ">" + (i + 1) + "</div>"
     }
 
-    document.getElementById('random-shrinking-walk-trials-average-statement').innerHTML= 'Average distance for <span class="p-lightPink">' + gph6.trialsDistances.length + ' trial' +  (gph6.trialsDistances.length != 1 ? 's':'') + '</span> so far, is <span class="p-lightPink">' + (gph6.trialsDistances.reduce((a, b) => a + b, 0)/gph6.trialsDistances.length).toFixed(4) + '.</span>'
+    document.getElementById('random-shrinking-walk-trials-average-statement').innerHTML= 'Average distance for <span class="p-lightPink">' + gph6.trialsDistances.length + ' trial' +  (gph6.trialsDistances.length != 1 ? 's':'') + '</span> so far: <span class="p-lightPink">' + (gph6.trialsDistances.reduce((a, b) => a + b, 0)/gph6.trialsDistances.length).toFixed(4) + '.</span>'
 }
 
 gph6.addNewWalk = function() {
@@ -1601,7 +1601,7 @@ gph6.lastError = null;
 gph6.checkAnswer = function() {
     let currentError = Math.abs(parseFloat(gph6.slider.value) - gph6.correctAnswer);
     if (currentError < gph6.acceptableError) {
-        gph6.sliderInfo.innerHTML = "Correct! 🎉 The answer you gave is less than " + gph6.acceptableError + " away from the actual value.";
+        gph6.sliderInfo.innerHTML = "Correct! 🎉 You are within " + gph6.acceptableError + " of the answer.";
         upcApp.anim.show();
         upcApp.anim.goToAndPlay(0);
         upcApp.anim.setSpeed(2)
@@ -1614,10 +1614,10 @@ gph6.checkAnswer = function() {
         if (gph6.lastError === null) {
             gph6.sliderInfo.innerHTML = "Keep trying!";
         } else if (currentError < gph6.lastError) {
-            gph6.sliderInfo.innerHTML = "Warmer! 🔥 Getting closer to the answer. ";
+            gph6.sliderInfo.innerHTML = "Warmer! 🔥";
             document.getElementById("warmerMusic").play();
         } else if (currentError > gph6.lastError) {
-            gph6.sliderInfo.innerHTML = "Colder! 😃 Going far away from the answer.";
+            gph6.sliderInfo.innerHTML = "Colder. 🧊";
             document.getElementById("colderMusic").play();
         }
     }
@@ -1841,7 +1841,7 @@ gph7.sliderMoveEvent = function(event) {
 
         if (gph7.slider.max == 4) {
             gph7.slider.max = 15
-            gph7.sliderInfo.innerHTML = "Maybe more trials? 🤔"
+            gph7.sliderInfo.innerHTML = "Try more walks."
             for (m = 4; m < 15; m++) {
                 gph7.addNewWalk()
                 gph7.otherDrawings()
@@ -1849,7 +1849,7 @@ gph7.sliderMoveEvent = function(event) {
         }
         else if(gph7.slider.max == 15) {
             gph7.slider.max = 25
-            gph7.sliderInfo.innerHTML = "Maybe even more trials. :D"
+            gph7.sliderInfo.innerHTML = "More still."
             for (m = 15; m < 25; m++) {
                 gph7.addNewWalk()
                 gph7.otherDrawings()
@@ -1857,7 +1857,7 @@ gph7.sliderMoveEvent = function(event) {
         }
         else if(gph7.slider.max == 25) {
             gph7.slider.max = 100
-            gph7.sliderInfo.innerHTML = "The picture might be clear with more trials."
+            gph7.sliderInfo.innerHTML = "With enough walks, a shape appears."
             for (m = 25; m < 100; m++) {
                 gph7.addNewWalk()
                 gph7.otherDrawings()
@@ -2733,34 +2733,34 @@ gph10.animationGenerator = function() {
     }
 
     gph10.messageOfSteps = [
-        'Shall we begin? :)',
+        'Press Next, or drag the slider.',
         'The focus of the parabola is the <span class="p-brightYellow"> point F</span>.',
         'The focus of the parabola is the <span class="p-brightYellow"> point F</span>.',
-        'The <span class="p-lightGreen">fixed line</span> is the directrix of the parabola..',
-        'The <span class="p-lightGreen">fixed line</span> is the directrix of the parabola. Here it is called the <span class="p-lightGreen"> line L</span>.',
+        'The <span class="p-lightGreen">fixed line</span> is the directrix.',
+        'The <span class="p-lightGreen">fixed line</span> is the directrix. We call it <span class="p-lightGreen">line L</span>.',
         'The vertex of the parabola is the <span class="p-lightPurple"> point C</span>.',
         'The vertex of the parabola is the <span class="p-lightPurple"> point C</span>.',
-        '<span class="p-lightPink">FC</span> is the shortest distance from the parabola to <span class="p-brightYellow"> focus F</span>.',
-        'Let\'s call it <span class="p-lightPink">a</span>.',
-        '<span class="p-lightPink">CL</span> is at the same distance "a" from the vertex to <span class="p-lightGreen"> line L</span>.',
-        'So, <span class="p-lightPink">CL</span> is "a" too.',
-        'There is one point so far, but we can get more points like that forming the  <span class="p-lightPurple">parabola.</span>',
-        'Let\'s draw <span class="p-lightOrange"> line M</span>.',
-        'Let\'s draw <span class="p-lightOrange"> line M</span>.',
-        'The line intersects the parabola at points <span class="p-lightPurple">G </span>..',
-        'The line intersects the parabola at points <span class="p-lightPurple">G </span>...',
-        'The line intersects the parabola at points <span class="p-lightPurple">G </span>and <span class="p-lightPurple">H</span>.',
-        'The line intersects the parabola at points <span class="p-lightPurple">G </span>and <span class="p-lightPurple">H</span>.',
-        'By our understanding of the parabola, point <span class="p-lightPurple">H </span> must be at a distance of <span class="p-lightBlue">2a</span>.',
-        'By our understanding of the parabola, point <span class="p-lightPurple">H </span> must be at a distance of <span class="p-lightBlue">2a</span>.',
-        'Consider point B.',
-        'Consider point B.',
-        'HB must be at a distance of <span class="p-lightPink">a</span>.',
-        'HB must be at a distance of <span class="p-lightPink">a</span>.',
-        'HF must be at a distance of <span class="p-lightBlue">2a</span>.',
-        'HF must be at a distance of <span class="p-lightBlue">2a</span>.',
-        'So, <span class="p-lightRed">Latus Rectum</span> of the parabola spans 4a which is <span class="p-lightBlue">2a</span> + <span class="p-lightBlue">2a</span>',
-        'So, <span class="p-lightRed">Latus Rectum</span> of the parabola spans 4a which is <span class="p-lightBlue">2a</span> + <span class="p-lightBlue">2a</span>'
+        'The vertex is the point of the parabola closest to the <span class="p-brightYellow">focus F</span>. Call <span class="p-lightPink">FC</span>...',
+        '...<span class="p-lightPink">a</span>.',
+        'C is a parabola point, so it is as far from <span class="p-lightGreen">line L</span> as from F.',
+        'So <span class="p-lightPink">CL</span> is a too.',
+        'Every other point of the <span class="p-lightPurple">parabola</span> follows the same rule.',
+        'Draw <span class="p-lightOrange">line M</span> through F, parallel to L.',
+        'Draw <span class="p-lightOrange">line M</span> through F, parallel to L.',
+        'It cuts the parabola at <span class="p-lightPurple">G</span>...',
+        'It cuts the parabola at <span class="p-lightPurple">G</span>...',
+        'It cuts the parabola at <span class="p-lightPurple">G</span> and <span class="p-lightPurple">H</span>.',
+        'It cuts the parabola at <span class="p-lightPurple">G</span> and <span class="p-lightPurple">H</span>.',
+        '<span class="p-lightPurple">H</span> is 2a from line L, so it must also be <span class="p-lightBlue">2a</span> from F.',
+        '<span class="p-lightPurple">H</span> is 2a from line L, so it must also be <span class="p-lightBlue">2a</span> from F.',
+        'Now look at point B.',
+        'Now look at point B.',
+        'HB is <span class="p-lightPink">a</span>.',
+        'HB is <span class="p-lightPink">a</span>.',
+        'HF is <span class="p-lightBlue">2a</span>.',
+        'HF is <span class="p-lightBlue">2a</span>.',
+        'So the <span class="p-lightRed">latus rectum</span> GH is <span class="p-lightBlue">2a</span> + <span class="p-lightBlue">2a</span> = 4a.',
+        'So the <span class="p-lightRed">latus rectum</span> GH is <span class="p-lightBlue">2a</span> + <span class="p-lightBlue">2a</span> = 4a.'
     ]
 
     gph10.graphObjects = [
@@ -3323,12 +3323,12 @@ gph13.sliderAnimationOptions.keyframes = {
 }
 
 gph13.messageOfSteps = [
-        'Take the <span class="p-lightPurple">ribbon</span> :)',
-        'Take the <span class="p-lightPurple">ribbon</span> :)',
-        'Cut it into <span class="p-lightOrange"> 4 pieces</span>.',
-        'Discard the last 3 pieces.',
-        'Keep the <span class="p-lightBlue">1st piece</span>. This piece is of length <span class="p-lightBlue">3</span>.',
-        'There you go.'
+        'Take the <span class="p-lightPurple">ribbon</span>.',
+        'Take the <span class="p-lightPurple">ribbon</span>.',
+        'Cut it into <span class="p-lightOrange">4 pieces</span>.',
+        'Throw away 3 of them.',
+        'The <span class="p-lightBlue">piece</span> you keep is <span class="p-lightBlue">3</span> long.',
+        'Done.'
 
     ]
 
@@ -3454,11 +3454,11 @@ gph14.sliderAnimationOptions.keyframes = {
 }
 
 gph14.messageOfSteps = [
-        'Take the <span class="p-lightPurple">line segment</span> :)',
-        'Take the <span class="p-lightPurple">line segment</span> :)',
+        'Take the <span class="p-lightPurple">ribbon</span>.',
+        'Take the <span class="p-lightPurple">ribbon</span>.',
         'Shrink it by a factor of <span class="p-lightOrange"> 4</span>.',
-        'This piece is of length <span class="p-lightBlue">3</span>.',
-        'There you go.'
+        'It is now <span class="p-lightBlue">3</span> long.',
+        'Done.'
 
     ]
 
@@ -4244,19 +4244,19 @@ gph19.sliderAnimationOptions.keyframes = {
 
 
 gph19.messageOfSteps = [
-        'Shall we begin? :)',
-        'The initial problem. Average distance between point C and point Q on the perimeter.',
-        'Consider this <span class="p-lightGreen">set of possible cases</span> ',
-        'These are all <span class="p-lightGreen">similar pieces</span>, the average of one of them is the average of all of them.',
-        'These are all <span class="p-brightYellow">similar pieces</span>, the average of one of them is the average of all of them.',
-        'Consider the <span class="p-brightYellow">yellow pieces</span>, since the average is the same, we can ignore all of them and just consider one of them. ',
-        'Average of <span class="p-brightYellow">126</span> instead of <span class="p-brightYellow">126126126</span>.',
-        'The same thing can be done with the other <span class="p-lightGreen">symmetric segments</span>. Average of <span class="p-lightGreen">126</span> instead of <span class="p-lightGreen">126126126</span>.',
-        'In fact, the <span class="p-lightGreen">green</span> and <span class="p-brightYellow">yellow</span> segments have the same average and we can keep only the <span class="p-brightYellow">yellow</span> segment in the calculation of average.',
-        'Now we have a simpler problem. What is the average distance between the point C and a point on the <span class="p-brightYellow">line AB</span>?',
-        'Now we have a simpler problem. What is the average distance between the point C and a point on the <span class="p-brightYellow">line AB</span>... of length 0.5?',
-        'What is the average distance between a point and a point on the <span class="p-brightYellow">line</span>... of length 0.5?',
-        'What is the average distance between a point and a point on the <span class="p-brightYellow">line</span>... of length 0.5?'
+        'Press Next, or drag the slider.',
+        'The puzzle: the average distance from C to a point Q on the edge.',
+        'Here are <span class="p-lightGreen">some of the cases</span>.',
+        'These <span class="p-lightGreen">pieces</span> are copies of each other, so they all have the same average.',
+        'So are these <span class="p-brightYellow">pieces</span>.',
+        'The <span class="p-brightYellow">yellow pieces</span> share one average, so we can keep just one of them.',
+        'Like averaging <span class="p-brightYellow">1, 2, 6</span> instead of <span class="p-brightYellow">1, 2, 6, 1, 2, 6, 1, 2, 6</span>.',
+        'Same for the <span class="p-lightGreen">green pieces</span>.',
+        'The <span class="p-lightGreen">green</span> and <span class="p-brightYellow">yellow</span> pieces are mirror images, so they share an average too. Keep only the <span class="p-brightYellow">yellow</span> one.',
+        'A smaller puzzle: the average distance from C to a point on <span class="p-brightYellow">AB</span>.',
+        'AB is half a side, 0.5 long.',
+        'So: the average distance from a point to a <span class="p-brightYellow">line</span> 0.5 long.',
+        'So: the average distance from a point to a <span class="p-brightYellow">line</span> 0.5 long.'
     ]
 
 
@@ -4577,7 +4577,7 @@ gph22.setUpSimpleProblemSizeOneSweep = function() {
     gph22.point = [1, gph22.y]
     gph22.distanceValue = 2*viewX.distF([0.5, 0.5], gph22.point)
 
-    gph22.sliderLabel.innerHTML = "At point <span class='p-lightPurple'>Q</span>, giving us the case of distance <span class='p-lightPink'>" + gph22.distanceValue.toFixed(3) + "</span>. Ofcourse, we need to go through all cases."
+    gph22.sliderLabel.innerHTML = "Q is <span class='p-lightPink'>" + gph22.distanceValue.toFixed(3) + "</span>. We need all of these cases."
 
     viewX.updatePointXY("simple-problem-size1-sweep-graph", "simple-problem-size1-sweep-randomPoint-Q", gph22.point[0], gph22.point[1]);
 
@@ -4615,7 +4615,7 @@ gph22.slider.addEventListener('input', function() {
     gph22.point = [1, gph22.y]
     gph22.distanceValue = 2*viewX.distF([0.5, 0.5], gph22.point)
 
-    gph22.sliderLabel.innerHTML = "At point <span class='p-lightPurple'>Q</span>, giving us the case of distance <span class='p-lightPink'>" + gph22.distanceValue.toFixed(3) + "</span>. Ofcourse, we need to go through all cases."
+    gph22.sliderLabel.innerHTML = "Q is <span class='p-lightPink'>" + gph22.distanceValue.toFixed(3) + "</span>. We need all of these cases."
 
     viewX.updatePointXY("simple-problem-size1-sweep-graph", "simple-problem-size1-sweep-randomPoint-Q", gph22.point[0], gph22.point[1]);
 
@@ -4803,15 +4803,15 @@ gph23.animationGenerator = function() {
 }
 
 gph23.messageOfSteps = [
-        'Shall we begin? :)',
-        'Let\'s pick point <span class="p-lightPink">B</span>. ',
-        'Let\'s pick point <span class="p-lightPink">B</span>. ',
-        'It is at a distance of 1 unit from <span class="p-lightBlue">C</span>. ',
+        'Press Next, or drag the slider.',
+        'Pick point <span class="p-lightPink">B</span>.',
+        'Pick point <span class="p-lightPink">B</span>.',
+        'It is 1 from <span class="p-lightBlue">C</span>.',
         'CB = 1 ',
-        'Now let\'s pick point <span class="p-lightGreen">A</span>. ',
-        'That\'s point <span class="p-lightGreen">A</span>. ',
-        'It is at a distance of <span class="p-lightGreen">square root of 2</span> from <span class="p-lightBlue">C</span> by Pythagoras theorem ',
-        'So.. <span class="p-lightGreen">CA = 1.414...</span>'
+        'Now pick point <span class="p-lightGreen">A</span>.',
+        'That is point <span class="p-lightGreen">A</span>.',
+        'By Pythagoras, it is <span class="p-lightGreen">√2</span> from <span class="p-lightBlue">C</span>.',
+        '<span class="p-lightGreen">CA = 1.414...</span>'
     ]
 
 gph23.slider.step = 1
@@ -5047,19 +5047,19 @@ gph24.animationGenerator = function() {
 }
 
 gph24.messageOfSteps = [
-        'Shall we begin? :)',
-        'Let\'s pick point B. ',
-        'Let\'s pick point B. ',
-        'It is at a distance of 1 unit from C. ',
+        'Press Next, or drag the slider.',
+        'Pick point B.',
+        'Pick point B.',
+        'It is 1 from C.',
         'CB = 1 ',
-        'Now let\'s pick point E. ',
-        'That\'s point E. ',
-        'It is at a distance of sqaure root of 5..  divided by 2 from C. By Pythagoras theorem ',
-        'So.. CE = 1.118...',
-        'Now let\'s pick point A. ',
-        'That\'s point A. ',
-        'It is at a distance of sqaure root of 2 from C. By Pythagoras theorem ',
-        'So.. CA = 1.414...'
+        'Now pick point E.',
+        'That is point E.',
+        'By Pythagoras, it is √5/2 from C.',
+        'CE = 1.118...',
+        'Now pick point A.',
+        'That is point A.',
+        'By Pythagoras, it is √2 from C.',
+        'CA = 1.414...'
     ]
 
 gph24.slider.step = 1

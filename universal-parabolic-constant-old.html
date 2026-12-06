@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Where is the Parabola? - The Universal Parabolic Constant Mystery</title>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+        <meta charset="UTF-8">
+        <meta name="description" content="A visual exploration of the Universal Parabolic Constant by Manas Shetty, Prajwal DSouza, Sparsha Kumari and Vinton Adrian Rebello. The average distance from the center of a unit square to a random point on its boundary is P/4, where P is the Universal Parabolic Constant. But why does a parabola appear in a problem about squares?">
+        <meta name="keywords" content="plots.js, prajwalsouza, Prajwal DSouza, template">
+        <meta name="author" content="Manas Shetty, Prajwal DSouza, Sparsha Kumari, Vinton Adrian Rebello">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta property="og:title" content="Where is the Parabola? - The Universal Parabolic Constant Mystery" />
+        <meta property="og:description" content="A visual exploration of the Universal Parabolic Constant by Manas Shetty, Prajwal DSouza, Sparsha Kumari and Vinton Adrian Rebello. The average distance from the center of a unit square to a random point on its boundary is P/4, where P is the Universal Parabolic Constant. But why does a parabola appear in a problem about squares?" />
+        <meta property="og:image" content="https://prajwalsouza.github.io/assets/images/universal-parabolic-constant/thumb.jpg" />
+        <meta property="og:url" content="https://prajwalsouza.github.io/universal-parabolic-constant" />
+        <meta property="og:type" content="blog, article, interactive blog" />
+
+
+		<link href="https://fonts.googleapis.com/css?family=Nunito&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+
+		<!-- Some times used library for icons -->
+		<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/prajwalsouza/IgnusTheme@1.3/ignus-theme.css">
+        <script src="https://cdn.jsdelivr.net/gh/prajwalsouza/IgnusTheme@1.3/ignus-theme.js"></script>
+
+
+		<link rel="icon" href="square.png">
+		
+		<script type="application/ld+json">
+			{
+			  "@type": "blog",
+			  "name": "Where is the Parabola? - The Universal Parabolic Constant Mystery",
+			  "author": "Manas Shetty, Prajwal DSouza, Sparsha Kumari, Vinton Adrian Rebello",
+				  "description": "A visual exploration of the Universal Parabolic Constant by Manas Shetty, Prajwal DSouza, Sparsha Kumari and Vinton Adrian Rebello. The average distance from the center of a unit square to a random point on its boundary is P/4, where P is the Universal Parabolic Constant. But why does a parabola appear in a problem about squares? We trace the geometry that answers that question."
+			  }
+		</script>
+
+        <link rel="stylesheet" href="/css/universal-parabolic-constant/universal-parabolic-constant.css"/>
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-MNFFCG66EJ"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-MNFFCG66EJ');
+        </script>
+      
+
+	</head>
+	<body style='margin:0px; display: block;'>
+		<div id="containAll" class="p-sm-3 p-1" style=" overflow: hidden; ">
+            <div style="border: 1px solid hsla(0,0%,0%, 0); border-radius: 10px; background: var(--generalBackground); ">
+                
+                <header id="upc-header" class="pr-2 pr-sm-3" style="position: fixed;font-family: Raleway; overflow: hidden; width: calc(100%); top: 0; z-index: 3; opacity: 0;" onclick="upcApp.headerClick()">
+                    <div style="background-image: linear-gradient(to bottom, var(--generalBackground),var(--generalBackground), transparent);color: hsl(0,0%,20%);font-size: small;min-height: 131px;" class="text-ignus p-4 pl-5 pr-5 p-md-3 pl-md-4 pr-md-4 text-md-left text-center">
+                        <span style="cursor: pointer;"> 
+                            <b id="currentMenuName" style="color:hsla(198, 0%, 37%, 1)">What's the problem?</b><br class="d-inline-block d-md-none"/>
+                            <span style="font-size:x-small">The Parabolic Constant Mystery</span>
+                        </span>
+                        <br/>
+                        <span id="upc-menus" style="display: none;"></span>
+                    </div>
+                    
+                </header>
+
+                <main>
+                    <div class="w-100 text-center text-ignus pt-5 mt-3 pb-4" style="font-family: Raleway;">
+                        <div class="pl-3 pr-3">
+                            <b style="font-size: x-large; color: white;">Where is the Parabola? </b><br/>
+                            <b style="font-size: large; color: gray">The Parabolic Constant Mystery</b><br/>
+                            <p style="font-size: medium; color: hsl(0,0%,30%)">Manas Shetty, Prajwal DSouza, Sparsha Kumari, Vinton Adrian Rebello</p>
+
+                            <div  id="extender-section-preface" style="max-height: 50px; overflow: hidden; position: relative;">
+                                <div style="position: absolute; background: linear-gradient(to bottom, transparent, var(--generalBackground)); pointer-events: none; z-index: 1;" class="w-100 h-100" id="extender-section-preface-cover"></div>
+                                <div style="position: absolute; bottom: 0px; height: 30px; " class="w-100 text-center dragDownExtension" onclick="upcApp.extendSection('preface')">
+                                    <span><i id="extender-section-preface-chevron-down" class="fa fa-angle-double-down" style="font-size: 23px;"></i></span>
+                                </div>
+                                
+                                <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center pb-5">
+                                    <div class="our-text-block text-center pb-1">
+                                        <p style="font-size: normal; color: hsl(0, 3%, 58%)">
+                                            This work began with a familiar 3Blue1Brown feeling: a constant shows up where it has no obvious business being. In particular, <a href="https://www.youtube.com/watch?v=HEfHFsfGXjs" target="_blank" class="p-lightBlue">pi appearing in unexpected contexts</a> made us wonder whether other constants have similar geometric fingerprints. The case that caught our attention was a connection between parabolas and squares.<br/><br/>
+
+                                            We spent about eight months trying different ways to understand it. Most attempts were clumsy. Eventually a much cleaner picture appeared: an average-distance problem in a square can be turned into the length of a parabolic arc.<br/><br/>
+                                            
+                                            After sitting on the idea for nearly three years, we are finally sharing it for SOME3.
+
+                                            <br/><br/>
+
+                                            This was made with <a href="https://github.com/prajwalsouza/viewX" target="_blank" class="p-lightBlue">viewX</a>, a small visualization library used for the mathematical animations on this website. It is still in development and still a little buggy. :)
+
+                                            <br/><br/>
+                                            We also owe a lot to <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt Parker's video "There is only One True Parabola" (Stand-up Maths)</a>. The idea that all parabolas are similar is the key reason a constant can appear here at all.
+                                        </p>
+            
+                                           
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                            
+                        </div>
+                    </div>
+    
+                    <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center" id="gph1-starting-block">
+                            <p>Start with a <span class="p-lightYellow">unit square</span>. Pick a point <span class="p-lightPurple">Q</span> at random on its boundary. What is the <span class="p-lightPink">average distance</span> from <span class="p-lightPurple">Q</span> to the square's <span class="p-lightBlue">center C</span>? </p>
+                            <p>By <span class="p-lightPink">average distance</span>, we mean: take all the possible distances, add them, and divide by how many distances were counted. For a continuous boundary, that idea becomes a limiting process.</p>
+                        </div>
+                        
+                    </div>
+    
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="upc-measurement-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+    
+                    <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center" id="gph1-explaining-block">
+                            <p>
+                                The answer is approximately <span class="p-lightPink" id="parameter-measured-parabolic-constant-by-4">0.5738967</span>... This number is <span class="p-White" >P</span>/4, where <span class="p-White" >P</span> is the <span class="p-White" >Universal Parabolic Constant</span>. Its value is about <span class="p-White" >2.295587149...</span> That raises the question: our problem is about a square, so <span class="p-White" >where is the parabola? </span>
+                            </p>
+                        </div>
+                    </div>
+    
+                    
+    
+                    <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center">
+                            <p>It could be a coincidence. But when <span class="p-White" >π</span> appears in a strange place, we usually go looking for a circle. <a class="p-lightBlue" href="https://www.youtube.com/watch?v=HEfHFsfGXjs" target="_blank" >3B1B</a> has a whole video built on that instinct. Here we do the same thing with <span class="p-White" >P</span>: look for the hidden parabola. </p>
+                        </div>
+                    </div>
+    
+                    
+    
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="distance-between-any-two-points-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+    
+                    <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                        <div class="our-text-block text-center">
+                            <p>
+                                
+                                What do you think is the average <span class="p-lightPink" >distance </span>between any two points inside a <span class="p-lightYellow" >unit square</span>? Take a guess. :D
+                            </p>
+                            <div class="mt-5">
+                                <input type="range" min="0" max="2" value="0.8" step="0.001"  class="commonSlider mb-3" id="distance-between-any-two-points-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="distance-between-any-two-points-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="distance-between-any-two-points-Slider" style="min-width: 100px;" >0.8</label>
+                                
+                                <div>
+                                    <p id="distance-between-any-two-points-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
+                                        Move the <span class='p-lightPink'>slider</span> to choose your answer. The points <span class="p-lightBlue">A</span> and <span class="p-lightPurple">B</span> above are draggable. :)
+
+                                        
+                                    </p>
+                                    
+                                    <div id="gph2-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
+                                    <div id="reveal-1-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</div>
+    
+                                </div>
+                            </div>
+                            
+    
+                        </div>
+                    </div>
+    
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-5">
+                                It is about  <span class="p-lightPink" >0.52140.</span> More precisely, it is <br/><br/>
+                                
+                                <span class="p-lightPink" >
+                                    $$\color{#e3a0cd}{8\left(0.0416{\color{#ffffff}{P}}-0.030473\right)}$$
+                                </span><br/>
+
+                                and exactly it is
+
+                                <div>
+                                    $$\color{#e3a0cd}{8\left(\frac{\color{#ffffff}{P}}{24}-\frac{\sqrt{2}}{30}+\frac{1}{60}\right)}$$
+                                </div>
+                                
+                                
+                                <br/>
+                                <p>
+                                Strange combination of numbers, but there is a <span class="p-White" >P</span> in it. :) <br/>
+
+                                There are more examples like this, mostly involving a unit square.</p>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div  class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center  d-sm-none d-block">
+                            <p>
+                                <div class="hs-container-outer-ignus">
+                                    <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-square-problem-carousal', 70)">
+                                        <i class="fa fa-angle-left"></i>
+                                    </div>
+                                    <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-square-problem-carousal', 70)">
+                                        <i class="fa fa-angle-right"></i>
+                                    </div>
+                                    <div id="theHS-square-problem-carousal" class="hs-container-inner-ignus">
+                                        <div class="hs-container-element-ignus pl-5">
+                                            <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" onclick="upcApp.chooseSection(1, 1)" id="rotatingSectionButton-1-1"> Center-Point Distance</span>
+                                        </div>
+                                        <div class="hs-container-element-ignus">
+                                            <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Perimeter Distance</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                
+                            </p>
+                        </div>
+
+                        <div class="our-text-block text-center d-none d-sm-block">
+                            <p>
+                                <div class="hs-container-element-ignus pl-5">
+                                    <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" onclick="upcApp.chooseSection(1, 1)" id="rotatingSectionButton-1-1"> Center-Point Distance</span>
+                                </div>
+                                <div class="hs-container-element-ignus">
+                                    <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Perimeter Distance</span>
+                                </div>
+
+                                
+                            </p>
+                        </div>
+                    </div>
+
+                    
+
+                    <div  class="hidden-element reveal-1 revealable" id="extender-section-1" style="max-height: 100px; overflow: hidden; position: relative;">
+                        <div style="position: absolute; background: linear-gradient(to bottom, transparent, var(--generalBackground)); pointer-events: none; z-index: 1;" class="w-100 h-100" id="extender-section-1-cover"></div>
+                        <div style="position: absolute; bottom: 0px; height: 30px; " class="w-100 text-center dragDownExtension" onclick="upcApp.extendSection(1)">
+                            <span><i id="extender-section-1-chevron-down" class="fa fa-angle-double-down" style="font-size: 23px;"></i></span>
+                        </div>
+                        
+                        <div id="rotatingSection-1-1" class="rotatingSection-1">
+                            <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                                <div class="our-text-block text-center pb-1">
+                                    <p>
+                                        Here is a related problem. <br/>
+                                        What do you think is the average <span class="p-lightPink" >distance </span>between the <span class="p-lightBlue" >center</span> and <span class="p-lightPurple" >any point</span> 'inside' the <span class="p-lightYellow" >unit square</span>?
+                                       
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center rotatingSectionGraph-1-1" id="rotatingSectionGraph-1-1-1" style="position: absolute; left: 200vw;">
+                                <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                                    <div id="distance-between-center-and-any-point-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                                <div class="our-text-block text-center">
+                                    <p>
+                                        Take a guess. :D
+                                    </p>
+                                    <div class="mt-1 pb-2">
+                                        <input type="range" min="0" max="1" value="0.2" step="0.001"  class="commonSlider mb-3" id="distance-between-center-and-point-inside-Slider">
+                                        <div class="d-block d-sm-none"></div>
+                                        <label id="distance-between-center-and-point-inside-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="distance-between-center-and-point-inside-Slider" style="min-width: 100px;" >0.8</label>
+                                        <div>
+                                            <p id="distance-between-center-and-point-inside-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
+                                                Point<span class="p-lightPurple"> B</span> above is draggable. :)
+                                            </p>
+                                            
+                                            <div id="gph3-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
+                                            <div id="reveal-sub-section-1-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</div>
+            
+                                        </div>
+                                    </div>
+                                    
+            
+                                </div>
+                            </div>
+                            <div class="w-100 pl-4 pr-4 pb-5 pl-sm-5 pr-sm-5 d-flex justify-content-center reveal-sub-section-1 revealable">
+                                <div class="mt-2 text-center">
+                                    <p>
+                                        It is about <span class="p-lightPink">0.38259785</span>. Exactly, it is
+                                    </p>
+                                    
+                                    <div class="p-lightPink" style="font-size: 25px;">
+                                        \(\color{#e3a0cd}{\frac{\color{#ffffff}{P}}{6}}\)
+                                    </div>
+                                
+                                
+                                    <br />
+                                    <p>
+                                        Yep. There's a <span class="p-White">P</span> here too. <br />
+                                    </p>
+                                </div>
+                                
+
+                            </div>
+                            
+                        </div>
+                        <div id="rotatingSection-1-2" class="rotatingSection-1" style="display: none">
+                            <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center ">
+                                <div class="our-text-block text-center pb-1">
+                                    <p>
+                                        Try one more.<br/>
+                                        What do you think is the average <span class="p-lightPink" >distance </span>between a <span class="p-lightBlue" >corner</span> and <span class="p-lightPurple" >a point</span> on the <span class="p-lightYellow" >unit square</span>?
+                                       
+                                    </p>
+                                
+                                </div>
+                            </div>
+                            <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center rotatingSectionGraph-1-2" id="rotatingSectionGraph-1-2-1" style="position: absolute; left: 200vw;">
+                                <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                                    <div id="distance-between-corner-and-point-on-square-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                                <div class="our-text-block text-center">
+                                    <p>
+                                        Take a guess. :D
+                                    </p>
+                                    <div class="mt-1 pb-2">
+                                        <input type="range" min="0" max="2" value="0.2" step="0.001"  class="commonSlider mb-3" id="distance-between-corner-and-point-Slider">
+                                        <div class="d-block d-sm-none"></div>
+                                        <label id="distance-between-corner-and-point-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="distance-between-corner-and-point-Slider" style="min-width: 100px;" >0.8</label>
+                                        <div>
+                                            <p id="distance-between-corner-and-point-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
+                                                Click/tap to move Point <span class="p-lightPurple"> B</span>. :)
+                                            </p>
+                                            
+                                            <div id="gph4-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
+                                            <div id="reveal-sub-section-2-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</div>
+                                        </div>
+                                    </div>
+                                    
+            
+                                </div>
+                            </div>
+                            <div class="w-100 pl-4 pr-4 pb-5 pl-sm-5 pr-sm-5 d-flex justify-content-center reveal-sub-section-2 revealable">
+                                <div class="mt-2 text-center">
+                                    <p>
+                                        It is about <span class="p-lightPink">0.76519571</span>. Exactly, it is
+                                    </p>
+                                    
+                                    <div class="p-lightPink" style="font-size: 25px;">
+                                        \(\color{#e3a0cd}{\frac{\color{#ffffff}{P}}{3}}\)
+                                    </div>
+                                
+                                    <br />
+                                    <p>
+                                        There's a <span class="p-White">P</span> here too. <br />
+                                    </p>
+                                </div>
+                                
+
+                            </div>
+                        </div>
+                        
+                    </div>
+    
+                    
+    
+                    <div  class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center">
+                            <p>
+                                Now leave the square for a moment. A problem about a <span class="p-lightPurple" >Shrinking Random Walk</span> appeared in Tom Yuster's April 2017 Math Horizons piece (pp. 32-33).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center">
+                            <p>
+                                Consider a walker in a plane who starts at the <span class="p-White" >origin</span> and moves only east or north. At each step, he randomly chooses one of those directions. The step lengths shrink: the <span class="p-lightOrange" >first step is √2</span>, the <span class="p-brightYellow" >second step is √2/2</span>, the <span class="p-lightGreen" >third step is √2/4</span>, and <span class="p-lightBlue" >so on</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center" style="height: 500px; width: 100%; position: relative;">
+                            <div id="random-shrinking-walk-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                            
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="30" value="1" step="1"  class="commonSlider mb-3" id="random-shrinking-walk-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="random-shrinking-walk-SliderLabel" class="p-lightBlue pl-sm-3 pl-0" for="random-shrinking-walk-Slider" style="min-width: 100px;" >0.8</label>
+                                <div style="font-size: small; font-family: Raleway;">
+                                    <span class="moving-gradient-text" style="filter: opacity(0.5);"><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i></span>
+                                </div>
+                                <div>
+                                    <p id="random-shrinking-walk-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
+                                        There are infinitely many steps, but you can choose how many to show. :)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                After infinitely many steps, how far do you expect the walker to be from the starting point, <span class="p-White">the origin</span>? <br/> Call that distance <span class="p-lightPink">D</span>. <br/> <br/> The question is: what is the average value of <span class="p-lightPink">D</span>? <br/><br/>How could we calculate it?<br/>
+                                This looks far from the square problem, but it has the same central object: an average.
+                                (That is not the path length <span class="p-brightYellow">√2</span> + <span class="p-lightOrange">√2/2</span> + ...; it is the distance from the origin to the endpoint.) <br/><br/>
+
+                                We can start by simulating the walk for about 30 steps and recording where it ends. The later steps are tiny, so after a few steps the endpoint is already close to its final position. From there, we compute the distance <span class="p-lightPink">D</span> from the origin and repeat the experiment a few times.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center" style="height: 500px; width: 100%; position: relative;">
+                            <div id="random-shrinking-walk-trials-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p id="random-shrinking-walk-trials-info-for-trial">
+                                
+                            </p>
+                            <p id="random-shrinking-walk-trials-holder">
+                                
+                            </p>
+                            <p id="random-shrinking-walk-trials-average-statement">
+                                
+                            </p>
+                            <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" onclick="gph6.addNewWalk()"> Add another trial</span>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-2 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
+                        <div class="our-text-block text-center">
+                            <p>
+                                After looking at these values, what do you think is the average value?
+                            </p><br/>
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="4" value="0.2" step="0.001"  class="commonSlider mb-3" id="random-shrinking-walk-distance-answer-Slider">
+                                    <label id="random-shrinking-walk-distance-answer-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="random-shrinking-walk-distance-answer-Slider" style="min-width: 100px;" >0.8</label>
+                                    <div style="font-size: small; font-family: Raleway;">
+                                        <span class="moving-gradient-text" style="filter: opacity(0.5);"><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i></span>
+                                    </div>
+                                    <div>
+                                        
+                                        <p id="random-shrinking-walk-distance-answer-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 100%);">
+                                        </p>
+                                        <div id="gph6-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
+                                        <div id="reveal-2-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</div>
+        
+                                    </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                The answer is <span class="p-White">2.295587149</span>...
+                                Yes: it is <span class="p-White">P</span>. It appears here too. 
+                                <br/>
+                                This problem has no visible square, but it still asks for an average. 
+                                <br/><br/>
+                                So why does the same constant appear? What does this have to do with the parabola?
+                                <br/>
+                                Here is the hint: the endpoint of the walk is not as shapeless as it first looks. Run many trials and mark the <span class="p-lightPurple">final positions</span>, where the walker lands after infinitely many steps.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 500px; width: 100%; position: relative;">
+                            <div id="random-shrinking-walk-reveal-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%; overflow: hidden;"></div>
+                            
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="1" max="200" value="2" step="1"  class="commonSlider mb-3" id="random-shrinking-walk-reveal-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="random-shrinking-walk-reveal-SliderLabel" class="p-lightBlue pl-sm-3 pl-0" for="random-shrinking-walk-reveal-Slider" style="min-width: 100px;" >2 trials</label>
+                                <div style="font-size: small; font-family: Raleway;">
+                                    <span class="moving-gradient-text" style="filter: opacity(0.5);"><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i></span>
+                                </div>
+                                <div>
+                                    <p id="random-shrinking-walk-reveal-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
+                                        More trials? Move the slider. :)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                Does it look familiar now?
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="p-White" style="font-size: large; font-family: Raleway;">
+                                <b>So, what is the Universal Parabolic Constant?</b>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                Start with something familiar: what is pi?<br/>
+                                For any circle, take half of its circumference and divide by the <span class="p-lightBlue">radius</span>. The answer is always the same constant: π. Something similar happens for parabolas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div id="parabola-circle-compare-graphHolder-Enclosure" class="our-text-block text-center" style="height: 600px; width: 100%; position: relative;">
+                            <div id="parabola-circle-compare-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-1 pl-sm-4 pt-0 pr-sm-4 pr-1 d-flex justify-content-center hidden-element reveal-2 revealable" style="overflow: hidden;">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="d-inline-flex">
+                                <span class="mr-3 mr-sm-5">
+                                    <span class="p-lightPink">Circle</span><br/><br/>
+                                    <span class="p-lightPink text-large-ignus">
+                                        \(π = \frac{\text{Enclosing Arc}}{Radius}\)
+                                    </span><br/><br/>
+                                    <span>
+                                        <span id="parabola-circle-compare-circle-equation-with-values" class="text-large-ignus"> </span>
+                                        <!-- =
+                                        <span class="p-lightPink" id="parabola-circle-compare-circlearc-value">2.334445</span>/<span class="p-lightBlue" id="parabola-circle-compare-parabolaradius-value">1.2</span> -->
+                                    </span><br/><br/>
+                                    <span>
+                                        = <b id="parabola-circle-compare-pi-value">2.2123</b>
+                                    </span>
+                                </span>
+                                <span>
+                                    <span class="p-lightPurple">Parabola</span><br/><br/>
+                                    <span class="p-lightPurple  text-large-ignus">
+                                        \(P = \frac{\text{Enclosing Arc}}{Radius}\)
+                                    </span><br/><br/>
+                                    <span>
+                                        <span id="parabola-circle-compare-parabola-equation-with-values" class="text-large-ignus"> </span>
+                                    </span><br/><br/>
+                                    <!-- <span>
+                                        = <span class="p-lightPurple" id="parabola-circle-compare-parabolaarc-value">2.334445</span>/<span class="p-lightBlue" id="parabola-circle-compare-circleradius-value">1.2</span>
+                                    </span><br/> -->
+                                    <span>
+                                        = <b class="p-White" id="parabola-circle-compare-upc-value">3.1545</b>
+                                    </span>
+                                </span>
+                                 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0.4" max="4" value="2" step="0.001"  class="commonSlider mb-3" id="parabola-circle-compare-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="parabola-circle-compare-SliderLabel" class="p-lightBlue pl-sm-3 pl-0" for="parabola-circle-compare-Slider" style="min-width: 100px;" >0.8</label>
+                                <div>
+                                    <p id="parabola-circle-compare-SliderInfo" class="text-ignus p-lightBlue" style="color: hsl(0deg 0% 100%);">
+                                        Radius
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                <br/>
+                                In fact, the universal parabolic constant <span class="p-White">2.295587...</span> is an irrational number and is equal to <span class="p-White">\(√2 + ln(1+√2)\)</span>.
+                                <br/>
+                                If we know the radius of a circle, we can compute its circumference. If we know the analogous "radius" of a parabola, we can compute the <span class="p-lightPurple">enclosing arc length</span>.
+                                <br/><br/>
+                                <b>
+                                    <span class="p-lightPurple">Enclosing Arc</span> = <span class="p-White">Universal Parabolic Constant</span> x <span class="p-lightBlue">Radius</span>
+                                </b>
+                                
+                                <br/><br/>
+                                Wherever the same parabolic shape appears, the same ratio appears with it.
+
+                                <br/><br/>
+                                That is the point of the constant: it captures what stays unchanged when the shape is scaled.
+
+                                A circle can be drawn as a coin or a planet's orbit; the ratio stays π. A parabola can be small, wide, narrow, or scaled up; the corresponding ratio stays <span class="p-White">P</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="hidden-element reveal-2 revealable" id="extender-section-4" style="max-height: 100px; overflow: hidden; position: relative;">
+                        <div style="position: absolute; background: linear-gradient(to bottom, transparent, var(--generalBackground)); pointer-events: none; z-index: 1;" class="w-100 h-100" id="extender-section-4-cover"></div>
+                        <div style="position: absolute; bottom: 0px; height: 30px; " class="w-100 text-center dragDownExtension" onclick="upcApp.extendSection(4)">
+                            <span><i id="extender-section-4-chevron-down" class="fa fa-angle-double-down" style="font-size: 23px;"></i></span>
+                        </div>
+                        
+                        <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                            <div class="our-text-block text-center pb-1">
+                                <p class="pb-5">
+                                    Why do these constants appear?<br/><br/>
+
+                                    Can we make more constants like this? Are they special to circles and parabolas? For a square of side length \(L\), the ratio of perimeter \(4L\) to diagonal \(\sqrt{2}L\) is always \(\frac{4}{\sqrt{2}}\). 
+                                    
+                                    <br/> Any family of similar shapes can produce ratios like this. All circles are similar, so π is constant across circles. The useful surprise is that all parabolas are similar too. See <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt's video (Stand-up Maths)</a> for more details. 
+
+                                    <br/> <br/> 
+                                    When we scale a shape, matching lengths scale together. Double a circle and both the radius and circumference double, so their ratio stays the same. The square's perimeter-to-diagonal ratio works the same way. 
+                                </p>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                But what do <span class="p-lightBlue">radius</span> and <span class="p-brightYellow">center</span> even mean for a parabola?<br/>
+                                First, what is a parabola?<br/>
+                                One way to construct it is this: take a fixed <span class="p-brightYellow">point F</span> and a fixed <span class="p-lightGreen">line L</span>. Then collect every point Q whose <span class="p-lightPink">distance</span> from F equals its <span class="p-lightPink">perpendicular distance</span> from L.<br/>
+                                That set of <span class="p-lightPurple">points</span> is a parabola.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 600px; width: 100%; position: relative;">
+                            <div id="parabola-points-description-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="1" max="100" value="1" step="1"  class="commonSlider mb-3" id="parabola-points-description-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="parabola-points-description-SliderLabel" class="p-lightPurple pl-sm-3 pl-0" for="parabola-points-description-Slider" style="min-width: 100px;" >1</label>
+                                <div>
+                                    <p id="parabola-points-description-SliderInfo" class="text-ignus p-lightBlue" style="color: hsl(0deg 0% 50%);">
+                                        Move the <span class="p-lightPurple">slider</span> to see more <span class="p-lightPurple">points</span> that obey the <span class=" text-ignus p-lightPink">same distance</span> rule.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p>
+                                Before defining the parabolic constant, we need a few names.<br/>
+                                The fixed point is the <span class="p-brightYellow">focus</span>, usually denoted <span class="p-brightYellow">F</span>. The <span class="p-lightPurple">vertex</span> of the parabola, call it <span class="p-lightPurple">C</span>, is the point closest to the <span class="p-lightGreen">fixed line L</span>. Let that shortest distance be <span class="p-lightPink">a</span>. Now draw a <span class="p-lightOrange">line M</span> through the <span class="p-brightYellow">focus F</span>, parallel to <span class="p-lightGreen">L</span>. It cuts the parabola at two points.<br/><br/>
+
+                                The two points are <span class="p-lightPurple">G</span> and <span class="p-lightPurple">H</span> drawn below. 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-parabola-important-dimensions', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-parabola-important-dimensions', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-parabola-important-dimensions" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="parabola-important-dimensions-graphHolder" style="display: inline-block; position: relative; height: 600px; width: 100%; min-width: 800px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <!-- <div id="parabola-important-dimensions-graphHolder-Enclosure" class="our-text-block text-center" style="height: 600px; width: 100%; position: relative;">
+
+                            
+                            
+                        </div> -->
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-3 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="100" value="1" step="1"  class="commonSlider mb-3" id="parabola-important-dimensions-Slider">
+                                <span id="reveal-sub-section-2-continueButton" class="commonButton p-2 pl-4 pr-4 ml-3 btn-ignus" onclick="gph10.nextValue(); pauseAutoplaygph10();">Next</span>
+                               <br/><br/>
+                               <p>
+                                    <label id="parabola-important-dimensions-SliderInfo" for="parabola-important-dimensions-Slider" style="min-width: 100px;" ></label>
+                                    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-5">
+
+
+                                The point <span class="p-lightPurple">H</span>, at horizontal distance <span class="p-lightBlue">2a</span> from the vertex <span class="p-lightPurple">C</span>, will matter later.<br/>
+                                The line <span class="p-lightRed">FH</span> is half the <span class="p-lightRed">latus rectum</span> of the parabola. We will use it as the parabola's analogue of a radius.<br/>
+                                The full <span class="p-lightRed">latus rectum</span>, <span class="p-lightRed">GH</span>, plays the role of a diameter and has length <span class="p-lightRed">4a</span>.
+                                <br/><br/>
+                                Keep these lengths in mind: <span class="p-lightPink">HB</span> has length <span class="p-lightPink">a</span> and <span class="p-lightBlue">CB</span> has length <span class="p-lightBlue">2a</span>.<br/>
+                                For example, if <span class="p-lightPink">HB</span> has length <span class="p-lightPink">0.5</span> units, then <span class="p-lightBlue">CB</span> is <span class="p-lightBlue">1</span> unit.<br/><br/>
+
+                                The arc <span class="p-lightPurple">GCH</span> is the enclosed arc of the parabola, and <span class="p-lightRed">FH</span> is the radius-like length. The Universal Parabolic Constant <span class="p-White">P</span> is the ratio between them:<br><br>
+
+              
+                                <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{GCH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#ff7a7a}FH\)</span>
+                                
+                                <br><br>
+                                Since <span class="p-lightPurple">GCH</span> has length <span class="p-White">P</span> times <span class="p-lightBlue">2a</span>, half of it, <span class="p-lightPurple">CH</span>, has length <span class="p-White">P</span> times <span class="p-lightPink">a</span>. So:
+
+                                <span class="p-lightPurple">$$Arc  \; \color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}a$$</span>
+
+                                Substituting the value of <span class="p-White">P</span> gives:
+                   
+
+                                 <span class="p-lightPurple">$$Arc  \; \color{#a585ff}{CH}\color{#737373} = \color{#ffffff}2.295587..\color{#737373} \times \color{#e3a0cd}a$$</span>
+                                
+                                
+                            </p>
+                        </div>
+                    </div>
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-5">
+
+                                Here is one more property of the parabola. If you have seen basic calculus, this will be familiar; otherwise the picture below gives the intuition.<br><br>
+
+                                Consider the equation of a line<br>
+                                <span>
+                                        \(\color{#737373}{y = \color{#ffffff}{m}\color{#61bdff}{x}}\)
+                                </span><br><br>
+                                
+                                Taking one of the simplest parabolas, we see that<br>
+
+                                <span>
+                                    \(\color{#737373}{y = x^2 = \color{#ffffff}{x}\color{#61bdff}{x}}\)
+                                </span><br><br>
+                                
+                                The <span class="p-White">slope</span> of the curve increases as you move away from the origin along the x axis. To see it, draw the <span class="p-White">tangent</span> line at a <span class="p-lightPurple">point of interest</span> and watch that tangent get steeper as the <span class="p-lightBlue">x coordinate</span> increases. 
+
+                                <br/><br/>
+                                A parabola is a curve whose <span class="p-White">slope</span> changes linearly with the <span class="p-lightBlue">x</span> coordinate. Notice that the tangent at <span class="p-lightPurple">H</span> makes a <span class="p-lightOrange">45 degree angle</span> with the x axis. In other words, the <span class="p-White">slope</span> at <span class="p-lightPurple">H</span> (x = 2a) is <span class="p-White">1</span>. 
+                                
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 600px; width: 100%; position: relative;">
+                            <div id="parabola-increasing-slope-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+                     
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0.01" max="2" value="1.2" step="0.001"  class="commonSlider mb-3" id="parabola-increasing-slope-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                <label id="parabola-increasing-slope-SliderLabel" class="p-lightBlue pl-sm-3 pl-0" for="parabola-increasing-slope-Slider" style="min-width: 100px;" >0.8</label>
+                                <div>
+                                    <p id="parabola-increasing-slope-SliderInfo" class="text-ignus p-lightBlue" style="color: hsl(0deg 0% 100%);">
+                                        Value of the <span class="p-lightBlue">x-coordinate</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="hidden-element reveal-2 revealable" id="extender-section-2" style="max-height: 100px; overflow: hidden; position: relative;">
+                        <div style="position: absolute; background: linear-gradient(to bottom, transparent, var(--generalBackground)); pointer-events: none; z-index: 1;" class="w-100 h-100" id="extender-section-2-cover"></div>
+                        <div style="position: absolute; bottom: 0px; height: 30px; " class="w-100 text-center dragDownExtension" onclick="upcApp.extendSection(2)">
+                            <span><i id="extender-section-2-chevron-down" class="fa fa-angle-double-down" style="font-size: 23px;"></i></span>
+                        </div>
+                        
+                        <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                            <div class="our-text-block text-center pb-1">
+                                <p>
+                                    If you want the calculus check for the slope at <span class="p-lightPurple">H</span>, here it is.<br/><br/>
+
+                                    The equation of this parabola is 
+                                    <div class="p-White">
+                                        $$y = \frac{x^2}{4a}$$
+                                    </div>
+                                    
+                                    </br>
+                                    <p>
+                                        The points <span class="p-lightPurple">C</span> and <span class="p-lightPurple">H</span> here are at (0, 0) and (2a, a), respectively. <br/><br/>
+                                        You can check this directly:<br/>
+                                        1. <span>\(y = 0 \)</span> when <span>\(x = 0 \)</span> (the vertex C)<br/>
+                                        2. <span>\(y = a \)</span> when <span>\(x = 2a \)</span> (our point H)<br/><br/><br/>
+        
+                                        Now, differentiate the equation of the parabola to get the slope at any point (x,y) on the parabola.<br/>
+                                        
+                                        <span>$$\frac{dy}{dx} = \frac{x}{2a}$$</span>
+        
+                                        At H, where x = 2a, \(dy/dx = 2a/2a\) = 1. So <br/><br/><span class="p-White">At H, the tangent makes a 45 degree angle with the x axis. </span><br/><br/> 
+                                    </p>
+    
+                                   
+                                </p>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-5">
+
+                                Moving on.
+                                
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="p-White" style="font-size: large; font-family: Raleway;">
+                                <b>A small detour. The Division of lines.</b>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+
+                                <span class="p-lightPurple">12</span>/<span class="p-lightOrange">4</span> is <span class="p-lightBlue">3</span>. That's simple division. <br/>
+                                Here is a physical version of division. I have a <span class="p-lightPurple">piece of ribbon</span> of length <span class="p-lightPurple">12</span>. Can you turn it into a <span class="p-lightBlue">piece of ribbon</span> of length <span class="p-lightBlue">3</span>?<br/><br/>
+                                I give you the <span class="p-lightPurple">big ribbon</span>. You do something to it and give me back the <span class="p-lightPurple">small ribbon</span>. 
+
+
+                                
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 150px; width: 100%; position: relative;">
+                            <div id="cutting-ribbon-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                    
+                                The direct method is straightforward: <br/><br/>
+                                1. Break the <span class="p-lightPurple">ribbon</span> evenly into <span class="p-lightOrange">4</span> pieces. <br/>
+                                2. Keep <span class="p-lightBlue">one piece</span>.  
+
+
+                                
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 150px; width: 100%; position: relative;">
+                            <div id="cutting-ribbon-animation-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="5" value="0" step="1"  class="commonSlider mb-3" id="cutting-ribbon-animation-Slider">
+                                <span id="reveal-sub-section-2-continueButton" class="commonButton p-2 pl-4 pr-4 ml-3 btn-ignus" onclick="gph13.nextValue(); pauseAutoplaygph13();">Next</span>
+                               <br/>
+                                <p>
+                                    <label id="cutting-ribbon-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="cutting-ribbon-animation-Slider" style="min-width: 100px;" ></label>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2 mb-5 pb-5">
+                                    
+                                That method works. But another version will be more useful for curves:<br/><br/>
+                                shrink the <span class="p-lightPurple">line segment</span> by a factor of <span class="p-lightOrange">4</span>.  
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 150px; width: 100%; position: relative;">
+                            <div id="shrinking-ribbon-animation-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="4" value="0" step="1"  class="commonSlider mb-3" id="shrinking-ribbon-animation-Slider">
+                                <span id="reveal-sub-section-2-continueButton" class="commonButton p-2 pl-4 pr-4 ml-3 btn-ignus" onclick="gph14.nextValue(); pauseAutoplaygph14();">Next</span>
+                               <br/>
+                                <p>
+                                    <label id="shrinking-ribbon-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="shrinking-ribbon-animation-Slider" style="min-width: 100px;" ></label>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                This version transfers better to curves. <br/><br/>How do we divide a curve of length \( L \) and get a similar curve of length \( L/n \)? <br/>
+                                Start with a line.  
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 250px; width: 100%; position: relative;">
+                            <div id="shrinking-line-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 250px; width: 100%; position: relative;">
+                            <div id="shrinking-line-animation-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center d-block d-sm-inline-flex justify-content-center">
+                            <span class="mt-1 pb-2">
+                                <input type="range" min="1" max="4" value="0" step="0.1"  class="commonSlider mb-3" id="shrinking-line-x-animation-Slider">
+                               <br/>
+                                <p>
+                                    <label id="shrinking-line-x-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="shrinking-line-x-animation-Slider" style="min-width: 100px;" >Shrinking along x</label>
+                                </p>
+                            </span>
+                            <div class="d-block d-sm-none"></div>
+                            <span class="mt-1 pb-2 ml-0 ml-md-4">
+                                <input type="range" min="1" max="4" value="0" step="0.1"  class="commonSlider mb-3" id="shrinking-line-y-animation-Slider">
+                               <br/>
+                                <p>
+                                    <label id="shrinking-line-y-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="shrinking-line-y-animation-Slider" style="min-width: 100px;" >Shrinking along y</label>
+                                </p>
+                            </span>
+                        </div>
+                    </div>
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                    
+                                Scaling down both x and y by a factor of <span class="p-lightOrange">4</span> gives the <span class="p-lightBlue">line segment</span> we want. Its length is <span class="p-lightBlue">3</span>, which is <span class="p-lightPurple">12</span>/<span class="p-lightOrange">4</span>.
+
+                                <br/><br/>
+                                We can do the same with any curve. Suppose a <span class="p-lightPurple">curve</span> has length 20 and we want a similar curve whose length is divided by <span class="p-lightOrange">4</span>. We scale the whole curve instead of chopping off a piece. <br/><br/> 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 250px; width: 100%; position: relative;">
+                            <div id="shrinking-curve-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center" style="height: 250px; width: 100%; position: relative;">
+                            <div id="shrinking-curve-animation-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center d-block d-sm-inline-flex justify-content-center">
+                            <span class="mt-1 pb-2">
+                                <input type="range" min="1" max="4" value="0" step="0.1"  class="commonSlider mb-3" id="shrinking-curve-x-animation-Slider">
+                               <br/>
+                                <p>
+                                    <label id="shrinking-curve-x-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="shrinking-curve-x-animation-Slider" style="min-width: 100px;" >Shrinking along x</label>
+                                </p>
+                            </span>
+                            <div class="d-block d-sm-none"></div>
+                            <span class="mt-1 pb-2 ml-0 ml-md-4">
+                                <input type="range" min="1" max="4" value="0" step="0.1"  class="commonSlider mb-3" id="shrinking-curve-y-animation-Slider">
+                               <br/>
+                                <p>
+                                    <label id="shrinking-curve-y-animation-SliderInfo" class="pl-sm-3 pl-0 text-small-ignus" for="shrinking-curve-y-animation-Slider" style="min-width: 100px;" >Shrinking along y</label>
+                                </p>
+                            </span>
+                            <br/>
+                        </div>
+
+                        
+                        
+                    </div>
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
+                        <div class="our-text-block text-center">
+                            <div id="reveal-3-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</div>
+                        </div>
+                        
+                    </div>
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2 mb-5 pb-5">
+                                    
+                                Now we have a way to <span class="p-lightOrange">divide</span> a curve while preserving its shape. We will use that in a moment. 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="p-White" style="font-size: large; font-family: Raleway;">
+                                <b id="whatIsAverage-section">What is average?</b>
+                            </p>
+                        </div>
+                    </div>
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                    
+                                The original problem asks for an average value. So what exactly are we averaging? <br/><br/>
+                                
+                                For a finite set of cases, the average is simple: go through <span class="p-lightPink">all possible cases</span>, <span class="p-darkBlue">add</span> <span class="p-lightPink">them</span>, and divide by the <span class="p-lightRed">number of cases</span>. For example, the <span class="p-lightPurple">average value (expected value)</span> of a die roll is:
+
+                                 $$\color{#a585ff}{A} \color{#737373}= \frac{\color{#e3a0cd}{1} \color{#4a76e5}+ \color{#e3a0cd}{2} \color{#4a76e5}+ \color{#e3a0cd}{3} \color{#4a76e5}+ \color{#e3a0cd}{4} \color{#4a76e5}+ \color{#e3a0cd}{5} \color{#4a76e5}+ \color{#e3a0cd}{6}}{\color{#ff7a7a}{6}} $$
+
+                                <p>
+        
+                                    If there are <span class="p-lightRed">9</span> people in the room, all with height <span class="p-lightPink">6 ft</span>, what is the average height?
+                                    <p>
+                                        $$ \color{#a585ff}{A} \color{#737373}= \frac{ \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6} {\color{#ff7a7a}{9}} $$
+                                    </p>
+                                    <p>
+                                        Here is a small trick that we will need later. 
+                                        <br/><br/>
+                                        What is the average of the following numbers? 
+                                        <br/>
+                                        <span class="p-White">1, 6, 2, 2, 6, 2, 1, 1, 6</span>
+
+                                        <br/><br/>
+                                        Rearrange them:
+                                    </p>
+                                    <p>
+                                        $$ \color{#a585ff}A \color{#737373}= \frac{\color{#ccc161}1 + 2 + 6 + \color{#adff7a}1 + 2 + 6 + \color{#ccc161}1 + 2 + 6}{\color{#ff7a7a}9} $$
+                                    </p>
+                                    
+                                    <p>
+                                        Then the same average is simply:
+                                        $$ \color{#a585ff}A \color{#737373}= \frac{ \color{#ccc161}1 + 2 + 6}{\color{#ff7a7a} 3} $$
+                                    </p>
+                                    <p>
+                                        Instead of averaging all <span class="p-lightRed">9</span> numbers, we can average <span class="p-brightYellow">1, 2, 6</span> because the same block repeats. <br/>
+                                        If <span class="p-brightYellow">10 people</span> have an average height of <span class="p-lightPink">6</span> feet, adding <span class="p-lightGreen">10</span> more people with the same average does not change the combined average. <br/>
+                                        Repeated symmetric pieces can be collapsed.<br/><br/>
+                                    </p>
+                                    <p>
+                                        <span class="p-lightPurple">Average</span> for <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span><br/>
+                                        is the same as <br/>
+                                        <span class="p-lightPurple">Average</span> for <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span><br/>
+                                        is the same as <br/>
+                                        <span class="p-lightPurple">Average</span> for <span class="p-brightYellow">1, 2, 6</span>
+                                    </p>
+                                    <br/><br/>
+                                    <p>
+                                        The square has the same kind of repetition. Instead of averaging over the whole boundary, we can use symmetry and focus on one side: what is the <span class="p-lightPink">average distance</span> between the center <span class="p-lightBlue">C</span> and a point on the line <span class="p-brightYellow">AB</span>? 
+                                    </p>
+                                </p>
+
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-average-animation-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="width: 100%; position: relative;">
+                            <input type="range" min="0.01" max="13" value="1" step="1"  class="commonSlider mb-3" id="simple-problem-average-animation-Slider">
+                            <div class="d-block d-sm-none"></div>
+                            
+                            <div>
+                                <label id="simple-problem-average-animation-SliderInfo" class="pl-sm-3 pl-2 text-small-ignus" for="simple-problem-average-animation-Slider" style="min-width: 100px; color: gray;" ></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                Now we have a fixed point and a fixed line. That should sound suspiciously close to the definition of a parabola, but we still have not seen the curve. <br/>
+                                It will appear after we rewrite the average geometrically.
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="p-White" style="font-size: large; font-family: Raleway;">
+                                <b>The simpler problem</b>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                The reduced problem is this: a <span class="p-lightYellow">line</span> of height 0.5 stands at a distance of 0.5 from point <span class="p-lightBlue">C</span>. What is the average distance from <span class="p-lightBlue">C</span> to a <span class="p-lightPurple">point</span> on that <span class="p-lightYellow">line</span>?
+
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-description-size05-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                To make the arithmetic cleaner, scale the square by 2, so the distance CB is 1. 
+                                The problem becomes: a <span class="p-lightYellow">line</span> of height 1 stands at a distance of 1 from point <span class="p-lightBlue">C</span>. What is the average distance from <span class="p-lightBlue">C</span> to a <span class="p-lightPurple">point</span> on that line? 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-description-size1-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                In principle, we should sweep through every point on the line, add all the distances, and divide by the number of points. But a line has infinitely many points, so we need to approach the average by a limit.
+
+                            </p>
+                        </div>
+                    </div>
+  
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-size1-sweep-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <label id="simple-problem-size1-sweep-SliderLabel2" class="p-White pr-sm-1 pr-0" for="simple-problem-size1-sweep-Slider" style="min-width: 50px;" >B</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-sweep-Slider">
+                                <!-- <div class="d-block d-sm-none"></div> -->
+                                <label id="simple-problem-size1-sweep-SliderLabel1" class="p-White pl-sm-1 pl-0" for="simple-problem-size1-sweep-Slider" style="min-width: 50px;" >A</label>
+                                <div>
+                                    <p id="simple-problem-size1-sweep-SliderInfo" class="text-ignus text-small-ignus p-lightBlue" style="color: hsl(0deg 0% 50%);">
+                                        
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                Start with only a few sample points. For 2 points, use the endpoints <span class="p-White">A</span> and <span class="p-White">B</span>. 
+                            </p>
+                        </div>
+                    </div>
+
+                      
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-size1-2-point-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="1" value="0.5" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-2-point-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                
+                                <div>
+                                    <label id="simple-problem-size1-2-point-SliderInfo" class="p-White pl-sm-1 pl-0 text-ignus text-small-ignus" for="simple-problem-size1-2-point-Slider" style="min-width: 100px; color: gray;" ></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                    
+                                In this case, numerically the average for <span class="p-lightRed">two</span> lengths is 
+                                
+                                <div>
+                                    $$\color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 2} $$
+                                </div><br/>
+                                <div>
+                                    \( \color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#adff7a}\sqrt{2}}{\color{#ff7a7a} 2} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#adff7a} 1.414..}{\color{#ff7a7a} 2}  =  \color{#ffffff} 1.207..\)
+                                </div><br/>
+                                <p>
+	                                    <span class="p-lightGreen">CA</span> is <span class="p-lightGreen">square root of 2</span> by the Pythagorean theorem.<br/><br/>
+                                    Now, how about <span class="p-lightRed">3</span>? If we evenly divide the line into two, we can get three points. A, B and a midpoint E.
+                                </p>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-size1-3-point-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="1" value="0.5" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-3-point-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                
+                                <div>
+                                    <label id="simple-problem-size1-3-point-SliderInfo" class="p-White pl-sm-1 pl-0 text-ignus text-small-ignus" for="simple-problem-size1-3-point-Slider" style="min-width: 100px; color: grey;" ></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                    
+                                In this case, numerically the average for <span class="p-lightRed">three</span> lengths is 
+                                
+                                <div>
+                                    $$ \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{\color{#e3a0cd}CB \color{#737373}+ \color{#e7d9b6}CE \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} $$
+                                </div><br/>
+                                <div>
+                                    \( \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#e7d9b6}\frac{\sqrt{5}}{2}\color{#737373}+ \color{#adff7a}\sqrt{2}}{\color{#ff7a7a} 3} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#e7d9b6}1.118.. \color{#737373}+ \color{#adff7a} 1.414..}{\color{#ff7a7a} 3}  =  \color{#ffffff} 1.1773..\)
+                                </div><br/>
+                                <p>
+	                                    <span class="p-lightOrange">CE</span> is <span class="p-lightOrange">square root of 5 divided by 2</span> by the Pythagorean theorem.<br/><br/>
+
+	                                    Our goal is the continuous average, so we need to understand \( \color{#a585ff}A_{\color{#ff7a7a}n} \) as \(n\) goes to infinity. <br/><br/>
+	                                    For <span class="p-lightRed">4</span> points, divide the line into 3 equal parts. For <span class="p-lightRed">5</span> points, divide it into 4 equal parts. For <span class="p-lightRed">n</span> points, divide it into \(n - 1\) equal parts.
+	                                    <br/>
+	                                    Then average the distances from <span class="p-lightBlue">C</span> to those sampled points.
+                                </p>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center" style="height: 400px; width: 100%; position: relative;">
+                            <div id="simple-problem-size1-n-point-graphHolder" style="display: inline-block; position: relative; width: 100%; height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="1" value="0.5" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-n-point-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                
+                                <div>
+                                    <label id="simple-problem-size1-n-point-SliderInfo" class="p-White pl-sm-1 pl-0 text-ignus text-small-ignus" for="simple-problem-size1-n-point-Slider" style="min-width: 100px; color: gray;" ></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="3" max="10" value="4" step="1"  class="commonSlider mb-3" id="simple-problem-size1-n-point-selection-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                
+                                <div>
+                                    <label id="simple-problem-size1-n-point-selection-SliderInfo" class="p-White pl-sm-1 pl-0 text-ignus text-small-ignus" for="simple-problem-size1-n-point-selection-Slider" style="min-width: 100px; color: gray;" ></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                 
+	                                Numerically, this works: add the sampled distances, divide by the number of samples, then let the number of samples grow.<br/>
+	                                But where is the parabola?
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center pt-4">
+                            <p class="p-White" style="font-size: large; font-family: Raleway;">
+                                <b>Can you see it?</b>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+                                 
+	                                The parabola is hidden in the averaging process. <br/> Start with the roughest average: just 2 sample points. Remember this expression? 
+
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-3 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-simple-problem-size1', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-simple-problem-size1', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-simple-problem-size1" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="simple-problem-size1-2-point-adding-graphHolder" style="display: inline-block; position: relative; height: 400px; width: 100%; min-width: 900px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <!-- <span id="reveal-4-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Pick points</span> -->
+                            <span class="menuTopButton reveal-4 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph26-menu-add" onclick="gph26.selectedMenu = 'Add'; gph26.handleMenuSelect();">Add</span>
+                            <span class="menuTopButtonSelected reveal-4 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph26-menu-scale" onclick="gph26.selectedMenu = 'Scale'; gph26.handleMenuSelect();">Scale down</span>
+
+                            
+                        </div>
+                        
+                    </div>
+
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-3 revealable" id="gph26-section-add">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-2-point-adding-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-2-point-adding-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-2-point-adding-Slider" style="min-width: 100px;" >Drag the slider to move the green line CA.</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        $$ \color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 2} = \frac{1 \color{#ffffff}+\color{#737373} \sqrt{2}}{2} $$
+                                    </div><br/>
+    
+                                    <p>
+	                                        To average, add and then divide. 
+                                    </p>
+        
+    
+                                </p>
+                            </div>
+                        </div>
+    
+    
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+    
+	                                    The first step is to add the lengths from each case. 
+	                                    How do we add CA and CB as lengths? <br/>
+	                                    Lay them end to end. The combined green and pink segment represents the sum.<br/>
+	    
+	                                    Drag the slider to move the segment. 
+        
+    
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-4 revealable" id="gph26-section-scale">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-2-point-scaling-along-x-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-2-point-scaling-along-x-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-2-point-scaling-along-x-Slider" style="min-width: 100px;" >Scale down along x.</label>
+                                    </div>
+                                </div>
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-2-point-scaling-along-y-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-2-point-scaling-along-y-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-2-point-scaling-along-y-Slider" style="min-width: 100px;" >Scale down along y.</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 2}\color{#737373} =  \color{#ffffff}\frac{\color{#737373}1 + \sqrt{2}}{\color{#737373}2} \)
+                                    </div><br/>
+    
+                                </p>
+                            </div>
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-4 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-2">
+	                                    The next step is division. How do we divide a line without changing its shape? <br/>
+	                                    We shrink it along both axes.
+                                    
+
+                                    Drag the slider to scale down along both x and y axes.
+                                    <br/>
+                                    <br/>
+
+	                                    The length of the scaled-down segment \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 2} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 2} \)
+                                    <br/>
+                                    represents the sum \( \color{#a585ff}A_{\color{#ff7a7a}2} \)
+
+                                    <br/><br/>
+
+	                                    Its length is the average distance for those 2 points.
+                                    <br/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-4-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-4 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-5-continueButton" class="commonButton p-2 pl-4 pr-4 mt-4 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+	                                Two sample points are too crude. Try 3.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-5 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-simple-problem-size1-3', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-simple-problem-size1-3', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-simple-problem-size1-3" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="simple-problem-size1-3-point-adding-graphHolder" style="display: inline-block; position: relative; height: 400px; width: 100%; min-width: 1200px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                        <div class="our-text-block text-center">
+                            <!-- <span id="reveal-6-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Pick points</span> -->
+                            <span class="menuTopButton reveal-6 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph27-menu-add" onclick="gph27.selectedMenu = 'Add'; gph27.handleMenuSelect();">Add</span>
+                            <span class="menuTopButtonSelected reveal-6 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph27-menu-scale" onclick="gph27.selectedMenu = 'Scale'; gph27.handleMenuSelect();">Scale down</span>
+
+                            
+                        </div>
+                        
+                    </div>
+
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-5 revealable" id="gph27-section-add">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-3-point-adding-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-3-point-adding-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-3-point-adding-Slider" style="min-width: 100px;" >Drag the slider to move the lines CA and CQ.</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#ffbe8f}CQ \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} = \frac{1 \color{#ffffff}+ \color{#737373} \frac{\sqrt{5}}{2} \color{#ffffff}+\color{#737373} \sqrt{2}}{3} \)
+                                    </div><br/>
+    
+                                    <p>
+	                                        Same idea: add, then divide. 
+                                    </p>
+        
+    
+                                </p>
+                            </div>
+                        </div>
+    
+    
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+    
+	                                    First add the lengths from each case: CA, CQ, and CB. As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end. The combined <span class="p-lightGreen">green line</span> + <span class="p-lightOrange">orange line</span> + <span class="p-lightPink">pink line</span> represents the sum.<br/>
+	    
+	                                    Drag the slider to move the segments. 
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-6 revealable" id="gph27-section-scale">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-3-point-scaling-along-x-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-3-point-scaling-along-x-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-3-point-scaling-along-x-Slider" style="min-width: 100px;" >Scale down along x.</label>
+                                    </div>
+                                </div>
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-3-point-scaling-along-y-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-3-point-scaling-along-y-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-3-point-scaling-along-y-Slider" style="min-width: 100px;" >Scale down along y.</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#ffbe8f}CQ \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} = \color{#ffffff} \frac{\color{#737373}1 + \frac{\sqrt{5}}{2} +\color{#737373} \sqrt{2}  \color{#ffffff}}{\color{#737373} 3} \)
+                                    </div><br/>
+    
+                                </p>
+                            </div>
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-6 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-2">
+	                                    Now divide by 3. 
+	                                    <br/>Shrink the curve along both axes by a factor of 3. 
+                                    Drag the slider to scale down along both x and y axes.
+                                    <br/>
+                                    <br/>
+
+	                                    The length of the scaled-down curve \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 3} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 3} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 3} \)
+                                    <br/>
+                                    represents the sum \( \color{#a585ff}A_{\color{#ff7a7a}3} \)
+
+                                    <br/><br/>
+
+	                                    Its length is the average distance for those 3 points. 
+                                    <br/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-6-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-6 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-7-continueButton" class="commonButton p-2 pl-4 pr-4 mt-4 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-2">
+
+	                                This should start to look familiar.
+
+
+	                                Also notice that the order can be reversed: scale each segment down first, then add the scaled pieces. Divide each segment by 3 and then add them together. 
+
+                                <p>
+                                    $$ \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#ffbe8f}CQ \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} $$
+
+
+                                    $$ \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 3} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 3} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 3} $$
+                                    <br/>
+
+	                                    Do it in that order now. <br/>For 3 points: 
+	                                    sample 3 points, break line AB into 2 pieces, take the distances to the 3 points, divide each distance by 3, and add the pieces together.<br/><br/>
+	                                    
+	                                    For 4 points: <br/>
+	                                    break line AB into 3 pieces, take the distances to the 4 points, divide each distance by 4, and add the pieces together. 
+                                </p>
+
+                                
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-7 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-simple-problem-size1-4', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-simple-problem-size1-4', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-simple-problem-size1-4" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="simple-problem-size1-4-point-adding-graphHolder" style="display: inline-block; position: relative; height: 400px; width: 100%; min-width: 1200px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>  
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                        <div class="our-text-block text-center">
+                            <!-- <span id="reveal-6-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Pick points</span> -->
+                            <span class="menuTopButtonSelected reveal-8 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph28-menu-scale" onclick="gph28.selectedMenu = 'Scale'; gph28.handleMenuSelect();">Scale down</span>
+                            
+                            <span class="menuTopButton reveal-8 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph28-menu-add" onclick="gph28.selectedMenu = 'Add'; gph28.handleMenuSelect();">Add</span>
+
+
+                            
+                        </div>
+                        
+                    </div>
+
+                    
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-7 revealable" id="gph28-section-scale">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-4-point-scaling-along-x-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-4-point-scaling-along-x-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-4-point-scaling-along-x-Slider" style="min-width: 100px;" >Scale down along x.</label>
+                                    </div>
+                                </div>
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-4-point-scaling-along-y-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-4-point-scaling-along-y-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-4-point-scaling-along-y-Slider" style="min-width: 100px;" >Scale down along y.</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}4} \color{#737373}=  \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 4} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 4} \color{#737373}+ \frac{ \color{#ffbe8f}CK}{\color{#ff7a7a} 4} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 4} = \frac{1 \color{#ffffff}+ \color{#737373} \frac{\sqrt{10}}{3} \color{#ffffff}+ \color{#737373} \frac{\sqrt{13}}{3} \color{#ffffff}+\color{#737373} \sqrt{2}}{4} \)
+
+
+                                    </div><br/>
+    
+                                    <p>
+	                                       Here we first divide each line segment by 4 and then add. 
+                                    </p>
+        
+    
+                                </p>
+                            </div>
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}4} \color{#737373}= \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} 4} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \frac{\sqrt{10}}{3} \color{#ffffff}}{\color{#737373} 4} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \frac{\sqrt{13}}{3} \color{#ffffff}}{\color{#737373} 4} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} 4} \)
+                                    </div><br/>
+    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-7 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-8-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-8 revealable" id="gph28-section-add">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-8 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-4-point-adding-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-4-point-adding-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-4-point-adding-Slider" style="min-width: 100px;" >Drag the slider to move the lines CA, CQ, and CK.</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        
+    
+    
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-8 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+    
+	                                    Now add the scaled-down segments CA/4, CK/4, CQ/4, and CB/4. <br/><br/>As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CK</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end. The combined <span class="p-lightGreen">green line</span> + <span class="p-lightOrange">orange lines</span> + <span class="p-lightPink">pink line</span> represents the sum.<br/>
+	    
+	                                    Drag the slider to move the segments. <br/><br/><br/>
+
+	                                    The final curve made by the scaled segments represents our sum \( \color{#a585ff}A_{\color{#ff7a7a}4} \). 
+
+	                                    The shape is getting harder to ignore.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-8 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-9-continueButton" class="commonButton p-2 pl-4 pr-4 mt-4 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-4">
+	                                Now the pattern is visible.
+	                                <br/>
+
+	                                The algorithm for 4 points was: <br/>
+	                                Sample: 4 points, by breaking the line into 3 pieces. <br/>
+	                                Divide: divide each segment by 4.<br/>
+	                                Add: lay the 4 scaled segments end to end.<br/><br/><br/>
+
+	                                For n points: 
+	                                Sample: n points, by breaking the line into n - 1 pieces. <br/>
+	                                Divide: divide each segment by n.<br/>
+	                                Add: lay the n scaled segments end to end.<br/>
+                            </p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-9 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-simple-problem-size1-N', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-simple-problem-size1-N', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-simple-problem-size1-N" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="simple-problem-size1-N-point-adding-graphHolder" style="display: inline-block; position: relative; height: 400px; width: 100%; min-width: 1200px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>  
+
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                        <div class="our-text-block text-center">
+                            <!-- <span id="reveal-6-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Pick points</span> -->
+                            <span class="menuTopButtonSelected reveal-10 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph29-menu-scale" onclick="gph29.selectedMenu = 'Scale'; gph29.handleMenuSelect();">Scale down</span>
+                            
+                            <span class="menuTopButton reveal-10 hidden-element revealable p-1 pl-3 pr-3 mt-1 btn-ignus" id="gph29-menu-add" onclick="gph29.selectedMenu = 'Add'; gph29.handleMenuSelect();">Add</span>
+
+
+                            
+                        </div>
+                        
+                    </div>
+
+                    
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-9 revealable" id="gph29-section-scale">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-N-point-selections-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-N-point-selections-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-N-point-selections-Slider" style="min-width: 100px;" >Sample N points.</label>
+                                    </div>
+                                </div>
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-N-point-scaling-along-x-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-N-point-scaling-along-x-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-N-point-scaling-along-x-Slider" style="min-width: 100px;" >Scale down along x.</label>
+                                    </div>
+                                </div>
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-N-point-scaling-along-y-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-N-point-scaling-along-y-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-N-point-scaling-along-y-Slider" style="min-width: 100px;" >Scale down along y.</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+                                     
+                                    <div style="font-size: larger;" class="d-none d-sm-inline-block">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373}=  \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} n} \color{#737373}+ \frac{ \color{#ffbe8f}CQ_1}{\color{#ff7a7a} n} \color{#737373}+ ... \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} n} = \frac{1 \color{#ffffff}+ ... +\color{#737373} \sqrt{2}}{n} \)
+
+
+                                    </div>
+                                    <div style="font-size: larger;" class="d-inline-block d-sm-none">
+                                        <div>
+                                            \( \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373} = \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} n} \color{#737373}+ \frac{ \color{#ffbe8f}CQ_1}{\color{#ff7a7a} n} \color{#737373}+ ... \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} n} \)
+                                        </div>
+                                        
+                                        <br/>
+                                        <div>
+                                            \(= \color{#737373} \frac{1 \color{#ffffff}+ ... +\color{#737373} \sqrt{2}}{n} \)
+                                        </div>
+                                        <br/>
+
+
+                                    </div><br/>
+    
+                                    <p>
+	                                       Here we first divide each line segment by n and then add them. 
+                                    </p>
+        
+    
+                                </p>
+                            </div>
+                        </div>
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-0">
+                                     
+                                    <div style="font-size: larger;" class="d-sm-inline-block d-none">
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373}= \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} \)
+                                    </div><br/>
+
+                                    <div style="font-size: medium;" class="d-inline-block d-sm-none">
+                                        <div>
+                                            <span  style="font-size: larger;">
+                                                $$ \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373} = $$
+                                            </span>
+                                            <span>
+                                                $$ \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n})}^2} \color{#ffffff}}{\color{#737373} n} $$ 
+                                            </span>
+                                            <span>
+                                                $$ \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} $$
+                                            </span>
+                                        </div>
+                                        
+                                         
+                                    </div><br/>
+    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-10-continueButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+                    <div class="w-100 pl-0 pt-0 pr-0 hidden-element reveal-10 revealable" id="gph29-section-add">
+                        <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-10 revealable">
+                            <div class="our-text-block text-center">
+                                <div class="mt-1 pb-1">
+                                    <input type="range" min="0" max="1" value="0" step="0.001"  class="commonSlider mb-3" id="simple-problem-size1-N-point-adding-Slider">
+                                    <div class="d-block d-sm-none"></div>
+                                    
+                                    <div>
+                                        <label id="simple-problem-size1-N-point-adding-SliderInfo" class="pl-sm-1 pl-0 text-ignus" for="simple-problem-size1-N-point-adding-Slider" style="min-width: 100px;" >Drag the slider to move the curves/lines. </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        
+    
+    
+    
+                        <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-10 revealable">
+                            <div class="our-text-block text-center">
+                                <p class="mt-1">
+    
+	                                    Now add the scaled-down segments.  <br/><br/>As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ<sub>2</sub></span>, <span class="p-lightPink">CQ<sub>3</sub></span>, <span class="p-lightOrange">CQ<sub>4</sub></span>, ... and <span class="p-lightPink">CB</span> end to end. The resulting curve represents the sum.<br/>
+	    
+	                                    Drag the slider to move the segments. <br/>
+                                    Notice that the <span class="p-lightGreen">final point</span> always lands at the midpoint of <span class="p-lightYellow">line AB</span>. <br/>
+                                    <br/><br/>
+
+	                                    The final curve made by scaled segments represents our sum \( \color{#a585ff}A_{\color{#ff7a7a}n} \). <br/><br/>
+
+	                                   With many points, it begins to look like a parabola. <br/><br/>
+
+                                   At infinitely many points, this should be a parabola.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-10 revealable">
+                        <div class="our-text-block text-center">
+                            <span id="reveal-11-continueButton" class="commonButton p-2 pl-4 pr-4 mt-4 btn-ignus">Continue</span>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-4">
+	                                It is a <b class="p-White">parabola</b>. <br/> <br/>
+                                
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- class="hidden-element reveal-11 revealable"  -->
+                    <div class="hidden-element reveal-11 revealable"  id="extender-section-3" style="max-height: 100px; overflow: hidden; position: relative;">
+                        <div style="position: absolute; background: linear-gradient(to bottom, transparent, var(--generalBackground)); pointer-events: none; z-index: 1;" class="w-100 h-100" id="extender-section-3-cover"></div>
+                        <div style="position: absolute; bottom: 0px; height: 30px; " class="w-100 text-center dragDownExtension" onclick="upcApp.extendSection(3)">
+                            <span><i id="extender-section-3-chevron-down" class="fa fa-angle-double-down" style="font-size: 23px;"></i></span>
+                        </div>
+                        
+                        <div class="w-100  pb-5 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center">
+                            <div class="our-text-block text-center pb-1">
+                                <p>
+                                    <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
+                                        <p>
+	                                            Wait. Before using that, we should prove it. <br/><br/>
+
+	                                            How do we know that the curve is really a parabola?
+        
+                                            <br/><br/>
+        
+	                                            If the final curve is a parabola, its points should obey an equation of the form <br/><br/>
+                                            
+                                            <b>
+                                                $$ y = \frac{x^2}{4a}  $$
+                                            </b>
+        
+	                                            A point on this curve has the form:
+        
+                                            <b>
+                                                $$ \left(x, \frac{x^2}{4a}\right) $$
+                                            </b>
+                                            <br/><br/>
+        
+	                                            Our goal is to show that, as the number of sampled points gets large (\( n \to \infty \)), points on our constructed curve approach this form. <br/><br/>
+	        
+	                                            Start with <span class="p-lightRed">3</span> points, so <span class="p-lightRed">n = 3</span>. Each line segment (C<span class="p-lightPink">Q<sub>1</sub></span>, C<span class="p-lightPink">Q<sub>2</sub></span>, and C<span class="p-lightPink">Q<sub>3</sub></span>) contributes a point to the curve after scaling.  <br/><br/>
+                                        </p>
+                                        
+                                    </div>
+                                    
+
+                                    <span class="w-100 pb-3 pt-3 pl-4 pr-4 pl-sm-0 pr-sm-0 d-md-flex d-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img1.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+                                    <span class="w-100 pb-3 pt-3 pl-2 pr-2 pl-sm-0 pr-sm-0  d-flex d-md-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img1-vertical.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+
+                                    <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
+                                        <p>
+	                                            We want the final coordinates of <span class="p-lightPink">Q<sub>1</sub></span>, <span class="p-lightPink">Q<sub>2</sub></span>, and <span class="p-lightPink">Q<sub>3</sub></span>. Take C as the origin. <br/>
+	                                    
+	                                            There are two steps: add, then scale down. 
+	                                            A point <span class="p-lightPink">Q</span> has different coordinates after each step. 
+        
+                                            <br/><br/>
+                                        </p>
+                                        
+                                    </div>
+
+                                    
+
+                                    <span class="w-100 pb-5 pt-5 pl-4 pr-4 pl-sm-0 pr-sm-0  d-md-flex d-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img2.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+                                    <span class="w-100 pb-3 pt-3 pl-4 pr-4 pl-sm-0 pr-sm-0  d-flex d-md-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img2-vertical.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+
+                                    <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
+                                        <p>
+
+	                                            <b>Before adding the segments. </b><br/>
+	                                            All the points are on line AB, so each x coordinate is 1. The y coordinate is a fraction of the length of AB. For <span class="p-lightRed">n</span> sample points, line AB is divided into <span class="p-lightOrange">n - 1 segments</span>, so each segment has length <span class="p-lightOrange">1/(n - 1)</span>. For <span class="p-lightRed">3</span> points, the distance between neighboring points is <span class="p-lightOrange">1/(<span class="p-lightRed">3</span> - 1)</span>, or <span class="p-lightOrange">1/2</span>. <br/>
+	                                            So <span class="p-lightPink">Q<sub>1</sub></span> is at (1, 0), <span class="p-lightPink">Q<sub>2</sub></span> is at (1, <span class="p-lightOrange">0.5</span>), and <span class="p-lightPink">Q<sub>3</sub></span> is at (1, <span class="p-lightOrange">1</span>).<br/>
+                                        </p>
+                                    </div>
+
+
+                                    <span class="w-100 pb-5 pt-5 d-md-flex d-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img3.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+
+
+                                    <div class="hs-container-outer-ignus d-flex d-md-none">
+                                        <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-proof-img3', 70)">
+                                            <i class="fa fa-angle-left"></i>
+                                        </div>
+                                        <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-proof-img3', 70)">
+                                            <i class="fa fa-angle-right"></i>
+                                        </div>
+                                        <div id="theHS-proof-img3" class="hs-container-inner-ignus">
+                                            <div class="hs-container-element-ignus">
+                                                <div class="our-text-block text-center pl-4 pb-5 pt-2">
+                                                    <img src="/assets/images/universal-parabolic-constant/proof-img3-vertical.png" width="100%" style="min-width: 700px;">
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+
+                                    <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
+                                        <p>
+
+	                                            <b>After adding the segments. </b><br/>
+	                                            When the segments are laid end to end, the coordinates change. The x coordinates are easy: <span class="p-lightPink">Q<sub>1</sub></span> stays at <span class="p-lightPink">x = 1</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3. <br/>
+
+	                                            The y coordinates need one more step. <br/>
+
+	                                            <span class="p-lightPink">Q<sub>1</sub></span> stays at y = 0. <span class="p-lightPink">Q<sub>2</sub></span> gets one half-step, so it moves to y = 0.5. <span class="p-lightPink">Q<sub>3</sub></span> gets two half-steps, giving <span class="p-lightOrange" style="filter: brightness(0.7) saturate(2);">1</span>, plus the earlier <span class="p-lightOrange">0.5</span> from <span class="p-lightPink">Q<sub>2</sub></span>. So its y coordinate becomes <span class="p-lightOrange">0.5</span> + <span class="p-lightOrange" style="filter: brightness(0.7) saturate(2);">1</span> = 1.5. <br/>
+                                        </p>
+                                    </div>
+
+
+                                    
+                                    <span class="w-100 pb-5 pt-5 d-md-flex d-none justify-content-center">
+                                        <span class="our-text-block text-center">
+                                            <img src="/assets/images/universal-parabolic-constant/proof-img4.png" width="100%">
+                                        </span>
+                                        
+                                    </span>
+                                    <div class="hs-container-outer-ignus d-flex d-md-none">
+                                        <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-proof-img4', 70)">
+                                            <i class="fa fa-angle-left"></i>
+                                        </div>
+                                        <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-proof-img4', 70)">
+                                            <i class="fa fa-angle-right"></i>
+                                        </div>
+                                        <div id="theHS-proof-img4" class="hs-container-inner-ignus">
+                                            <div class="hs-container-element-ignus">
+                                                <div class="our-text-block text-center pl-4 pb-5 pt-2">
+                                                    <img src="/assets/images/universal-parabolic-constant/proof-img4-vertical.png" width="100%" style="min-width: 700px;">
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
+                                        <p>
+
+	                                            <b>After scaling down. </b><br/>
+
+	                                            Now scale the curve down by a factor of <span class="p-lightRed">3</span>. The x coordinates are divided by <span class="p-lightRed">3</span>: <span class="p-lightPink">Q<sub>1</sub></span> goes to <span class="p-lightPink">x = 1/3</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2/<span class="p-lightRed">3</span>, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3/<span class="p-lightRed">3</span> = 1. <br/>
+	                                            
+	                                            The y coordinates are divided by <span class="p-lightRed">3</span> too. 
+	                                            <span class="p-lightPink">Q<sub>1</sub></span> stays at y = 0. <span class="p-lightPink">Q<sub>2</sub></span> goes from y = 0.5 to y = 0.5/<span class="p-lightRed">3</span>. <span class="p-lightPink">Q<sub>3</sub></span> goes from y = 1.5 to y = 1.5/<span class="p-lightRed">3</span> = 0.5. <br/>
+
+	                                            The coordinates now show the pattern. <br/><br/>
+                                            <span class="p-lightPink">Q<sub>1</sub></span>, the <span class="p-lightPink">1st</span> point is at (<span class="p-lightPink">1</span>/<span class="p-lightRed">3</span>, 0). <br/>
+                                            
+
+                                            <span class="p-lightPink">Q<sub>2</sub></span>, the <span class="p-lightPink">2nd</span> point is at (<span class="p-lightPink">2</span>/<span class="p-lightRed">3</span>, 0.5/<span class="p-lightRed">3</span>) or <br/>
+
+                                            $$ \left( \frac{2}{3}, \frac{1}{3}\cdot (1) \cdot \frac{1}{3 - 1} \right)  $$
+
+                                            and <span class="p-lightPink">Q<sub>3</sub></span>, the <span class="p-lightPink">3rd</span> point is at (1, 0.5) or (<span class="p-lightPink">3</span>/<span class="p-lightRed">3</span>, 1.5/<span class="p-lightRed">3</span>) or <br/>
+
+                                            $$ \left( \frac{3}{3}, \frac{1}{3}\cdot (1 + 2) \cdot \frac{1}{3 - 1} \right)  $$
+
+
+                                            <br/><br/><br/>
+                                            
+	                                            For <span class="p-lightRed">4</span> sampled points, line AB is divided into 3 segments:<br/><br/>
+                                            For n = <span class="p-lightRed">4</span>, <span class="p-lightPink">Q<sub>1</sub></span>, the <span class="p-lightPink">1st</span> point is at (<span class="p-lightPink">1</span>/<span class="p-lightRed">4</span>, 0). <br/>
+                                            
+
+                                            <span class="p-lightPink">Q<sub>2</sub></span>, the <span class="p-lightPink">2nd</span> point is at (<span class="p-lightPink">2</span>/<span class="p-lightRed">4</span>, 0.33/<span class="p-lightRed">4</span>) or <br/>
+
+                                            $$ \left( \frac{2}{4}, \frac{1}{4}\cdot (1) \cdot \frac{1}{4 - 1} \right)  $$<br/>
+                                            
+
+                                            <span class="p-lightPink">Q<sub>3</sub></span>, the <span class="p-lightPink">3rd</span> point is at (<span class="p-lightPink">3</span>/<span class="p-lightRed">4</span>, 1/<span class="p-lightRed">4</span>) or <br/>
+
+                                            $$ \left( \frac{3}{4}, \frac{1}{4}\cdot (1 + 2) \cdot \frac{1}{4 - 1} \right)  $$
+
+                                            and <span class="p-lightPink">Q<sub>4</sub></span>, the <span class="p-lightPink">4th</span> point (final point) is at (1, 0.5) or (<span class="p-lightPink">4</span>/<span class="p-lightRed">4</span>, 2/<span class="p-lightRed">4</span>) or <br/>
+
+                                            $$ \left( \frac{4}{4}, \frac{1}{4}\cdot (1 + 2 + 3) \cdot \frac{1}{4 - 1} \right)  $$
+
+                                            <br/><br/>
+		                                            For this <span class="p-lightRed">4</span>-point case in general, <br/>
+	                                            the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
+
+                                            $$ \left( \frac{k}{4}, \frac{1}{4}\cdot (1 + 2 + .. + (k - 1)) \cdot \frac{1}{4 - 1} \right)  $$
+
+                                            <br/><br/>
+		                                            The same pattern works for any <span class="p-lightRed">n</span>:<br/>
+	                                            the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
+                                            $$ \left( \frac{k}{n}, \frac{1}{n} \cdot (1 + 2 + .. + (k - 1)) \cdot \frac{1}{n - 1} \right)  $$
+
+	                                            Since the sum of the first \(k - 1\) integers is \((k - 1)k/2\), this becomes:
+
+                                            $$ \left( \frac{k}{n}, \frac{1}{n} \cdot \left(\frac{(k - 1)k}{2}\right) \cdot \frac{1}{n - 1} \right)  $$
+
+	                                            After simplifying, when we sample n points, the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
+
+
+                                            $$ \left( \frac{k}{n}, \frac{1}{2} \cdot \frac{k}{n} \cdot \frac{k - 1}{n - 1} \right)  $$
+
+	                                            This also explains why the final point always has y = 0.5. 
+
+	                                            For the nth point:
+
+                                            $$ \left( \frac{n}{n}, \frac{1}{2} \cdot \frac{n}{n} \cdot \frac{n - 1}{n - 1} \right)  $$
+
+	                                            which gives us:
+
+                                            $$ \left( 1, 0.5 \right)  $$ <br/><br/>
+
+
+	                                            Now check what happens as the number of sampled points gets large (\( n \to \infty \)). Do the points approach the parabola equation?
+
+                                            <br/><br/>
+	                                            As \( n \to \infty \),
+
+                                            $$ \frac{k - 1}{n - 1} \thickapprox  \frac{k}{n} $$
+
+	                                            So, when \( n \to \infty \), the <span class="p-lightPink">k</span>th point is given by:
+
+                                            $$ \left( \frac{k}{n}, \frac{1}{2} \cdot \frac{k}{n} \cdot \frac{k}{n} \right)  $$
+
+                                            or 
+
+                                            $$ \left( \frac{k}{n}, \frac{1}{2} \cdot \left(\frac{k}{n}\right)^2 \right)  $$
+
+	                                            If we take x = k/n, then 
+
+                                            $$ \left(x, \frac{1}{2} \cdot \left(x\right)^2 \right)  $$
+
+                                            or 
+
+                                            $$ \left(x, \frac{x^2}{4 \cdot 0.5} \right)  $$
+
+		                                            This is the equation we wanted. The limiting curve is a parabola. <br/><br/> This also gives us 
+		                                            \( a = 0.5 \).<br/><br/>
+                                            
+
+		                                            Since a = 0.5, H is at (2a, a), so the final point is H = (1, 0.5).
+
+                                        </p>
+                                    </div>
+
+                                    
+
+
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="w-100 pl-4 pb-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center" style="display: none !important;">
+                            <div class="our-text-block text-center pb-1">
+                                <p>
+	                                    Before that, one loose end: <br/><br/>
+
+	                                    Why does the final point always land at the midpoint of AB? <br/><br/>
+
+
+                                    <span class="p-lightPurple">X coordinate of the midpoint.</span><br/>
+	                                    Look at the add-and-scale operation. 
+                                    <br/><br/>
+
+	                                    First, before scaling, each segment spans 1 unit in the x direction. So the unscaled curve spans n units in the x direction. <br/> 
+
+                                    When it was 2 points, it spans 2 units in the x direction. When it was 3 points, it spans 3 units in the x direction. 
+
+	                                    With n points, it spans n units in the x direction. <br/><br/>
+
+	                                    After scaling down by n, the x coordinate of the final point is 1, matching the x coordinate of line AB. <br/><br/>
+
+                                    <span class="p-lightPurple">Y coordinate of the midpoint.</span><br/>
+	                                    The y coordinate follows the same operation. 
+                                    <br/><br/>
+
+	                                    Before scaling, the curve spans different lengths in the y direction. <br/>
+
+	                                    With 2 points, CB spans 0 units and CA spans 1 unit, for a total y span of 0 + 1. <br/> After scaling down by 2, that becomes 0.5: the midpoint of line AB.
+	                                    <br/><br/>
+	                                    With 3 points, CB spans 0 units, CQ<sub>1</sub> spans 1/2 units, and CA spans 1 unit, for a total y span of 0 + (1/2) + 1 = 1.5. <br/>After scaling down by 3, that also becomes 0.5.
+	                                    <br/><br/>
+	                                    With n points, CB spans 0 units, CQ<sub>1</sub> spans 1/(n - 1) units, CQ<sub>2</sub> spans 2/(n - 1) units, and so on, with the final segment CA spanning 1 unit. <br/><br/>
+                                    
+	                                    The total y span is therefore <br/><br/>
+                                    <b>
+                                        \(S = 0 + \frac{1}{n - 1} + \frac{2}{n - 1} + \frac{3}{n - 1} + ... + \frac{n - 2}{n - 1} + \frac{n - 1}{n - 1} \)
+                                    </b> <br/><br/>
+                                    <b>
+                                        \( = \frac{1}{n - 1}(1 + 2 + 3 + ... + (n - 2) + (n - 1)) \)
+	                                    </b> <br/><br/>
+	                                    The sum of the natural numbers up to n - 1 is <b>\(\frac{(n - 1)n}{2}\)</b>. Substituting that, <br/><br/>
+                                    <b>
+                                        \(S = \frac{1}{n - 1}(\frac{(n - 1)(n)}{2}) \)
+                                    </b> <br/><br/>
+                                    <b>
+                                        \(= (\frac{n}{2}) \)
+                                    </b> <br/><br/>
+                                   
+	                                    So the unscaled curve spans n/2 in the y direction for n points. For 2 points, that is 2/2; for 3 points, it is 3/2, as we saw earlier.<br/><br/>
+
+	                                    After scaling down by n, n/2 becomes 1/2. The final point therefore has y coordinate 1/2, the midpoint of line AB. <br/><br/>
+
+                                    
+    
+                                   
+                                </p>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-4">
+	                                We can also recognize the parabola geometrically. 
+
+	                                <br/><br/>
+	                                The <span class="p-lightGreen">last segment </span>, corresponding to the unscaled <span class="p-lightGreen">CA</span>, always reaches the midpoint at a 45 degree angle. The segment slopes increase linearly. That is exactly the behavior we just saw for a parabola. 
+	                                <br/>
+	                                The midpoint on AB is our point <span class="p-lightPurple">H</span>.
+
+                                <br/><br/><br/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-11 revealable">
+                        <div class="hs-container-outer-ignus w-100">
+                            <div class="d-none d-sm-flex hs-container-left-button-ignus" onclick="ignusTheme.hsMoveLeft('#theHS-pointH-reveal', 70)">
+                                <i class="fa fa-angle-left"></i>
+                            </div>
+                            <div class="d-none d-sm-flex hs-container-right-button-ignus" onclick="ignusTheme.hsMoveRight('#theHS-pointH-reveal', 70)">
+                                <i class="fa fa-angle-right"></i>
+                            </div>
+                            <div id="theHS-pointH-reveal" class="hs-container-inner-ignus d-inline-flex justify-content-center">
+                                <div class="hs-container-element-ignus ml-5 ml-sm-0 pl-5 pl-sm-0">
+
+                                    <div id="pointH-reveal-graphHolder" style="display: inline-block; position: relative; height: 400px; width: 100%; min-width: 800px;"></div>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div  class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
+                        <div class="our-text-block text-center">
+                            <div class="mt-1 pb-2">
+                                <input type="range" min="0" max="1" value="0.5" step="0.001"  class="commonSlider mb-3" id="pointH-reveal-Slider">
+                                <div class="d-block d-sm-none"></div>
+                                
+                                <div>
+                                    <label id="pointH-reveal-SliderInfo" class="p-White pl-sm-1 pl-0 text-ignus" for="pointH-reveal-Slider" style="min-width: 100px;" ></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
+                        <div class="our-text-block text-center">
+                            <p class="mt-4">
+
+	                                Remember the relationship from the parabola diagram:<br/>
+	                                if <span class="p-lightPink">HB</span> has length <span class="p-lightPink">a</span>, then <span class="p-lightBlue">CB</span> has length <span class="p-lightBlue">2a</span>.<br/>
+	                                In our scaled square, CB is 1, so HB is 0.5. 
+	                                <br/>
+	                                That gives \(a = 0.5\). 
+
+
+
+                                <br/><br/><br/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
+                        <div class="our-text-block text-center">
+                            <p>
+	                                Since the curve is a parabola and ends at the midpoint H of AB, <br/>
+
+                                Remember? <br/>
+                                <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}a\)</span><br>
+
+	                                The length of arc CH is P times a. Here a is the distance HB, which is 0.5. <br/>
+                                <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}0.5\)</span><br/>
+	                                So our calculated average is represented by
+                                <br/><br/>
+                                <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \frac{\color{#ffffff}P\color{#737373}}{\color{#e3a0cd}2}\)</span><br>
+
+                                <br/><br/>
+	                                Wait. That does not seem right. <br/> We wanted <span class="p-White"> \(P/4\) </span>, not <span class="p-White"> \(P/2\) </span>. <br/><br/>
+
+	                                The difference is the scale: we doubled the square to make the arithmetic cleaner. The original problem has side length 1. <br/>
+
+	                                For a square of side length 1, CB equals 1/2, so HB, or a, equals 1/4. For that square, <br/>
+
+                                <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}\frac{1}{4}\)</span><br> <br/>
+                                <b style="font-size: xx-large;" class="p-White">
+                                    <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \frac{\color{#ffffff}P\color{#737373}}{\color{#e3a0cd}4}\)</span>
+                                </b>
+                                <br>
+
+	                                <br/>which is the value we started with.
+
+                                <br/> <br/> <br/>
+
+	                                Now we can predict the average distance for any square. <br/>
+	                                For side length 1, it is P/4; for side length 2, it is P/2.
+	                                In general, for a square with side length L, the average distance between its center and a point on its perimeter is <br/><br/>
+
+                                <b style="font-size: x-large;" class="p-White">
+                                    \(\color{#ffffff}\frac{P}{4}\color{#737373} \times \color{#e3a0cd}L\)
+                                </b>
+                                <br> 
+
+
+                                <br/><br/><br/>
+
+
+		                                At the start, <span class="p-White">P/4</span> looked like a parabolic number dropped into a square problem. The square itself never draws a parabola. It only gives us a family of distances from the center to the boundary.<br/><br/>
+
+		                                The parabola appears when we average those distances geometrically: use symmetry to keep one side of the square, lay the sampled lengths end to end, and shrink the result by the number of samples. As the samples get finer, that broken curve settles into a parabolic arc.<br/><br/>
+
+		                                So <span class="p-White">P</span> was doing exactly what <span class="p-White">P</span> does: measuring a parabolic arc. In the unit square, that arc has <span class="p-lightPink">a = 1/4</span>, so its length is <span class="p-White">P/4</span>. The square is how we sampled the distances. The averaging process is what drew the parabola.<br/><br/>
+
+
+                                <br/><br/><br/>
+                            </p>
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="w-100 pt-5 pb-5"></div>
+                    <div class="w-100 pt-5 pb-5"></div>
+                </main>
+
+                <div style="position: fixed; height: 100%; width: 100vw; pointer-events: none; bottom: 0px; left: 0px; z-index: 5;" id="lottie-popper"></div>
+
+
+            </div>
+
+            
+			
+		</div>
+
+        <!-- <audio id="backgroundMusic" src="assets/audio/grant-piano.mp3"></audio> -->
+        <audio id="warmerMusic" src="assets/audio/state-change_confirm-up.ogg"></audio>
+        <audio id="colderMusic" src="assets/audio/state-change_confirm-down.ogg"></audio>
+
+		<script type="text/javascript">		
+			darkmode = true
+
+			if (darkmode) {
+				document.body.style.background = 'black'
+			}
+		</script>
+
+        <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/prajwalsouza/viewX@latest/viewx.js"></script>  -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
+
+        <script type="text/javascript" src="JS/viewx.js"></script> 
+
+        <script>
+            ignusTheme.baseHue = 201;
+            ignusTheme.baseLightness = 70;
+            ignusTheme.setUp();
+
+            MathJax = {
+                loader: {load: ['[tex]/color']},
+                options: {
+                    enableMenu: false
+                }
+            };
+        </script>
+
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/input/tex/extensions/color.js" charset="UTF-8"></script>
+
+        <script src="/JS/universal-parabolic-constant/universal-parabolic-constant-old.js"></script>
+
+        <!-- Firebase SDK -->
+        <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-database.js"></script>
+
+        <script>
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyB5RWSdCAumPvg78h53pjdI1Xvg5cx5Urk",
+                authDomain: "parabolic-constant.firebaseapp.com",
+                projectId: "parabolic-constant",
+                storageBucket: "parabolic-constant.appspot.com",
+                messagingSenderId: "1095465366835",
+                appId: "1:1095465366835:web:2a4ad7759ad5948aab7a46"
+            };
+          
+            // Initialize Firebase
+            const app = firebase.initializeApp(firebaseConfig);
+
+            var database = firebase.database();
+
+            function uniqueIDGen() {
+                sevenZBit = 78364164096;
+                randomString = sevenZBit + parseInt(Math.random() * sevenZBit * 35)
+                dateStringGen = new Date().getTime().toString(36)
+                return (dateStringGen + "-" + randomString.toString(36))
+            }
+
+            upcApp.sessionID = uniqueIDGen()
+            var currentDate = new Date();
+
+
+            function getUserDetails() {
+                // Retrieve user agent
+                var userAgent = navigator.userAgent;
+
+                // Retrieve screen resolution
+                var screenWidth = window.screen.width;
+                var screenHeight = window.screen.height;
+
+                // Retrieve browser dimensions
+                var browserWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+                var browserHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+
+                // Retrieve user's preferred language
+                var preferredLanguage = navigator.language;
+
+                var previousURL = document.referrer;
+
+                // Return an object with all the user details
+                return {
+                    userAgent: userAgent,
+                    screenWidth: screenWidth,
+                    screenHeight: screenHeight,
+                    browserWidth: browserWidth,
+                    browserHeight: browserHeight,
+                    preferredLanguage: preferredLanguage,
+                    previousURL: previousURL
+                };
+            }
+
+            dataToBeSaved = {}
+
+
+            function saveData() {
+                if (window.location.href.search('prajwalsouza.github.io') != -1) {
+                    dataToBeSaved = {}
+
+                    dataToBeSaved.interactions = upcApp.interactions
+                    dataToBeSaved.dateTimeString = currentDate.toString()
+                    dataToBeSaved.id = upcApp.sessionID
+                    dataToBeSaved.graph6Trials = gph6.trialsAdded
+                    var userDetails = getUserDetails();
+                    dataToBeSaved.userDetails = userDetails;
+
+                    database.ref('sessions/' + upcApp.sessionID).set(dataToBeSaved)
+                        .then(function() {
+                            console.log("Rendering successful. Data saved successfully.");
+                        })
+                        .catch(function(error) {
+                            console.log("Error writing data:", error);
+                        });
+                }
+            }
+
+
+            function saveBasics() {
+                if (window.location.href.search('prajwalsouza.github.io') != -1) {
+                    // Read the variable from the database
+                    database.ref('basics').once('value')
+                    .then(function(snapshot) {
+                        // Retrieve the value from the snapshot
+                        var variableValue = snapshot.val();
+
+                        basicsData = variableValue
+
+                        if (basicsData == null) {
+                            basicsData = {}
+                            basicsData.sessions = 0
+                        }
+                        else {
+                            basicsData.sessions += 1
+                        }
+
+                        basicsData.lastSession = upcApp.sessionID
+                        basicsData.lastSessionDate = currentDate.toString()
+                        basicsData.lastSessionUserDetails = getUserDetails()
+
+                        database.ref('basics/').set(basicsData)
+                            .then(function() {
+                                console.log("Rendering successful. Data saved successfully.");
+                            })
+                            .catch(function(error) {
+                                console.log("Error writing data:", error);
+                            });
+                    })
+                    .catch(function(error) {
+                        console.error('Error reading basics:', error);
+                    });
+                }
+            }
+
+            
+
+            
+
+
+            upcApp.interactionNumber += 1
+            dateTimeNow = new Date()
+            upcApp.interactions[upcApp.interactionNumber] = {
+                dateTime : dateTimeNow.toString(),
+                "type": "page load"
+            }
+
+            saveData()
+
+            saveBasics()
+
+
+            setInterval(function() {
+                if (window.location.href.search('prajwalsouza.github.io') != -1) {
+                    var breathDate = new Date();
+                    breathDateString = breathDate.toString()
+                    database.ref('sessions/' + upcApp.sessionID + '/last_seen').set(breathDateString)
+                    .then(function() {
+                        // console.log("breathing");
+                    })
+                    .catch(function(error) {
+                        console.log("Error writing breath:", error);
+                    });
+                }
+            }, 10000)
+
+
+          
+
+
+            
+
+
+        </script>
+
+        <script>
+            window.addEventListener('scroll', function(e) {
+                if (window.scrollY < 900) {
+                    document.getElementById('upc-header').style.display = "none";
+                    document.body.style.background = "black"
+                }
+                else if (window.scrollY >= 900 && window.scrollY < 1500) {
+                    document.getElementById('upc-header').style.display = "block";
+                    document.getElementById('upc-header').style.opacity = viewX.linearValue(900, 1500, 0, 1, window.scrollY)
+                    document.body.style.background = "var(--generalBackground)"
+                }
+                else {
+                    document.getElementById('upc-header').style.display = "block";
+                    document.getElementById('upc-header').style.opacity = 1
+                    document.body.style.background = "var(--generalBackground)"
+                }
+
+                // upcApp.renderMenus()
+  
+            });
+
+            document.getElementById('upc-header').style.display = "none";
+            
+            document.getElementById('upc-menus').style.display = "none"
+
+            
+            upcApp.menuHighlightDetection = function(targetDiv) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            document.getElementById('upc-menus').style.display = "none"
+                            allMenuState = document.getElementById('upc-menus').style.display
+                            if (allMenuState == "none") {
+                                document.getElementById('currentMenuName').innerText = nameMenuMaps[entry.target.id].name
+                            }
+                            
+                            nameMenuMaps[entry.target.id].revealed = true;
+                            upcApp.currentMenuSelected = nameMenuMaps[entry.target.id].name
+                            upcApp.renderMenus()
+
+                            
+                        }
+                    });
+                });
+
+                observer.observe(targetDiv);
+            }
+
+            nameMenuMaps = {
+                'upc-measurement-graphHolder': {name: 'What is the problem?', revealed: false},
+                'distance-between-any-two-points-graphHolder': {name: 'Distance between any two points', revealed: false},
+                'random-shrinking-walk-graphHolder': {name: 'Random shrinking walk', revealed: false},
+                'random-shrinking-walk-reveal-graphHolder': {name: 'Random shrinking walk', revealed: false},
+                'parabola-circle-compare-graphHolder': {name: 'What is the universal parabolic constant?', revealed: false},
+                'parabola-points-description-graphHolder': {name: 'What is a parabola?', revealed: false},
+                'parabola-increasing-slope-graphHolder': {name: 'What is a parabola?', revealed: false},
+                'cutting-ribbon-graphHolder': {name: 'How to divide lines?', revealed: false},
+                'shrinking-curve-animation-graphHolder': {name: 'How to divide lines?', revealed: false},
+                'whatIsAverage-section': {name: 'What is average?', revealed: false},
+                'simple-problem-average-animation-graphHolder': {name: 'What is average?', revealed: false},
+                'simple-problem-description-size05-graphHolder': {name: 'The simpler problem', revealed: false},
+                'simple-problem-size1-n-point-graphHolder': {name: 'The simpler problem', revealed: false},
+                'simple-problem-size1-2-point-adding-graphHolder': {name: 'Can you see it?', revealed: false}
+
+
+            }
+
+            for (divIndex  = 0; divIndex < Object.keys(nameMenuMaps).length; divIndex++) {
+                divName = Object.keys(nameMenuMaps)[divIndex]
+                menuName = nameMenuMaps[divName]
+
+                upcApp.menuHighlightDetection(document.getElementById(divName))
+            }
+
+            upcApp.scrollToDiv = function(divName) {
+                document.getElementById(divName).scrollIntoView({behavior: "smooth", block: "start", inline: "nearest"});
+
+                upcApp.currentMenuSelected = nameMenuMaps[divName].name
+                upcApp.headerClick();
+            }
+
+            upcApp.headerClick = function() {
+                allMenuState = document.getElementById('upc-menus').style.display
+                if (allMenuState != "none") {
+                    document.getElementById('upc-menus').style.display = "none"
+                    document.getElementById('currentMenuName').innerText = upcApp.currentMenuSelected
+                    // console.log(upcApp.currentMenuSelected)
+                }
+                else {
+                    document.getElementById('upc-menus').style.display = "block"
+                    document.getElementById('currentMenuName').innerText = ""
+                }
+
+                upcApp.renderMenus()
+                
+            }
+
+            upcApp.renderMenus = function() {
+                menuInnerHTML = ""
+                menusAdded = {}
+
+                // document.getElementById('currentMenuName').innerText = ""
+                for (divIndex  = 0; divIndex < Object.keys(nameMenuMaps).length; divIndex++) {
+                    divName = Object.keys(nameMenuMaps)[divIndex]
+                    menuOptions = nameMenuMaps[divName]
+                    // console.log(typeof(menusAdded[menuOptions]), menuOptions)
+                    if (menuOptions.revealed && typeof(menusAdded[menuOptions.name]) == 'undefined') {
+                        // console.log(upcApp.currentMenuSelected, menuOptions.name)
+                        menuColor = upcApp.currentMenuSelected == menuOptions.name ? "darkgrey" : "grey";
+                        tagType = upcApp.currentMenuSelected == menuOptions.name ? "b" : "span";
+                        // console.log(menuColor)
+                        menuInnerHTML += "<" + tagType + " class='pl-0 p-0 text-small-ignus' onclick='upcApp.scrollToDiv(\"" + divName + "\")' style='color: " + menuColor + "; cursor: pointer;'>" + menuOptions.name + "</" + tagType + "><br/>"
+                        menusAdded[menuOptions.name] = divName
+                    }
+                }
+
+                document.getElementById('upc-menus').innerHTML = menuInnerHTML
+
+                
+            }
+
+
+        </script>
+
+
+
+	</body>
+<html>

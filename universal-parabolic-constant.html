@@ -86,18 +86,18 @@
                                 <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center pb-5">
                                     <div class="our-text-block text-center pb-1">
                                         <p style="font-size: normal; color: hsl(0, 3%, 58%)">
-                                            This work began with a familiar 3Blue1Brown feeling: a constant shows up where it has no obvious business being. In particular, <a href="https://www.youtube.com/watch?v=HEfHFsfGXjs" target="_blank" class="p-lightBlue">pi appearing in unexpected contexts</a> made us wonder whether other constants have similar geometric fingerprints. The case that caught our attention was a connection between parabolas and squares.<br/><br/>
+                                            This article is about a number that keeps turning up where it has no business being. It belongs to parabolas, and we kept finding it in questions about squares.<br/><br/>
 
-                                            We spent about eight months trying different ways to understand it. Most attempts were clumsy. Eventually a much cleaner picture appeared: an average-distance problem in a square can be turned into the length of a parabolic arc.<br/><br/>
+                                            It took us about eight months to understand why. Most of that time went into explanations that were technically correct and completely unsatisfying, the kind where you can follow every line and still have no idea what just happened. Then a picture clicked. An average distance in a square can be physically rebuilt, piece by piece, into a curve. And that curve is a parabola.<br/><br/>
                                             
-                                            After sitting on the idea for nearly three years, we are finally sharing it for SOME3.
+                                            Then, in fine human tradition, we sat on it for nearly three years. This is us finally sharing it, for SoME3, the Summer of Math Exposition.
 
                                             <br/><br/>
 
-                                            This was made with <a href="https://github.com/prajwalsouza/viewX" target="_blank" class="p-lightBlue">viewX</a>, a small visualization library used for the mathematical animations on this website. It is still in development and still a little buggy. :)
+                                            This was made with <a href="https://github.com/prajwalsouza/viewX" target="_blank" class="p-lightBlue">viewX</a>, the small library behind the animations on this site. It's still a little buggy, so if something wobbles, that is us, not you. :)
 
                                             <br/><br/>
-                                            We also owe a lot to <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt Parker's video "There is only One True Parabola" (Stand-up Maths)</a>. The idea that all parabolas are similar is the key reason a constant can appear here at all.
+                                            We also owe a lot to <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt Parker's video "There is only One True Parabola" (Stand-up Maths)</a>. It makes a claim that sounds wrong the first time you hear it: there's really only one parabola, and every other parabola is that same curve, zoomed in or out. That fact is the whole reason a parabola constant can exist, so keep it in your back pocket.
                                         </p>
             
                                            
@@ -112,8 +112,9 @@
     
                     <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                         <div class="our-text-block text-center" id="gph1-starting-block">
-                            <p>Start with a <span class="p-lightYellow">unit square</span>. Pick a point <span class="p-lightPurple">Q</span> at random on its boundary. What is the <span class="p-lightPink">average distance</span> from <span class="p-lightPurple">Q</span> to the square's <span class="p-lightBlue">center C</span>? </p>
-                            <p>By <span class="p-lightPink">average distance</span>, we mean: take all the possible distances, add them, and divide by how many distances were counted. For a continuous boundary, that idea becomes a limiting process.</p>
+                            <p>Let's start with a puzzle. Take a <span class="p-lightYellow">square with sides of length 1</span>, and pick a point <span class="p-lightPurple">Q</span> somewhere on its edge. Any point at all. How far is <span class="p-lightPurple">Q</span> from the <span class="p-lightBlue">center C</span>?</p>
+                            <p>Well, it depends where you put it. Put <span class="p-lightPurple">Q</span> in the middle of a side and it's 0.5 away. Push it into a corner and it's about 0.707 away. Everywhere else is somewhere in between. So here is the real question: <span class="p-lightPink">on average</span>, how far is a point on the edge from the center?</p>
+                            <p>By average we mean the thing you learned in school: add up all the distances and divide by how many there are. There's one small catch. The edge has infinitely many points, and "add up infinitely many things and divide by infinity" is the kind of sentence that makes mathematicians nervous. We'll deal with that properly later. For now, the animation below cheats in a perfectly reasonable way. It picks lots of random points and keeps a running average.</p>
                         </div>
                         
                     </div>
@@ -127,7 +128,8 @@
                     <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                         <div class="our-text-block text-center" id="gph1-explaining-block">
                             <p>
-                                The answer is approximately <span class="p-lightPink" id="parameter-measured-parabolic-constant-by-4">0.5738967</span>... This number is <span class="p-White" >P</span>/4, where <span class="p-White" >P</span> is the <span class="p-White" >Universal Parabolic Constant</span>. Its value is about <span class="p-White" >2.295587149...</span> That raises the question: our problem is about a square, so <span class="p-White" >where is the parabola? </span>
+                                Keep an eye on the running average: <span class="p-lightPink" id="parameter-measured-parabolic-constant-by-4">0.5738967</span>... Let it run long enough and it lands on 0.5738967... And here's the strange part. That number is exactly <span class="p-White" >P</span>/4, where <span class="p-White" >P</span> = <span class="p-White" >2.295587149...</span> is something called the <span class="p-White" >Universal Parabolic Constant</span>.<br/><br/>
+                                Wait. Parabolic? We drew a square. There isn't a curve anywhere in this picture. So <span class="p-White" >where is the parabola?</span>
                             </p>
                         </div>
                     </div>
@@ -136,7 +138,8 @@
     
                     <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                         <div class="our-text-block text-center">
-                            <p>It could be a coincidence. But when <span class="p-White" >π</span> appears in a strange place, we usually go looking for a circle. <a class="p-lightBlue" href="https://www.youtube.com/watch?v=HEfHFsfGXjs" target="_blank" >3B1B</a> has a whole video built on that instinct. Here we do the same thing with <span class="p-White" >P</span>: look for the hidden parabola. </p>
+                            <p>It could just be a coincidence. Numbers are small and the world is big, and sometimes two of them bump into each other for no reason at all. But mathematicians have a habit for moments like this, and it comes from <span class="p-White" >π</span>. You expect π around circles. You don't expect it in a sum of fractions, or in the odds that two random whole numbers share no common factor. But there it is. And whenever that happens, if you dig a little, there turns out to be a circle hiding nearby (<a class="p-lightBlue" href="https://www.youtube.com/watch?v=HEfHFsfGXjs" target="_blank" >3Blue1Brown</a> has a wonderful video about one of these). So let's take the same attitude towards <span class="p-White" >P</span>. If <span class="p-White" >P</span> is here, a parabola is probably here too, and our job is to find it.</p>
+                            <p>Before we go hunting, though, let's make sure this isn't a one-off.</p>
                         </div>
                     </div>
     
@@ -152,7 +155,7 @@
                         <div class="our-text-block text-center">
                             <p>
                                 
-                                What do you think is the average <span class="p-lightPink" >distance </span>between any two points inside a <span class="p-lightYellow" >unit square</span>? Take a guess. :D
+                                Here's a warm-up. Forget the edge for a moment. Pick two points anywhere inside the <span class="p-lightYellow" >same square</span> and measure how far apart they are. Do it again, and again, and again. What is the average? Take a guess. :)
                             </p>
                             <div class="mt-5">
                                 <input type="range" min="0" max="2" value="0.8" step="0.001"  class="commonSlider mb-3" id="distance-between-any-two-points-Slider">
@@ -161,7 +164,7 @@
                                 
                                 <div>
                                     <p id="distance-between-any-two-points-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
-                                        Move the <span class='p-lightPink'>slider</span> to choose your answer. The points <span class="p-lightBlue">A</span> and <span class="p-lightPurple">B</span> above are draggable. :)
+                                        Set your guess with the <span class='p-lightPink'>slider</span>. You can drag <span class="p-lightBlue">A</span> and <span class="p-lightPurple">B</span> to get a feel for it.
 
                                         
                                     </p>
@@ -179,13 +182,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-5">
-                                It is about  <span class="p-lightPink" >0.52140.</span> More precisely, it is <br/><br/>
-                                
-                                <span class="p-lightPink" >
-                                    $$\color{#e3a0cd}{8\left(0.0416{\color{#ffffff}{P}}-0.030473\right)}$$
-                                </span><br/>
-
-                                and exactly it is
+                                It's about <span class="p-lightPink" >0.52140</span>. Exactly, it is
 
                                 <div>
                                     $$\color{#e3a0cd}{8\left(\frac{\color{#ffffff}{P}}{24}-\frac{\sqrt{2}}{30}+\frac{1}{60}\right)}$$
@@ -194,9 +191,9 @@
                                 
                                 <br/>
                                 <p>
-                                Strange combination of numbers, but there is a <span class="p-White" >P</span> in it. :) <br/>
+                                That's a deeply weird pile of numbers. A square root of 2, some thirtieths and sixtieths, an 8 out front. It looks like something that fell out of a calculator. But look in the middle of it. There's a <span class="p-White" >P</span>. <br/>
 
-                                There are more examples like this, mostly involving a unit square.</p>
+                                And it isn't the only one. Here are two more.</p>
                             </p>
                         </div>
                     </div>
@@ -216,7 +213,7 @@
                                             <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" onclick="upcApp.chooseSection(1, 1)" id="rotatingSectionButton-1-1"> Center-Point Distance</span>
                                         </div>
                                         <div class="hs-container-element-ignus">
-                                            <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Perimeter Distance</span>
+                                            <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Point Distance</span>
                                         </div>
                                     </div>
                                 </div>
@@ -231,7 +228,7 @@
                                     <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" onclick="upcApp.chooseSection(1, 1)" id="rotatingSectionButton-1-1"> Center-Point Distance</span>
                                 </div>
                                 <div class="hs-container-element-ignus">
-                                    <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Perimeter Distance</span>
+                                    <span class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus inActiveSectionButton" onclick="upcApp.chooseSection(1, 2)" id="rotatingSectionButton-1-2"> Corner-Point Distance</span>
                                 </div>
 
                                 
@@ -251,8 +248,7 @@
                             <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                                 <div class="our-text-block text-center pb-1">
                                     <p>
-                                        Here is a related problem. <br/>
-                                        What do you think is the average <span class="p-lightPink" >distance </span>between the <span class="p-lightBlue" >center</span> and <span class="p-lightPurple" >any point</span> 'inside' the <span class="p-lightYellow" >unit square</span>?
+                                        Pick <span class="p-lightPurple" >a single point</span> anywhere inside the <span class="p-lightYellow" >square</span>. On average, how far is it from the <span class="p-lightBlue" >center</span>?
                                        
                                     </p>
                                 </div>
@@ -265,7 +261,7 @@
                             <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                                 <div class="our-text-block text-center">
                                     <p>
-                                        Take a guess. :D
+                                        Your guess?
                                     </p>
                                     <div class="mt-1 pb-2">
                                         <input type="range" min="0" max="1" value="0.2" step="0.001"  class="commonSlider mb-3" id="distance-between-center-and-point-inside-Slider">
@@ -273,7 +269,7 @@
                                         <label id="distance-between-center-and-point-inside-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="distance-between-center-and-point-inside-Slider" style="min-width: 100px;" >0.8</label>
                                         <div>
                                             <p id="distance-between-center-and-point-inside-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
-                                                Point<span class="p-lightPurple"> B</span> above is draggable. :)
+                                                You can drag point<span class="p-lightPurple"> B</span>.
                                             </p>
                                             
                                             <div id="gph3-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
@@ -298,7 +294,7 @@
                                 
                                     <br />
                                     <p>
-                                        Yep. There's a <span class="p-White">P</span> here too. <br />
+                                        <span class="p-White">P</span> again, this time with nothing to hide behind. Just one sixth of it. <br />
                                     </p>
                                 </div>
                                 
@@ -310,8 +306,7 @@
                             <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center ">
                                 <div class="our-text-block text-center pb-1">
                                     <p>
-                                        Try one more.<br/>
-                                        What do you think is the average <span class="p-lightPink" >distance </span>between a <span class="p-lightBlue" >corner</span> and <span class="p-lightPurple" >a point</span> on the <span class="p-lightYellow" >unit square</span>?
+                                        Now measure from a <span class="p-lightBlue" >corner</span> instead of the center. On average, how far is <span class="p-lightPurple" >a random point</span> inside the <span class="p-lightYellow" >square</span> from one fixed corner?
                                        
                                     </p>
                                 
@@ -325,7 +320,7 @@
                             <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                                 <div class="our-text-block text-center">
                                     <p>
-                                        Take a guess. :D
+                                        Your guess?
                                     </p>
                                     <div class="mt-1 pb-2">
                                         <input type="range" min="0" max="2" value="0.2" step="0.001"  class="commonSlider mb-3" id="distance-between-corner-and-point-Slider">
@@ -333,7 +328,7 @@
                                         <label id="distance-between-corner-and-point-SliderLabel" class="p-lightPink pl-sm-3 pl-0" for="distance-between-corner-and-point-Slider" style="min-width: 100px;" >0.8</label>
                                         <div>
                                             <p id="distance-between-corner-and-point-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
-                                                Click/tap to move Point <span class="p-lightPurple"> B</span>. :)
+                                                Click or tap to move point <span class="p-lightPurple"> B</span>.
                                             </p>
                                             
                                             <div id="gph4-checkAnswerButton" class="commonButton p-2 pl-4 pr-4 mt-1 btn-ignus" style="border: 1px solid hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 0.2); color: hsla(var(--lightPinkH), var(--lightPinkS), var(--lightPinkL), 1);">Check</div>
@@ -356,7 +351,7 @@
                                 
                                     <br />
                                     <p>
-                                        There's a <span class="p-White">P</span> here too. <br />
+                                        That's exactly twice the last answer, and <span class="p-White">P</span> is still sitting right there. <br />
                                     </p>
                                 </div>
                                 
@@ -371,7 +366,7 @@
                     <div  class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
                         <div class="our-text-block text-center">
                             <p>
-                                Now leave the square for a moment. A problem about a <span class="p-lightPurple" >Shrinking Random Walk</span> appeared in Tom Yuster's April 2017 Math Horizons piece (pp. 32-33).
+                                At this point you might suspect that <span class="p-White" >P</span> just has a thing for squares. So let's leave squares behind completely. The next puzzle is a <span class="p-lightPurple" >shrinking random walk</span>, from Tom Yuster's piece in Math Horizons (April 2017, pp. 32–33).
                             </p>
                         </div>
                     </div>
@@ -379,7 +374,7 @@
                     <div  class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
                         <div class="our-text-block text-center">
                             <p>
-                                Consider a walker in a plane who starts at the <span class="p-White" >origin</span> and moves only east or north. At each step, he randomly chooses one of those directions. The step lengths shrink: the <span class="p-lightOrange" >first step is √2</span>, the <span class="p-brightYellow" >second step is √2/2</span>, the <span class="p-lightGreen" >third step is √2/4</span>, and <span class="p-lightBlue" >so on</span>.
+                                A walker starts at the <span class="p-White" >origin</span>. Before every step they flip a coin: heads, they step east; tails, they step north. The catch is that they get tired. Each step is half as long as the one before: the <span class="p-lightOrange" >first step is √2</span>, the <span class="p-brightYellow" >second step is √2/2</span>, the <span class="p-lightGreen" >third step is √2/4</span>, and <span class="p-lightBlue" >so on</span>.
                             </p>
                         </div>
                     </div>
@@ -402,7 +397,7 @@
                                 </div>
                                 <div>
                                     <p id="random-shrinking-walk-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
-                                        There are infinitely many steps, but you can choose how many to show. :)
+                                        The walk never ends. Choose how many steps to show.
                                     </p>
                                 </div>
                             </div>
@@ -412,11 +407,10 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                After infinitely many steps, how far do you expect the walker to be from the starting point, <span class="p-White">the origin</span>? <br/> Call that distance <span class="p-lightPink">D</span>. <br/> <br/> The question is: what is the average value of <span class="p-lightPink">D</span>? <br/><br/>How could we calculate it?<br/>
-                                This looks far from the square problem, but it has the same central object: an average.
-                                (That is not the path length <span class="p-brightYellow">√2</span> + <span class="p-lightOrange">√2/2</span> + ...; it is the distance from the origin to the endpoint.) <br/><br/>
+                                Because the steps shrink so fast, the walker never wanders off to infinity. They home in on one final spot. Call the straight-line distance from <span class="p-White">the origin</span> to that spot <span class="p-lightPink">D</span>. (Not the length of the path, <span class="p-brightYellow">√2</span> + <span class="p-lightOrange">√2/2</span> + ..., which is always the same. We mean how far away they end up, as the crow flies.) <br/><br/>
+                                Different coin flips, different final spot, different <span class="p-lightPink">D</span>. So: on average, how big is <span class="p-lightPink">D</span>? <br/><br/>
 
-                                We can start by simulating the walk for about 30 steps and recording where it ends. The later steps are tiny, so after a few steps the endpoint is already close to its final position. From there, we compute the distance <span class="p-lightPink">D</span> from the origin and repeat the experiment a few times.
+                                Nobody would blame you for having no idea. So let's do what any reasonable person does with a question like this, which is to try it a bunch of times. The steps get tiny fast (by step 30, a step is a few billionths the length of the first), so 30 steps land essentially on the final spot. Run the walk, measure <span class="p-lightPink">D</span>, and repeat.
                             </p>
                         </div>
                     </div>
@@ -446,7 +440,7 @@
                     <div  class="w-100 pl-4 pt-2 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-1 revealable">
                         <div class="our-text-block text-center">
                             <p>
-                                After looking at these values, what do you think is the average value?
+                                From these trials, what would you guess the average is?
                             </p><br/>
                             <div class="mt-1 pb-2">
                                 <input type="range" min="0" max="4" value="0.2" step="0.001"  class="commonSlider mb-3" id="random-shrinking-walk-distance-answer-Slider">
@@ -470,14 +464,11 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                The answer is <span class="p-White">2.295587149</span>...
-                                Yes: it is <span class="p-White">P</span>. It appears here too. 
-                                <br/>
-                                This problem has no visible square, but it still asks for an average. 
+                                The answer is <span class="p-White">2.295587149</span>... That's <span class="p-White">P</span>. Not P over something. Just P, the whole thing.
                                 <br/><br/>
-                                So why does the same constant appear? What does this have to do with the parabola?
-                                <br/>
-                                Here is the hint: the endpoint of the walk is not as shapeless as it first looks. Run many trials and mark the <span class="p-lightPurple">final positions</span>, where the walker lands after infinitely many steps.
+                                Look at what just happened. There's no square in this puzzle. There's no curve. There's a coin, a tired walker and an average, and <span class="p-White">P</span> walked straight in.
+                                <br/><br/>
+                                Here's a hint about why. Run lots of walks, and this time forget the paths. Mark only the <span class="p-lightPurple">spot where each one ends</span>.
                             </p>
                         </div>
                     </div>
@@ -500,7 +491,7 @@
                                 </div>
                                 <div>
                                     <p id="random-shrinking-walk-reveal-SliderInfo" class="text-small-ignus" style="color: hsl(0deg 0% 50%);">
-                                        More trials? Move the slider. :)
+                                        Slide for more walks.
                                     </p>
                                 </div>
                             </div>
@@ -510,7 +501,9 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                Does it look familiar now?
+                                Do you see it? The end points are not scattered all over the place. They fall on a straight line, x + y = 2√2. That line sits 2 away from the origin and stretches 2 either side of its nearest point, which makes it exactly one side of a square centered on the origin, a square with sides of length 4.<br/><br/>
+                                So the walk was our very first puzzle in disguise: the average distance from the center of a square to its edge. The square is just four times bigger, so the answer is four times bigger too: 4 × P/4 = P.<br/><br/>
+                                That's satisfying, but it moves the mystery rather than solving it. Everything still leads back to the square. So before we take the square apart, let's get properly acquainted with <span class="p-White">P</span>.
                             </p>
                         </div>
                     </div>
@@ -518,7 +511,7 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p class="p-White" style="font-size: large; font-family: Raleway;">
-                                <b>So, what is the Universal Parabolic Constant?</b>
+                                <b>So what is P?</b>
                             </p>
                         </div>
                     </div>
@@ -526,8 +519,8 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                Start with something familiar: what is pi?<br/>
-                                For any circle, take half of its circumference and divide by the <span class="p-lightBlue">radius</span>. The answer is always the same constant: π. Something similar happens for parabolas.
+                                Start with a number you already know. Take any circle, measure halfway around it, and divide by the <span class="p-lightBlue">radius</span>. You get π. Take a bigger circle and do it again: π. A coin, a dinner plate, the equator: π, π, π. The circle can be any size it likes, and the ratio refuses to budge.<br/><br/>
+                                Parabolas have a number like that too. Drag the slider below and watch both ratios stay put.
                             </p>
                         </div>
                     </div>
@@ -595,21 +588,16 @@
                         <div class="our-text-block text-center pt-4">
                             <p>
                                 <br/>
-                                In fact, the universal parabolic constant <span class="p-White">2.295587...</span> is an irrational number and is equal to <span class="p-White">\(√2 + ln(1+√2)\)</span>.
-                                <br/>
-                                If we know the radius of a circle, we can compute its circumference. If we know the analogous "radius" of a parabola, we can compute the <span class="p-lightPurple">enclosing arc length</span>.
+                                For parabolas the number is <span class="p-White">P = 2.295587...</span>, which works out to exactly <span class="p-White">\(√2 + \ln(1+√2)\)</span>. Like π, it's irrational, so its digits go on forever without repeating.
+                                <br/><br/>
+                                And it does the same job π does. Know a circle's radius and you know its circumference. Know a parabola's "radius" (we'll get to what that means, since parabolas don't exactly have a center) and you know the length of its <span class="p-lightPurple">arc</span>.
                                 <br/><br/>
                                 <b>
                                     <span class="p-lightPurple">Enclosing Arc</span> = <span class="p-White">Universal Parabolic Constant</span> x <span class="p-lightBlue">Radius</span>
                                 </b>
                                 
                                 <br/><br/>
-                                Wherever the same parabolic shape appears, the same ratio appears with it.
-
-                                <br/><br/>
-                                That is the point of the constant: it captures what stays unchanged when the shape is scaled.
-
-                                A circle can be drawn as a coin or a planet's orbit; the ratio stays π. A parabola can be small, wide, narrow, or scaled up; the corresponding ratio stays <span class="p-White">P</span>.
+                                A coin and a dinner plate give you the same π. A tiny parabola and an enormous one, a narrow one and a wide one, all give you the same <span class="p-White">P</span>.
                             </p>
                         </div>
                     </div>
@@ -623,15 +611,12 @@
                         <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                             <div class="our-text-block text-center pb-1">
                                 <p class="pb-5">
-                                    Why do these constants appear?<br/><br/>
+                                    Why should numbers like this exist at all?<br/><br/>
 
-                                    Can we make more constants like this? Are they special to circles and parabolas? For a square of side length \(L\), the ratio of perimeter \(4L\) to diagonal \(\sqrt{2}L\) is always \(\frac{4}{\sqrt{2}}\). 
-                                    
-                                    <br/> Any family of similar shapes can produce ratios like this. All circles are similar, so π is constant across circles. The useful surprise is that all parabolas are similar too. See <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt's video (Stand-up Maths)</a> for more details. 
+                                    The short answer is scaling. Blow a circle up to twice the size and every length in it doubles: the radius, the circumference, everything. Ratios of lengths don't care, because the top and the bottom both doubled. So any family of shapes that are all scaled copies of each other comes with free constants. Squares have one too: the perimeter \(4L\) divided by the diagonal \(\sqrt{2}L\) is always \(2\sqrt{2}\). Nobody gave that one a Greek letter, but it's the same idea.
 
-                                    <br/> <br/> 
-                                    When we scale a shape, matching lengths scale together. Double a circle and both the radius and circumference double, so their ratio stays the same. The square's perimeter-to-diagonal ratio works the same way. 
-                                </p>
+                                    <br/><br/>
+                                    All circles are scaled copies of each other. That part is obvious. The surprise, and the thing <a href="https://www.youtube.com/watch?v=hoh4TmPzu1w" target="_blank" class="p-lightBlue">Matt's video (Stand-up Maths)</a> explains beautifully, is that all parabolas are too. A skinny parabola and a fat one look like different shapes, but zoom in on the skinny one near its tip and it turns into the fat one. There's really just one parabola, seen from different distances. So it gets a constant of its own. </p>
                             </div>
                         </div>
                         
@@ -640,10 +625,9 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                But what do <span class="p-lightBlue">radius</span> and <span class="p-brightYellow">center</span> even mean for a parabola?<br/>
-                                First, what is a parabola?<br/>
-                                One way to construct it is this: take a fixed <span class="p-brightYellow">point F</span> and a fixed <span class="p-lightGreen">line L</span>. Then collect every point Q whose <span class="p-lightPink">distance</span> from F equals its <span class="p-lightPink">perpendicular distance</span> from L.<br/>
-                                That set of <span class="p-lightPurple">points</span> is a parabola.
+                                But hold on. A circle has a <span class="p-brightYellow">center</span> and a <span class="p-lightBlue">radius</span>. A parabola runs off to infinity in two directions and has no center at all. So what could its "radius" possibly be?<br/><br/>
+                                To answer that, we need to remember what a parabola actually is. Here's the classic recipe. Take a <span class="p-brightYellow">point F</span> and a <span class="p-lightGreen">line L</span>. Now find every point that is exactly as far from F (the <span class="p-lightPink">distance</span>) as it's from L (the <span class="p-lightPink">perpendicular distance</span>).<br/>
+                                There are infinitely many such <span class="p-lightPurple">points</span>, and together they trace out a parabola.
                             </p>
                         </div>
                     </div>
@@ -661,7 +645,7 @@
                                 <label id="parabola-points-description-SliderLabel" class="p-lightPurple pl-sm-3 pl-0" for="parabola-points-description-Slider" style="min-width: 100px;" >1</label>
                                 <div>
                                     <p id="parabola-points-description-SliderInfo" class="text-ignus p-lightBlue" style="color: hsl(0deg 0% 50%);">
-                                        Move the <span class="p-lightPurple">slider</span> to see more <span class="p-lightPurple">points</span> that obey the <span class=" text-ignus p-lightPink">same distance</span> rule.
+                                        Move the <span class="p-lightPurple">slider</span> to add more <span class="p-lightPurple">points</span> that follow the <span class=" text-ignus p-lightPink">same distance</span> rule.
                                     </p>
                                 </div>
                             </div>
@@ -671,12 +655,8 @@
                     <div class="w-100 pl-4 pt-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p>
-                                Before defining the parabolic constant, we need a few names.<br/>
-                                The fixed point is the <span class="p-brightYellow">focus</span>, usually denoted <span class="p-brightYellow">F</span>. The <span class="p-lightPurple">vertex</span> of the parabola, call it <span class="p-lightPurple">C</span>, is the point closest to the <span class="p-lightGreen">fixed line L</span>. Let that shortest distance be <span class="p-lightPink">a</span>. Now draw a <span class="p-lightOrange">line M</span> through the <span class="p-brightYellow">focus F</span>, parallel to <span class="p-lightGreen">L</span>. It cuts the parabola at two points.<br/><br/>
-
-                                The two points are <span class="p-lightPurple">G</span> and <span class="p-lightPurple">H</span> drawn below. 
-
-                            </p>
+                                Time for some names. Bear with this part; it pays off. The point <span class="p-brightYellow">F</span> is called the <span class="p-brightYellow">focus</span>. The <span class="p-lightPurple">vertex C</span> is the point of the parabola closest to the <span class="p-lightGreen">line L</span>, and we call its distance from L <span class="p-lightPink">a</span>. Now draw a <span class="p-lightOrange">line M</span> through <span class="p-brightYellow">F</span>, parallel to <span class="p-lightGreen">L</span>. It cuts the parabola in two places, <span class="p-lightPurple">G</span> and <span class="p-lightPurple">H</span>.<br/><br/>
+                                Press Next, or drag the slider, to build it up one step at a time.</p>
                         </div>
                     </div>
 
@@ -722,24 +702,21 @@
                             <p class="mt-5">
 
 
-                                The point <span class="p-lightPurple">H</span>, at horizontal distance <span class="p-lightBlue">2a</span> from the vertex <span class="p-lightPurple">C</span>, will matter later.<br/>
-                                The line <span class="p-lightRed">FH</span> is half the <span class="p-lightRed">latus rectum</span> of the parabola. We will use it as the parabola's analogue of a radius.<br/>
-                                The full <span class="p-lightRed">latus rectum</span>, <span class="p-lightRed">GH</span>, plays the role of a diameter and has length <span class="p-lightRed">4a</span>.
+                                The chord <span class="p-lightRed">GH</span> has a wonderfully old-fashioned name: the <span class="p-lightRed">latus rectum</span>, Latin for "straight side". It's <span class="p-lightRed">4a</span> long, and it plays the part of a diameter. Half of it, <span class="p-lightRed">FH</span>, is going to be our parabola's "radius".
                                 <br/><br/>
-                                Keep these lengths in mind: <span class="p-lightPink">HB</span> has length <span class="p-lightPink">a</span> and <span class="p-lightBlue">CB</span> has length <span class="p-lightBlue">2a</span>.<br/>
-                                For example, if <span class="p-lightPink">HB</span> has length <span class="p-lightPink">0.5</span> units, then <span class="p-lightBlue">CB</span> is <span class="p-lightBlue">1</span> unit.<br/><br/>
+                                Keep an eye on <span class="p-lightPurple">H</span>, by the way. It's going to turn up later in a place you'll not expect. In the picture, <span class="p-lightPink">HB</span> is <span class="p-lightPink">a</span> and <span class="p-lightBlue">CB</span> is <span class="p-lightBlue">2a</span>, so if <span class="p-lightPink">HB</span> were <span class="p-lightPink">0.5</span>, <span class="p-lightBlue">CB</span> would be <span class="p-lightBlue">1</span>.<br/><br/>
 
-                                The arc <span class="p-lightPurple">GCH</span> is the enclosed arc of the parabola, and <span class="p-lightRed">FH</span> is the radius-like length. The Universal Parabolic Constant <span class="p-White">P</span> is the ratio between them:<br><br>
+                                Now look at the arc <span class="p-lightPurple">GCH</span>. It curls around the focus the way half a circle curls around its center. And just as π compares half a circle to its radius, <span class="p-White">P</span> compares this arc to <span class="p-lightRed">FH</span>:<br><br>
 
               
                                 <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{GCH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#ff7a7a}FH\)</span>
                                 
                                 <br><br>
-                                Since <span class="p-lightPurple">GCH</span> has length <span class="p-White">P</span> times <span class="p-lightBlue">2a</span>, half of it, <span class="p-lightPurple">CH</span>, has length <span class="p-White">P</span> times <span class="p-lightPink">a</span>. So:
+                                <span class="p-lightRed">FH</span> is <span class="p-lightBlue">2a</span>, so the arc <span class="p-lightPurple">GCH</span> is <span class="p-White">P</span> × <span class="p-lightBlue">2a</span>. Cut it in half at the vertex, and each half, like <span class="p-lightPurple">CH</span>, is <span class="p-White">P</span> × <span class="p-lightPink">a</span>:
 
                                 <span class="p-lightPurple">$$Arc  \; \color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}a$$</span>
 
-                                Substituting the value of <span class="p-White">P</span> gives:
+                                or, in plain numbers,
                    
 
                                  <span class="p-lightPurple">$$Arc  \; \color{#a585ff}{CH}\color{#737373} = \color{#ffffff}2.295587..\color{#737373} \times \color{#e3a0cd}a$$</span>
@@ -752,25 +729,23 @@
                         <div class="our-text-block text-center">
                             <p class="mt-5">
 
-                                Here is one more property of the parabola. If you have seen basic calculus, this will be familiar; otherwise the picture below gives the intuition.<br><br>
+                                Remember that last line: the arc CH is P × a. It's the key that opens this whole thing.<br><br>
 
-                                Consider the equation of a line<br>
+                                One more property, and then we can go hunting. A straight line has the same steepness everywhere. In y = mx, the number m is the slope, and it never changes:<br>
                                 <span>
                                         \(\color{#737373}{y = \color{#ffffff}{m}\color{#61bdff}{x}}\)
                                 </span><br><br>
                                 
-                                Taking one of the simplest parabolas, we see that<br>
+                                A parabola is like a line that can't make up its mind. In the simplest one, the fixed slope m gets swapped out for x itself:<br>
 
                                 <span>
                                     \(\color{#737373}{y = x^2 = \color{#ffffff}{x}\color{#61bdff}{x}}\)
                                 </span><br><br>
                                 
-                                The <span class="p-White">slope</span> of the curve increases as you move away from the origin along the x axis. To see it, draw the <span class="p-White">tangent</span> line at a <span class="p-lightPurple">point of interest</span> and watch that tangent get steeper as the <span class="p-lightBlue">x coordinate</span> increases. 
+                                Move along the curve below and watch the <span class="p-White">tangent</span>, the straight line that just kisses the curve at each <span class="p-lightPurple">point</span>. The further out you go, the steeper it gets. And it doesn't steepen randomly. It steepens at a perfectly steady rate: the <span class="p-White">slope</span> grows in step with <span class="p-lightBlue">x</span>. That's the parabola's signature. A line has a constant slope; a parabola has a slope that climbs at a constant rate.
 
                                 <br/><br/>
-                                A parabola is a curve whose <span class="p-White">slope</span> changes linearly with the <span class="p-lightBlue">x</span> coordinate. Notice that the tangent at <span class="p-lightPurple">H</span> makes a <span class="p-lightOrange">45 degree angle</span> with the x axis. In other words, the <span class="p-White">slope</span> at <span class="p-lightPurple">H</span> (x = 2a) is <span class="p-White">1</span>. 
-                                
-                            </p>
+                                In our parabola, the tangent at <span class="p-lightPurple">H</span> (where x = 2a) sits at exactly <span class="p-lightOrange">45°</span>, so the <span class="p-White">slope</span> there's exactly <span class="p-White">1</span>. Tuck that away too. </p>
                         </div>
                     </div>
                     <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
@@ -804,7 +779,7 @@
                         <div class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center">
                             <div class="our-text-block text-center pb-1">
                                 <p>
-                                    If you want the calculus check for the slope at <span class="p-lightPurple">H</span>, here it is.<br/><br/>
+                                    The calculus check for the slope at <span class="p-lightPurple">H</span>:<br/><br/>
 
                                     The equation of this parabola is 
                                     <div class="p-White">
@@ -813,16 +788,15 @@
                                     
                                     </br>
                                     <p>
-                                        The points <span class="p-lightPurple">C</span> and <span class="p-lightPurple">H</span> here are at (0, 0) and (2a, a), respectively. <br/><br/>
-                                        You can check this directly:<br/>
+                                        <span class="p-lightPurple">C</span> is at (0, 0) and <span class="p-lightPurple">H</span> is at (2a, a). Both fit the equation:<br/>
                                         1. <span>\(y = 0 \)</span> when <span>\(x = 0 \)</span> (the vertex C)<br/>
                                         2. <span>\(y = a \)</span> when <span>\(x = 2a \)</span> (our point H)<br/><br/><br/>
         
-                                        Now, differentiate the equation of the parabola to get the slope at any point (x,y) on the parabola.<br/>
+                                        Differentiate to get the slope at any point:<br/>
                                         
                                         <span>$$\frac{dy}{dx} = \frac{x}{2a}$$</span>
         
-                                        At H, where x = 2a, \(dy/dx = 2a/2a\) = 1. So <br/><br/><span class="p-White">At H, the tangent makes a 45 degree angle with the x axis. </span><br/><br/> 
+                                        At H, x = 2a, so the slope is \(2a/2a = 1\). <br/><br/><span class="p-White">The tangent at H is at 45°.</span><br/><br/> 
                                     </p>
     
                                    
@@ -835,10 +809,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-5">
-
-                                Moving on.
-                                
-                            </p>
+</p>
                         </div>
                     </div>
 
@@ -846,7 +817,7 @@
                     <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p class="p-White" style="font-size: large; font-family: Raleway;">
-                                <b>A small detour. The Division of lines.</b>
+                                <b>A short detour: dividing a ribbon</b>
                             </p>
                         </div>
                     </div>
@@ -855,13 +826,8 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
 
-                                <span class="p-lightPurple">12</span>/<span class="p-lightOrange">4</span> is <span class="p-lightBlue">3</span>. That's simple division. <br/>
-                                Here is a physical version of division. I have a <span class="p-lightPurple">piece of ribbon</span> of length <span class="p-lightPurple">12</span>. Can you turn it into a <span class="p-lightBlue">piece of ribbon</span> of length <span class="p-lightBlue">3</span>?<br/><br/>
-                                I give you the <span class="p-lightPurple">big ribbon</span>. You do something to it and give me back the <span class="p-lightPurple">small ribbon</span>. 
-
-
-                                
-                            </p>
+                                <span class="p-lightPurple">12</span> ÷ <span class="p-lightOrange">4</span> = <span class="p-lightBlue">3</span>. Easy. Now let's do the same thing with an actual object instead of numbers.<br/><br/>
+                                I hand you a <span class="p-lightPurple">ribbon</span> that is <span class="p-lightPurple">12</span> long. Give me back a <span class="p-lightBlue">ribbon</span> that is <span class="p-lightBlue">3</span> long.</p>
                         </div>
                     </div>
                     <div class="w-100 pl-0 pr-0 pl-sm-5 pr-sm-5 d-flex justify-content-center  hidden-element reveal-2 revealable">
@@ -874,13 +840,7 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                     
-                                The direct method is straightforward: <br/><br/>
-                                1. Break the <span class="p-lightPurple">ribbon</span> evenly into <span class="p-lightOrange">4</span> pieces. <br/>
-                                2. Keep <span class="p-lightBlue">one piece</span>.  
-
-
-                                
-                            </p>
+                                The obvious way is to grab some scissors: cut the <span class="p-lightPurple">ribbon</span> into <span class="p-lightOrange">4</span> equal pieces and keep <span class="p-lightBlue">one</span>.</p>
                         </div>
                     </div>
 
@@ -906,9 +866,7 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2 mb-5 pb-5">
                                     
-                                That method works. But another version will be more useful for curves:<br/><br/>
-                                shrink the <span class="p-lightPurple">line segment</span> by a factor of <span class="p-lightOrange">4</span>.  
-                            </p>
+                                That works fine for ribbons. Here's a stranger way: put the <span class="p-lightPurple">ribbon</span> under a shrink ray and shrink the whole thing to a <span class="p-lightOrange">quarter</span> of its size.</p>
                         </div>
                     </div>
 
@@ -933,9 +891,8 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-2 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                This version transfers better to curves. <br/><br/>How do we divide a curve of length \( L \) and get a similar curve of length \( L/n \)? <br/>
-                                Start with a line.  
-                            </p>
+                                Why on earth would you bother with the shrink ray? Because of what happens with curves. Cut a curvy ribbon into four pieces and you get four bits that look nothing like the original. Shrink it instead, and you get the exact same shape, only smaller, and exactly a quarter as long. So for curves, shrinking is the honest way to divide. To divide a curve of length \( L \) by \( n \), shrink it by \( n \) in both directions. <br/><br/>
+                                Try it on a straight line first.</p>
                         </div>
                     </div>
 
@@ -974,10 +931,10 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                     
-                                Scaling down both x and y by a factor of <span class="p-lightOrange">4</span> gives the <span class="p-lightBlue">line segment</span> we want. Its length is <span class="p-lightBlue">3</span>, which is <span class="p-lightPurple">12</span>/<span class="p-lightOrange">4</span>.
+                                Shrink x by <span class="p-lightOrange">4</span>, shrink y by <span class="p-lightOrange">4</span>, and the <span class="p-lightBlue">line</span> is <span class="p-lightBlue">3</span> long: <span class="p-lightPurple">12</span> ÷ <span class="p-lightOrange">4</span>.
 
                                 <br/><br/>
-                                We can do the same with any curve. Suppose a <span class="p-lightPurple">curve</span> has length 20 and we want a similar curve whose length is divided by <span class="p-lightOrange">4</span>. We scale the whole curve instead of chopping off a piece. <br/><br/> 
+                                The same trick works on any curve at all. Here's a <span class="p-lightPurple">curve</span> that is 20 long. Shrink it by <span class="p-lightOrange">4</span> in both directions, and it keeps its exact shape and comes out 5 long.<br/><br/> 
 
                             </p>
                         </div>
@@ -1028,16 +985,14 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2 mb-5 pb-5">
                                     
-                                Now we have a way to <span class="p-lightOrange">divide</span> a curve while preserving its shape. We will use that in a moment. 
-
-                            </p>
+                                So here is the takeaway: to <span class="p-lightOrange">divide</span> a curve, shrink it. Right now this probably feels like a random tangent. It isn't.</p>
                         </div>
                     </div>
 
                     <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p class="p-White" style="font-size: large; font-family: Raleway;">
-                                <b id="whatIsAverage-section">What is average?</b>
+                                <b id="whatIsAverage-section">What is an average, really?</b>
                             </p>
                         </div>
                     </div>
@@ -1045,40 +1000,35 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                     
-                                The original problem asks for an average value. So what exactly are we averaging? <br/><br/>
+                                Our puzzle asks for an average, and we're about to do something unusual with averages, so it's worth slowing down on what one actually is. <br/><br/>
                                 
-                                For a finite set of cases, the average is simple: go through <span class="p-lightPink">all possible cases</span>, <span class="p-darkBlue">add</span> <span class="p-lightPink">them</span>, and divide by the <span class="p-lightRed">number of cases</span>. For example, the <span class="p-lightPurple">average value (expected value)</span> of a die roll is:
+                                With a handful of cases it's easy: <span class="p-darkBlue">add</span> up <span class="p-lightPink">all the cases</span> and divide by <span class="p-lightRed">how many there are</span>. The <span class="p-lightPurple">average</span> roll of a die, for example, is:
 
                                  $$\color{#a585ff}{A} \color{#737373}= \frac{\color{#e3a0cd}{1} \color{#4a76e5}+ \color{#e3a0cd}{2} \color{#4a76e5}+ \color{#e3a0cd}{3} \color{#4a76e5}+ \color{#e3a0cd}{4} \color{#4a76e5}+ \color{#e3a0cd}{5} \color{#4a76e5}+ \color{#e3a0cd}{6}}{\color{#ff7a7a}{6}} $$
 
                                 <p>
         
-                                    If there are <span class="p-lightRed">9</span> people in the room, all with height <span class="p-lightPink">6 ft</span>, what is the average height?
+                                    If <span class="p-lightRed">nine</span> people who are all <span class="p-lightPink">6 ft</span> tall walk into a room, the average height in the room is, unsurprisingly, 6 ft:
                                     <p>
                                         $$ \color{#a585ff}{A} \color{#737373}= \frac{ \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6  \color{#4a76e5}+  \color{#e3a0cd}6} {\color{#ff7a7a}{9}} $$
                                     </p>
                                     <p>
-                                        Here is a small trick that we will need later. 
-                                        <br/><br/>
-                                        What is the average of the following numbers? 
-                                        <br/>
+                                        Now a small trick we'll need later. What is the average of these numbers?<br/>
                                         <span class="p-White">1, 6, 2, 2, 6, 2, 1, 1, 6</span>
 
                                         <br/><br/>
-                                        Rearrange them:
+                                        Shuffle them into a nicer order:
                                     </p>
                                     <p>
                                         $$ \color{#a585ff}A \color{#737373}= \frac{\color{#ccc161}1 + 2 + 6 + \color{#adff7a}1 + 2 + 6 + \color{#ccc161}1 + 2 + 6}{\color{#ff7a7a}9} $$
                                     </p>
                                     
                                     <p>
-                                        Then the same average is simply:
+                                        See the pattern? It's the same block, 1, 2, 6, three times over. And copies of a block can't change the average, so the average of all nine is just the average of one block:
                                         $$ \color{#a585ff}A \color{#737373}= \frac{ \color{#ccc161}1 + 2 + 6}{\color{#ff7a7a} 3} $$
                                     </p>
                                     <p>
-                                        Instead of averaging all <span class="p-lightRed">9</span> numbers, we can average <span class="p-brightYellow">1, 2, 6</span> because the same block repeats. <br/>
-                                        If <span class="p-brightYellow">10 people</span> have an average height of <span class="p-lightPink">6</span> feet, adding <span class="p-lightGreen">10</span> more people with the same average does not change the combined average. <br/>
-                                        Repeated symmetric pieces can be collapsed.<br/><br/>
+                                        This is one of those facts that is so obvious it feels silly to say out loud. If <span class="p-brightYellow">10 people</span> average <span class="p-lightPink">6</span> feet tall, and <span class="p-lightGreen">10</span> more people with the same average walk in, the room still averages 6 feet. Copies don't move an average.<br/><br/>
                                     </p>
                                     <p>
                                         <span class="p-lightPurple">Average</span> for <span class="p-brightYellow">1, 2, 6</span>, <span class="p-lightGreen">1, 2, 6</span>, <span class="p-brightYellow">1, 2, 6</span><br/>
@@ -1089,8 +1039,8 @@
                                     </p>
                                     <br/><br/>
                                     <p>
-                                        The square has the same kind of repetition. Instead of averaging over the whole boundary, we can use symmetry and focus on one side: what is the <span class="p-lightPink">average distance</span> between the center <span class="p-lightBlue">C</span> and a point on the line <span class="p-brightYellow">AB</span>? 
-                                    </p>
+                                        Now look at the edge of the square with that in mind. It's made of copies too. Cut each side at its midpoint and you get eight identical half-sides, and the center sees every one of them in exactly the same way. Eight copies of one block. So the average over the whole edge is just the average over one half-side, <span class="p-brightYellow">AB</span>, running from the middle of a side out to a corner.<br/><br/>
+                                        Our question shrinks to this: what is the <span class="p-lightPink">average distance</span> from <span class="p-lightBlue">C</span> to a point on <span class="p-brightYellow">AB</span>?</p>
                                 </p>
 
                             </p>
@@ -1118,8 +1068,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                Now we have a fixed point and a fixed line. That should sound suspiciously close to the definition of a parabola, but we still have not seen the curve. <br/>
-                                It will appear after we rewrite the average geometrically.
+                                Look at what we're left with: a point and a line. Those are exactly the ingredients of the parabola recipe from earlier, which is a fun coincidence. But don't read too much into it, because the parabola isn't going to appear the way you might expect. There's still no curve in sight. It shows up when we stop averaging with numbers and start averaging with shapes.
 
                             </p>
                         </div>
@@ -1128,7 +1077,7 @@
                     <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p class="p-White" style="font-size: large; font-family: Raleway;">
-                                <b>The simpler problem</b>
+                                <b>A smaller puzzle</b>
                             </p>
                         </div>
                     </div>
@@ -1136,7 +1085,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                The reduced problem is this: a <span class="p-lightYellow">line</span> of height 0.5 stands at a distance of 0.5 from point <span class="p-lightBlue">C</span>. What is the average distance from <span class="p-lightBlue">C</span> to a <span class="p-lightPurple">point</span> on that <span class="p-lightYellow">line</span>?
+                                So here is the smaller puzzle. A <span class="p-lightYellow">line</span> 0.5 tall stands 0.5 away from <span class="p-lightBlue">C</span>. What is the average distance from <span class="p-lightBlue">C</span> to a <span class="p-lightPurple">point</span> on the <span class="p-lightYellow">line</span>?
 
                             </p>
                         </div>
@@ -1150,10 +1099,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                To make the arithmetic cleaner, scale the square by 2, so the distance CB is 1. 
-                                The problem becomes: a <span class="p-lightYellow">line</span> of height 1 stands at a distance of 1 from point <span class="p-lightBlue">C</span>. What is the average distance from <span class="p-lightBlue">C</span> to a <span class="p-lightPurple">point</span> on that line? 
-
-                            </p>
+                                Halves are fiddly, so let's double everything. Now the <span class="p-lightYellow">line</span> is 1 tall and 1 away from <span class="p-lightBlue">C</span>, so CB is 1. Everything is twice as big, which means our answer will come out twice as big too. We'll halve it at the very end.</p>
                         </div>
                     </div>
 
@@ -1167,7 +1113,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                In principle, we should sweep through every point on the line, add all the distances, and divide by the number of points. But a line has infinitely many points, so we need to approach the average by a limit.
+                                In a perfect world, we would measure the distance to every single point on the line, add them all up, and divide by the number of points. But there are infinitely many points, which brings us right back to the problem we dodged at the start. So let's sneak up on it instead. Sample a few points, then more, then more, and watch where the average is heading.
 
                             </p>
                         </div>
@@ -1198,8 +1144,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-                                Start with only a few sample points. For 2 points, use the endpoints <span class="p-White">A</span> and <span class="p-White">B</span>. 
-                            </p>
+                                Start with the laziest sample possible: just the two ends, <span class="p-White">A</span> and <span class="p-White">B</span>.</p>
                         </div>
                     </div>
 
@@ -1227,17 +1172,15 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                     
-                                In this case, numerically the average for <span class="p-lightRed">two</span> lengths is 
-                                
-                                <div>
+                                The average of those <span class="p-lightRed">two</span> distances is<div>
                                     $$\color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 2} $$
                                 </div><br/>
                                 <div>
                                     \( \color{#a585ff}A_{\color{#ff7a7a}2} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#adff7a}\sqrt{2}}{\color{#ff7a7a} 2} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#adff7a} 1.414..}{\color{#ff7a7a} 2}  =  \color{#ffffff} 1.207..\)
                                 </div><br/>
                                 <p>
-	                                    <span class="p-lightGreen">CA</span> is <span class="p-lightGreen">square root of 2</span> by the Pythagorean theorem.<br/><br/>
-                                    Now, how about <span class="p-lightRed">3</span>? If we evenly divide the line into two, we can get three points. A, B and a midpoint E.
+	                                    (<span class="p-lightGreen">CA</span> is <span class="p-lightGreen">√2</span>, by Pythagoras.)<br/><br/>
+                                    That's a pretty crude estimate. Let's add a <span class="p-lightRed">third</span> point: the midpoint E.
                                 </p>
                             </p>
                         </div>
@@ -1266,21 +1209,18 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                     
-                                In this case, numerically the average for <span class="p-lightRed">three</span> lengths is 
-                                
-                                <div>
+                                The average of the <span class="p-lightRed">three</span> distances is<div>
                                     $$ \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{\color{#e3a0cd}CB \color{#737373}+ \color{#e7d9b6}CE \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} $$
                                 </div><br/>
                                 <div>
                                     \( \color{#a585ff}A_{\color{#ff7a7a}3} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#e7d9b6}\frac{\sqrt{5}}{2}\color{#737373}+ \color{#adff7a}\sqrt{2}}{\color{#ff7a7a} 3} \color{#737373}= \frac{ \color{#e3a0cd}1 \color{#737373}+ \color{#e7d9b6}1.118.. \color{#737373}+ \color{#adff7a} 1.414..}{\color{#ff7a7a} 3}  =  \color{#ffffff} 1.1773..\)
                                 </div><br/>
                                 <p>
-	                                    <span class="p-lightOrange">CE</span> is <span class="p-lightOrange">square root of 5 divided by 2</span> by the Pythagorean theorem.<br/><br/>
+	                                    (<span class="p-lightOrange">CE</span> is <span class="p-lightOrange">√5/2</span>, again by Pythagoras.)<br/><br/>
 
-	                                    Our goal is the continuous average, so we need to understand \( \color{#a585ff}A_{\color{#ff7a7a}n} \) as \(n\) goes to infinity. <br/><br/>
-	                                    For <span class="p-lightRed">4</span> points, divide the line into 3 equal parts. For <span class="p-lightRed">5</span> points, divide it into 4 equal parts. For <span class="p-lightRed">n</span> points, divide it into \(n - 1\) equal parts.
-	                                    <br/>
-	                                    Then average the distances from <span class="p-lightBlue">C</span> to those sampled points.
+	                                    You can see where this is going. We'll keep adding points, and we want to know what \( \color{#a585ff}A_{\color{#ff7a7a}n} \) does as \(n\) grows without end.<br/><br/>
+	                                    For <span class="p-lightRed">4</span> points, divide the line into 3 equal parts. For <span class="p-lightRed">5</span> points, divide it into 4 equal parts. For <span class="p-lightRed">n</span> points, divide it into \(n - 1\) equal parts
+	                                    and average the distances from <span class="p-lightBlue">C</span> to those sampled points.
                                 </p>
                             </p>
                         </div>
@@ -1322,15 +1262,14 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                  
-	                                Numerically, this works: add the sampled distances, divide by the number of samples, then let the number of samples grow.<br/>
-	                                But where is the parabola?
+	                                Crank up the number of points and the average settles towards a fixed number. Numerically, mission accomplished. But we've been staring at this square for a while now, and we still haven't seen a parabola.
                             </p>
                         </div>
                     </div>
                     <div class="w-100 pl-4 pt-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-3 revealable">
                         <div class="our-text-block text-center pt-4">
                             <p class="p-White" style="font-size: large; font-family: Raleway;">
-                                <b>Can you see it?</b>
+                                <b>Averaging with shapes</b>
                             </p>
                         </div>
                     </div>
@@ -1339,9 +1278,8 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
                                  
-	                                The parabola is hidden in the averaging process. <br/> Start with the roughest average: just 2 sample points. Remember this expression? 
-
-                            </p>
+	                                Here's the trick, and it's the heart of this whole article. Up to now, every time we averaged, we turned the distances into numbers and added the numbers. Let's not do that. Let's keep the distances as actual lines, and add the lines themselves.<br/><br/>
+                                Start again with the two-point average:</p>
                         </div>
                     </div>
 
@@ -1397,8 +1335,7 @@
                                     </div><br/>
     
                                     <p>
-	                                        To average, add and then divide. 
-                                    </p>
+	                                        An average is two steps: add, then divide. Let's do both with shapes.</p>
         
     
                                 </p>
@@ -1411,14 +1348,9 @@
                             <div class="our-text-block text-center">
                                 <p class="mt-1">
     
-	                                    The first step is to add the lengths from each case. 
-	                                    How do we add CA and CB as lengths? <br/>
-	                                    Lay them end to end. The combined green and pink segment represents the sum.<br/>
-	    
-	                                    Drag the slider to move the segment. 
-        
-    
-                                </p>
+	                                    How do you add two lines? Lay them end to end, like train cars. The green and pink path together is CA + CB, and its length is their sum.<br/>
+
+	                                    Drag the slider to slide CA into place.</p>
                             </div>
                         </div>
 
@@ -1459,21 +1391,20 @@
                         <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-4 revealable">
                             <div class="our-text-block text-center">
                                 <p class="mt-2">
-	                                    The next step is division. How do we divide a line without changing its shape? <br/>
-	                                    We shrink it along both axes.
+	                                    Now divide by 2. This is where the detour pays off: we already know how to divide a shape. Shrink the path by 2 in both directions.
                                     
 
                                     Drag the slider to scale down along both x and y axes.
                                     <br/>
                                     <br/>
 
-	                                    The length of the scaled-down segment \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 2} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 2} \)
+	                                    The shrunk path has length \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 2} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 2} \)
                                     <br/>
-                                    represents the sum \( \color{#a585ff}A_{\color{#ff7a7a}2} \)
+                                    which is \( \color{#a585ff}A_{\color{#ff7a7a}2} \)
 
                                     <br/><br/>
 
-	                                    Its length is the average distance for those 2 points.
+	                                    So the length of that little bent path is exactly the two-point average. We just built an average out of geometry.
                                     <br/>
                                 </p>
                             </div>
@@ -1495,7 +1426,7 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-5 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-2">
-	                                Two sample points are too crude. Try 3.
+	                                Two points give a rough average. Let's try three.
                             </p>
                         </div>
                     </div>
@@ -1567,7 +1498,7 @@
                             <div class="our-text-block text-center">
                                 <p class="mt-1">
     
-	                                    First add the lengths from each case: CA, CQ, and CB. As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end. The combined <span class="p-lightGreen">green line</span> + <span class="p-lightOrange">orange line</span> + <span class="p-lightPink">pink line</span> represents the sum.<br/>
+	                                    First add: lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end, like train cars. The whole path is their sum.<br/>
 	    
 	                                    Drag the slider to move the segments. 
                                 </p>
@@ -1611,20 +1542,17 @@
                         <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-6 revealable">
                             <div class="our-text-block text-center">
                                 <p class="mt-2">
-	                                    Now divide by 3. 
-	                                    <br/>Shrink the curve along both axes by a factor of 3. 
-                                    Drag the slider to scale down along both x and y axes.
+	                                    Then divide by 3: shrink the path by 3 in both directions.<br/>Drag the slider to scale down along both x and y axes.
                                     <br/>
                                     <br/>
 
-	                                    The length of the scaled-down curve \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 3} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 3} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 3} \)
+	                                    The shrunk path has length \( \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 3} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 3} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 3} \)
                                     <br/>
-                                    represents the sum \( \color{#a585ff}A_{\color{#ff7a7a}3} \)
+                                    which is \( \color{#a585ff}A_{\color{#ff7a7a}3} \)
 
                                     <br/><br/>
 
-	                                    Its length is the average distance for those 3 points. 
-                                    <br/>
+	                                    So its length is the three-point average.<br/>
                                 </p>
                             </div>
                         </div>
@@ -1646,24 +1574,20 @@
                         <div class="our-text-block text-center">
                             <p class="mt-2">
 
-	                                This should start to look familiar.
+	                                Notice anything? The path is starting to bend. Hold that thought.
 
 
-	                                Also notice that the order can be reversed: scale each segment down first, then add the scaled pieces. Divide each segment by 3 and then add them together. 
-
-                                <p>
+	                                One small change before we go on. We can swap the order of the two steps: shrink each line first, then add the small pieces. A third of each piece adds up to a third of the total, so the answer is the same. It just makes the pictures easier to follow.<p>
                                     $$ \frac{ \color{#e3a0cd}CB \color{#737373}+ \color{#ffbe8f}CQ \color{#737373}+ \color{#adff7a}CA}{\color{#ff7a7a} 3} $$
 
 
                                     $$ \frac{ \color{#e3a0cd}CB}{\color{#ff7a7a} 3} \color{#737373}+ \frac{ \color{#ffbe8f}CQ}{\color{#ff7a7a} 3} \color{#737373}+ \frac{\color{#adff7a}CA}{\color{#ff7a7a} 3} $$
                                     <br/>
 
-	                                    Do it in that order now. <br/>For 3 points: 
-	                                    sample 3 points, break line AB into 2 pieces, take the distances to the 3 points, divide each distance by 3, and add the pieces together.<br/><br/>
+	                                    From now on we shrink first. <br/>For 3 points: cut AB into 2 pieces to get 3 points, shrink each of the 3 lines by 3, and lay them end to end.<br/><br/>
 	                                    
 	                                    For 4 points: <br/>
-	                                    break line AB into 3 pieces, take the distances to the 4 points, divide each distance by 4, and add the pieces together. 
-                                </p>
+	                                    cut AB into 3 pieces to get 4 points, shrink each of the 4 lines by 4, and lay them end to end.</p>
 
                                 
                             </p>
@@ -1736,8 +1660,7 @@
                                     </div><br/>
     
                                     <p>
-	                                       Here we first divide each line segment by 4 and then add. 
-                                    </p>
+	                                       Shrink each line by 4 first:</p>
         
     
                                 </p>
@@ -1783,13 +1706,13 @@
                             <div class="our-text-block text-center">
                                 <p class="mt-1">
     
-	                                    Now add the scaled-down segments CA/4, CK/4, CQ/4, and CB/4. <br/><br/>As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CK</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end. The combined <span class="p-lightGreen">green line</span> + <span class="p-lightOrange">orange lines</span> + <span class="p-lightPink">pink line</span> represents the sum.<br/>
+	                                    Then add: lay the shrunk <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CK</span>, <span class="p-lightOrange">CQ</span>, and <span class="p-lightPink">CB</span> end to end.<br/>
 	    
 	                                    Drag the slider to move the segments. <br/><br/><br/>
 
-	                                    The final curve made by the scaled segments represents our sum \( \color{#a585ff}A_{\color{#ff7a7a}4} \). 
+	                                    The length of this path is \( \color{#a585ff}A_{\color{#ff7a7a}4} \). 
 
-	                                    The shape is getting harder to ignore.
+	                                    And it's bending more smoothly now, looking less like a broken stick and more like a curve.
                                 </p>
                             </div>
                         </div>
@@ -1804,18 +1727,18 @@
                     <div class="w-100 pl-4 pt-0 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-9 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-4">
-	                                Now the pattern is visible.
+	                                Here's the recipe so far.
 	                                <br/>
 
-	                                The algorithm for 4 points was: <br/>
-	                                Sample: 4 points, by breaking the line into 3 pieces. <br/>
-	                                Divide: divide each segment by 4.<br/>
-	                                Add: lay the 4 scaled segments end to end.<br/><br/><br/>
+	                                For 4 points: <br/>
+	                                Sample: cut the line into 3 pieces to get 4 points. <br/>
+	                                Divide: shrink each line by 4.<br/>
+	                                Add: lay the 4 small lines end to end.<br/><br/><br/>
 
 	                                For n points: 
-	                                Sample: n points, by breaking the line into n - 1 pieces. <br/>
-	                                Divide: divide each segment by n.<br/>
-	                                Add: lay the n scaled segments end to end.<br/>
+	                                Sample: cut the line into n − 1 pieces to get n points. <br/>
+	                                Divide: shrink each line by n.<br/>
+	                                Add: lay the n small lines end to end.<br/>
                             </p>
                         </div>
                     </div>
@@ -1908,8 +1831,7 @@
                                     </div><br/>
     
                                     <p>
-	                                       Here we first divide each line segment by n and then add them. 
-                                    </p>
+	                                       Shrink each line by n first:</p>
         
     
                                 </p>
@@ -1920,7 +1842,7 @@
                                 <p class="mt-0">
                                      
                                     <div style="font-size: larger;" class="d-sm-inline-block d-none">
-                                        \( \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373}= \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} \)
+                                        \( \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373}= \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n-1})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n-1})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} \)
                                     </div><br/>
 
                                     <div style="font-size: medium;" class="d-inline-block d-sm-none">
@@ -1929,10 +1851,10 @@
                                                 $$ \color{#a585ff}A_{\color{#ff7a7a}n} \color{#737373} = $$
                                             </span>
                                             <span>
-                                                $$ \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n})}^2} \color{#ffffff}}{\color{#737373} n} $$ 
+                                                $$ \color{#ffffff} \frac{\color{#737373}1 \color{#ffffff}}{\color{#737373} n} \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{1}{n-1})}^2} \color{#ffffff}}{\color{#737373} n} $$ 
                                             </span>
                                             <span>
-                                                $$ \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} $$
+                                                $$ \color{#737373}+ \color{#ffffff} \frac{\color{#737373} \sqrt{1 + {(\frac{2}{n-1})}^2} \color{#ffffff}}{\color{#737373} n} \color{#737373}+ ...+ \color{#ffffff} \frac{\color{#737373} \sqrt{2} \color{#ffffff}}{\color{#737373} n} $$
                                             </span>
                                         </div>
                                         
@@ -1971,17 +1893,17 @@
                             <div class="our-text-block text-center">
                                 <p class="mt-1">
     
-	                                    Now add the scaled-down segments.  <br/><br/>As before, lay <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ<sub>2</sub></span>, <span class="p-lightPink">CQ<sub>3</sub></span>, <span class="p-lightOrange">CQ<sub>4</sub></span>, ... and <span class="p-lightPink">CB</span> end to end. The resulting curve represents the sum.<br/>
+	                                    Then lay the small lines <span class="p-lightGreen">CA</span>, <span class="p-lightOrange">CQ<sub>2</sub></span>, <span class="p-lightPink">CQ<sub>3</sub></span>, <span class="p-lightOrange">CQ<sub>4</sub></span>, ... and <span class="p-lightPink">CB</span> end to end.<br/>
 	    
 	                                    Drag the slider to move the segments. <br/>
-                                    Notice that the <span class="p-lightGreen">final point</span> always lands at the midpoint of <span class="p-lightYellow">line AB</span>. <br/>
+                                    Notice that the path always <span class="p-lightGreen">ends</span> exactly at the midpoint of <span class="p-lightYellow">AB</span>, whatever n is. That's suspicious. We'll come back to it. <br/>
                                     <br/><br/>
 
-	                                    The final curve made by scaled segments represents our sum \( \color{#a585ff}A_{\color{#ff7a7a}n} \). <br/><br/>
+	                                    The length of this path is \( \color{#a585ff}A_{\color{#ff7a7a}n} \). <br/><br/>
 
-	                                   With many points, it begins to look like a parabola. <br/><br/>
+	                                   With lots of points, the broken path smooths out into a curve. Does that curve remind you of anything we've seen recently?
 
-                                   At infinitely many points, this should be a parabola.
+                                   
                                 </p>
                             </div>
                         </div>
@@ -2014,26 +1936,26 @@
                                 <p>
                                     <div class="pl-4 pr-4 pl-sm-0 pr-sm-0">
                                         <p>
-	                                            Wait. Before using that, we should prove it. <br/><br/>
+	                                            At least, it looks like one. But "it looks like one" has fooled plenty of people in the history of maths. <br/><br/>
 
-	                                            How do we know that the curve is really a parabola?
+	                                            So let's check properly. (If algebra isn't your thing, you can skip this box. The pictures after it tell the same story.)
         
                                             <br/><br/>
         
-	                                            If the final curve is a parabola, its points should obey an equation of the form <br/><br/>
+	                                            A parabola with its vertex at the origin has the equation <br/><br/>
                                             
                                             <b>
                                                 $$ y = \frac{x^2}{4a}  $$
                                             </b>
         
-	                                            A point on this curve has the form:
+	                                            so its points look like
         
                                             <b>
                                                 $$ \left(x, \frac{x^2}{4a}\right) $$
                                             </b>
                                             <br/><br/>
         
-	                                            Our goal is to show that, as the number of sampled points gets large (\( n \to \infty \)), points on our constructed curve approach this form. <br/><br/>
+	                                            We want to show that the points of our path take this form as \( n \to \infty \). <br/><br/>
 	        
 	                                            Start with <span class="p-lightRed">3</span> points, so <span class="p-lightRed">n = 3</span>. Each line segment (C<span class="p-lightPink">Q<sub>1</sub></span>, C<span class="p-lightPink">Q<sub>2</sub></span>, and C<span class="p-lightPink">Q<sub>3</sub></span>) contributes a point to the curve after scaling.  <br/><br/>
                                         </p>
@@ -2058,10 +1980,7 @@
                                         <p>
 	                                            We want the final coordinates of <span class="p-lightPink">Q<sub>1</sub></span>, <span class="p-lightPink">Q<sub>2</sub></span>, and <span class="p-lightPink">Q<sub>3</sub></span>. Take C as the origin. <br/>
 	                                    
-	                                            There are two steps: add, then scale down. 
-	                                            A point <span class="p-lightPink">Q</span> has different coordinates after each step. 
-        
-                                            <br/><br/>
+	                                            Follow each point through the two steps: add, then shrink.<br/><br/>
                                         </p>
                                         
                                     </div>
@@ -2120,9 +2039,9 @@
                                         <p>
 
 	                                            <b>After adding the segments. </b><br/>
-	                                            When the segments are laid end to end, the coordinates change. The x coordinates are easy: <span class="p-lightPink">Q<sub>1</sub></span> stays at <span class="p-lightPink">x = 1</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3. <br/>
+	                                            Laying the lines end to end moves the points. The x coordinates are easy: <span class="p-lightPink">Q<sub>1</sub></span> stays at <span class="p-lightPink">x = 1</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3. <br/>
 
-	                                            The y coordinates need one more step. <br/>
+	                                            The y coordinates pile up: <br/>
 
 	                                            <span class="p-lightPink">Q<sub>1</sub></span> stays at y = 0. <span class="p-lightPink">Q<sub>2</sub></span> gets one half-step, so it moves to y = 0.5. <span class="p-lightPink">Q<sub>3</sub></span> gets two half-steps, giving <span class="p-lightOrange" style="filter: brightness(0.7) saturate(2);">1</span>, plus the earlier <span class="p-lightOrange">0.5</span> from <span class="p-lightPink">Q<sub>2</sub></span>. So its y coordinate becomes <span class="p-lightOrange">0.5</span> + <span class="p-lightOrange" style="filter: brightness(0.7) saturate(2);">1</span> = 1.5. <br/>
                                         </p>
@@ -2157,12 +2076,12 @@
 
 	                                            <b>After scaling down. </b><br/>
 
-	                                            Now scale the curve down by a factor of <span class="p-lightRed">3</span>. The x coordinates are divided by <span class="p-lightRed">3</span>: <span class="p-lightPink">Q<sub>1</sub></span> goes to <span class="p-lightPink">x = 1/3</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2/<span class="p-lightRed">3</span>, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3/<span class="p-lightRed">3</span> = 1. <br/>
+	                                            Now shrink by <span class="p-lightRed">3</span>. The x coordinates are divided by <span class="p-lightRed">3</span>: <span class="p-lightPink">Q<sub>1</sub></span> goes to <span class="p-lightPink">x = 1/3</span>, <span class="p-lightPink">Q<sub>2</sub></span> moves to x = 2/<span class="p-lightRed">3</span>, and <span class="p-lightPink">Q<sub>3</sub></span> moves to x = 3/<span class="p-lightRed">3</span> = 1. <br/>
 	                                            
 	                                            The y coordinates are divided by <span class="p-lightRed">3</span> too. 
 	                                            <span class="p-lightPink">Q<sub>1</sub></span> stays at y = 0. <span class="p-lightPink">Q<sub>2</sub></span> goes from y = 0.5 to y = 0.5/<span class="p-lightRed">3</span>. <span class="p-lightPink">Q<sub>3</sub></span> goes from y = 1.5 to y = 1.5/<span class="p-lightRed">3</span> = 0.5. <br/>
 
-	                                            The coordinates now show the pattern. <br/><br/>
+	                                            A pattern is showing: <br/><br/>
                                             <span class="p-lightPink">Q<sub>1</sub></span>, the <span class="p-lightPink">1st</span> point is at (<span class="p-lightPink">1</span>/<span class="p-lightRed">3</span>, 0). <br/>
                                             
 
@@ -2177,7 +2096,7 @@
 
                                             <br/><br/><br/>
                                             
-	                                            For <span class="p-lightRed">4</span> sampled points, line AB is divided into 3 segments:<br/><br/>
+	                                            With <span class="p-lightRed">4</span> points, AB is cut into 3 pieces:<br/><br/>
                                             For n = <span class="p-lightRed">4</span>, <span class="p-lightPink">Q<sub>1</sub></span>, the <span class="p-lightPink">1st</span> point is at (<span class="p-lightPink">1</span>/<span class="p-lightRed">4</span>, 0). <br/>
                                             
 
@@ -2195,13 +2114,13 @@
                                             $$ \left( \frac{4}{4}, \frac{1}{4}\cdot (1 + 2 + 3) \cdot \frac{1}{4 - 1} \right)  $$
 
                                             <br/><br/>
-		                                            For this <span class="p-lightRed">4</span>-point case in general, <br/>
+		                                            So for <span class="p-lightRed">4</span> points, <br/>
 	                                            the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
 
                                             $$ \left( \frac{k}{4}, \frac{1}{4}\cdot (1 + 2 + .. + (k - 1)) \cdot \frac{1}{4 - 1} \right)  $$
 
                                             <br/><br/>
-		                                            The same pattern works for any <span class="p-lightRed">n</span>:<br/>
+		                                            And for any <span class="p-lightRed">n</span>, <br/>
 	                                            the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
                                             $$ \left( \frac{k}{n}, \frac{1}{n} \cdot (1 + 2 + .. + (k - 1)) \cdot \frac{1}{n - 1} \right)  $$
 
@@ -2209,23 +2128,21 @@
 
                                             $$ \left( \frac{k}{n}, \frac{1}{n} \cdot \left(\frac{(k - 1)k}{2}\right) \cdot \frac{1}{n - 1} \right)  $$
 
-	                                            After simplifying, when we sample n points, the <span class="p-lightPink">k</span>th point <span class="p-lightPink">Q<sub>k</sub></span> is at <br/>
+	                                            which simplifies to <br/>
 
 
                                             $$ \left( \frac{k}{n}, \frac{1}{2} \cdot \frac{k}{n} \cdot \frac{k - 1}{n - 1} \right)  $$
 
-	                                            This also explains why the final point always has y = 0.5. 
-
-	                                            For the nth point:
+	                                            This shows why the path always ends at y = 0.5. Put k = n:
 
                                             $$ \left( \frac{n}{n}, \frac{1}{2} \cdot \frac{n}{n} \cdot \frac{n - 1}{n - 1} \right)  $$
 
-	                                            which gives us:
+	                                            which is
 
                                             $$ \left( 1, 0.5 \right)  $$ <br/><br/>
 
 
-	                                            Now check what happens as the number of sampled points gets large (\( n \to \infty \)). Do the points approach the parabola equation?
+	                                            Now let the number of points grow.
 
                                             <br/><br/>
 	                                            As \( n \to \infty \),
@@ -2240,19 +2157,16 @@
 
                                             $$ \left( \frac{k}{n}, \frac{1}{2} \cdot \left(\frac{k}{n}\right)^2 \right)  $$
 
-	                                            If we take x = k/n, then 
-
-                                            $$ \left(x, \frac{1}{2} \cdot \left(x\right)^2 \right)  $$
+	                                            Call k/n just x:$$ \left(x, \frac{1}{2} \cdot \left(x\right)^2 \right)  $$
 
                                             or 
 
                                             $$ \left(x, \frac{x^2}{4 \cdot 0.5} \right)  $$
 
-		                                            This is the equation we wanted. The limiting curve is a parabola. <br/><br/> This also gives us 
-		                                            \( a = 0.5 \).<br/><br/>
+		                                            That's the parabola equation, with \( a = 0.5 \).<br/><br/>
                                             
 
-		                                            Since a = 0.5, H is at (2a, a), so the final point is H = (1, 0.5).
+		                                            And the end point (1, 0.5) is (2a, a): it's our point H.
 
                                         </p>
                                     </div>
@@ -2267,36 +2181,30 @@
                         <div class="w-100 pl-4 pb-5 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center" style="display: none !important;">
                             <div class="our-text-block text-center pb-1">
                                 <p>
-	                                    Before that, one loose end: <br/><br/>
+	                                    One loose end. <br/><br/>
 
-	                                    Why does the final point always land at the midpoint of AB? <br/><br/>
+	                                    Why does the path always end at the midpoint of AB? The formula says so, but here is a reason you can see. <br/><br/>
 
 
                                     <span class="p-lightPurple">X coordinate of the midpoint.</span><br/>
-	                                    Look at the add-and-scale operation. 
-                                    <br/><br/>
+	                                    <br/><br/>
 
-	                                    First, before scaling, each segment spans 1 unit in the x direction. So the unscaled curve spans n units in the x direction. <br/> 
+	                                    Before shrinking, each of the n lines is 1 unit wide, so the path is n units wide.
 
-                                    When it was 2 points, it spans 2 units in the x direction. When it was 3 points, it spans 3 units in the x direction. 
-
-	                                    With n points, it spans n units in the x direction. <br/><br/>
-
-	                                    After scaling down by n, the x coordinate of the final point is 1, matching the x coordinate of line AB. <br/><br/>
+	                                    Shrink by n and it's 1 wide, so it ends on AB. <br/><br/>
 
                                     <span class="p-lightPurple">Y coordinate of the midpoint.</span><br/>
-	                                    The y coordinate follows the same operation. 
-                                    <br/><br/>
-
-	                                    Before scaling, the curve spans different lengths in the y direction. <br/>
-
-	                                    With 2 points, CB spans 0 units and CA spans 1 unit, for a total y span of 0 + 1. <br/> After scaling down by 2, that becomes 0.5: the midpoint of line AB.
 	                                    <br/><br/>
-	                                    With 3 points, CB spans 0 units, CQ<sub>1</sub> spans 1/2 units, and CA spans 1 unit, for a total y span of 0 + (1/2) + 1 = 1.5. <br/>After scaling down by 3, that also becomes 0.5.
+
+	                                    
+
+	                                    With 2 points, CB rises 0 and CA rises 1: 1 in total. Shrink by 2 and that is 0.5.
 	                                    <br/><br/>
-	                                    With n points, CB spans 0 units, CQ<sub>1</sub> spans 1/(n - 1) units, CQ<sub>2</sub> spans 2/(n - 1) units, and so on, with the final segment CA spanning 1 unit. <br/><br/>
+	                                    With 3 points, they rise 0, 1/2 and 1: 1.5 in total. Shrink by 3 and it's 0.5 again.
+	                                    <br/><br/>
+	                                    With n points, the lines rise 0, 1/(n − 1), 2/(n − 1), and so on, up to 1 for CA. <br/><br/>
                                     
-	                                    The total y span is therefore <br/><br/>
+	                                    The total rise is <br/><br/>
                                     <b>
                                         \(S = 0 + \frac{1}{n - 1} + \frac{2}{n - 1} + \frac{3}{n - 1} + ... + \frac{n - 2}{n - 1} + \frac{n - 1}{n - 1} \)
                                     </b> <br/><br/>
@@ -2311,9 +2219,9 @@
                                         \(= (\frac{n}{2}) \)
                                     </b> <br/><br/>
                                    
-	                                    So the unscaled curve spans n/2 in the y direction for n points. For 2 points, that is 2/2; for 3 points, it is 3/2, as we saw earlier.<br/><br/>
+	                                    That's n/2: 2/2 for two points, 3/2 for three, as we saw.<br/><br/>
 
-	                                    After scaling down by n, n/2 becomes 1/2. The final point therefore has y coordinate 1/2, the midpoint of line AB. <br/><br/>
+	                                    Shrink by n and the height is always 1/2: the midpoint of AB. <br/><br/>
 
                                     
     
@@ -2327,12 +2235,9 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
                         <div class="our-text-block text-center">
                             <p class="mt-4">
-	                                We can also recognize the parabola geometrically. 
-
-	                                <br/><br/>
-	                                The <span class="p-lightGreen">last segment </span>, corresponding to the unscaled <span class="p-lightGreen">CA</span>, always reaches the midpoint at a 45 degree angle. The segment slopes increase linearly. That is exactly the behavior we just saw for a parabola. 
-	                                <br/>
-	                                The midpoint on AB is our point <span class="p-lightPurple">H</span>.
+	                                You can also see the parabola without any algebra.<br/><br/>
+	                                The slopes of the little lines go up in equal steps, from flat (CB) to 45° (the <span class="p-lightGreen">last one</span>, from <span class="p-lightGreen">CA</span>). And a curve whose slope climbs at a steady rate is exactly what we said a parabola is. It even reaches 45° at the end, just like our parabola did at H.<br/>
+	                                So the midpoint of AB is our old friend <span class="p-lightPurple">H</span>. Told you it would turn up.
 
                                 <br/><br/><br/>
                             </p>
@@ -2376,10 +2281,9 @@
                         <div class="our-text-block text-center">
                             <p class="mt-4">
 
-	                                Remember the relationship from the parabola diagram:<br/>
+	                                Recall from the parabola diagram:<br/>
 	                                if <span class="p-lightPink">HB</span> has length <span class="p-lightPink">a</span>, then <span class="p-lightBlue">CB</span> has length <span class="p-lightBlue">2a</span>.<br/>
-	                                In our scaled square, CB is 1, so HB is 0.5. 
-	                                <br/>
+	                                In our doubled square, CB is 1, so HB is 0.5.<br/>
 	                                That gives \(a = 0.5\). 
 
 
@@ -2392,23 +2296,23 @@
                     <div  class="w-100 pl-4 pr-4 pl-sm-5 pr-sm-5 d-flex justify-content-center hidden-element reveal-11 revealable">
                         <div class="our-text-block text-center">
                             <p>
-	                                Since the curve is a parabola and ends at the midpoint H of AB, <br/>
+	                                Now put the pieces together. Our path is a parabola arc running from the vertex C to H, and we already know how long that is. It's the key from earlier:<br/>
 
-                                Remember? <br/>
+                                
                                 <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}a\)</span><br>
 
-	                                The length of arc CH is P times a. Here a is the distance HB, which is 0.5. <br/>
+	                                With a = 0.5,<br/>
                                 <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}0.5\)</span><br/>
-	                                So our calculated average is represented by
+	                                So the average is
                                 <br/><br/>
                                 <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \frac{\color{#ffffff}P\color{#737373}}{\color{#e3a0cd}2}\)</span><br>
 
                                 <br/><br/>
-	                                Wait. That does not seem right. <br/> We wanted <span class="p-White"> \(P/4\) </span>, not <span class="p-White"> \(P/2\) </span>. <br/><br/>
+	                                Hang on. We expected <span class="p-White"> \(P/4\) </span>, not <span class="p-White"> \(P/2\) </span>. <br/><br/>
 
-	                                The difference is the scale: we doubled the square to make the arithmetic cleaner. The original problem has side length 1. <br/>
+	                                Don't panic. Remember, we doubled the square to avoid fiddly halves. Time to halve it back. <br/>
 
-	                                For a square of side length 1, CB equals 1/2, so HB, or a, equals 1/4. For that square, <br/>
+	                                In the unit square, CB is 1/2, so a = 1/4, and <br/>
 
                                 <b>Arc</b> <span class="p-lightPurple">\(\color{#a585ff}{CH}\color{#737373} = \color{#ffffff}P\color{#737373} \times \color{#e3a0cd}\frac{1}{4}\)</span><br> <br/>
                                 <b style="font-size: xx-large;" class="p-White">
@@ -2416,13 +2320,13 @@
                                 </b>
                                 <br>
 
-	                                <br/>which is the value we started with.
+	                                <br/>That's the number we started with. Mystery solved.
 
                                 <br/> <br/> <br/>
 
-	                                Now we can predict the average distance for any square. <br/>
+	                                And now we can do any square. <br/>
 	                                For side length 1, it is P/4; for side length 2, it is P/2.
-	                                In general, for a square with side length L, the average distance between its center and a point on its perimeter is <br/><br/>
+	                                For side length L, the average distance from the center to the edge is <br/><br/>
 
                                 <b style="font-size: x-large;" class="p-White">
                                     \(\color{#ffffff}\frac{P}{4}\color{#737373} \times \color{#e3a0cd}L\)
@@ -2433,11 +2337,11 @@
                                 <br/><br/><br/>
 
 
-		                                At the start, <span class="p-White">P/4</span> looked like a parabolic number dropped into a square problem. The square itself never draws a parabola. It only gives us a family of distances from the center to the boundary.<br/><br/>
+		                                So where was the parabola all along? Not in the square. Look back at the very first picture: straight sides, sharp corners, not a curve anywhere. The square only ever gave us a set of distances.<br/><br/>
 
-		                                The parabola appears when we average those distances geometrically: use symmetry to keep one side of the square, lay the sampled lengths end to end, and shrink the result by the number of samples. As the samples get finer, that broken curve settles into a parabolic arc.<br/><br/>
+		                                The parabola came from what we did with those distances. We took the plain old idea of an average (add everything up, then divide) and did it with shapes instead of numbers. Lay the distances end to end, shrink the result, and as the number of points grows, the path you have built bends itself into a parabola.<br/><br/>
 
-		                                So <span class="p-White">P</span> was doing exactly what <span class="p-White">P</span> does: measuring a parabolic arc. In the unit square, that arc has <span class="p-lightPink">a = 1/4</span>, so its length is <span class="p-White">P/4</span>. The square is how we sampled the distances. The averaging process is what drew the parabola.<br/><br/>
+		                                And <span class="p-White">P</span>? It was just doing what it always does: measuring the arc of a parabola. This one has <span class="p-lightPink">a = 1/4</span>, so its arc is <span class="p-White">P/4</span> long. In that sense <span class="p-White">P</span> is a lot like π. It never really shows up anywhere strange. We just don't always see the shape it's measuring.<br/><br/>
 
 
                                 <br/><br/><br/>
