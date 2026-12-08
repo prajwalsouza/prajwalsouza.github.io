@@ -233,7 +233,7 @@
     .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; color: var(--muted); font-size: 17px; cursor: pointer; transition: color 0.2s, transform 0.5s var(--ease); }
     .icon-btn:hover { color: var(--ink); }
     #theme-btn i { transition: transform 0.5s var(--ease); } #theme-btn:hover i { transform: rotate(-25deg); }
-    #settings-btn[aria-expanded="true"] { color: var(--accent); transform: rotate(90deg); }
+    #settings-btn[aria-expanded="true"] { color: var(--accent); }
 
     /* ------------------------------------------------------------------ settings panel: one filled surface, nothing filled inside it */
     .settings {
@@ -579,6 +579,15 @@
     .contact .lead, .gform .fine { text-wrap: balance; }
     .contact .ways a { grid-template-columns: 24px auto 16px; justify-content: center; text-align: left; border-bottom: 0; padding: 10px 0; }
     .contact .also { justify-content: center; }
+    .contact h2 + .ways { margin-top: 30px; }
+    /* Point at one way to reach me and it lights up while the others go quiet. The rows touch, so moving between them never blinks. */
+    .contact .ways { gap: 0; } .contact .ways a { padding: 12px 0; }
+    .contact :is(.ways, .also) a { transition: color 0.2s, opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+    .contact .ways :is(small, strong em) { transition: color 0.2s; }
+    .contact .ways a:is(:hover, :focus-visible) :is(small, strong em) { color: var(--ink); }
+    .contact .also a:focus-visible { color: var(--accent); }
+    @media (hover: hover) { .contact div:has(> .ways):has(:is(.ways, .also) a:hover) :is(.ways, .also) a:not(:hover) { opacity: 0.3; } }
+    .contact div:has(> .ways):has(:is(.ways, .also) a:focus-visible) :is(.ways, .also) a:not(:focus-visible, :hover) { opacity: 0.3; }
     .gform { width: min(560px, 100%); justify-items: center; }
     .gform h3 { font-size: clamp(24px, 2.6vw, 32px); }
     .gform form { width: 100%; flex-direction: column; align-items: center; gap: 18px; }
@@ -612,7 +621,7 @@
     .fab-list { position: fixed; right: calc(max(16px, env(safe-area-inset-right)) + 17px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); display: flex; flex-direction: column; align-items: flex-end; gap: 0; padding: 6px 0; }
     .fab-list > * { opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); transition-delay: calc((var(--n, 12) - var(--k, 0)) * 18ms); }
     .fab.open .fab-list > * { opacity: 1; transform: none; pointer-events: auto; }
-    .fab-list a, .fab-list button { position: relative; height: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; border: 0; background: none; padding: 0 0 0 16px; color: var(--muted); cursor: pointer; font: 600 13px/1 var(--body); }
+    .fab-list a, .fab-list button { position: relative; height: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; border: 0; background: none; padding: 0 14px 0 16px; margin-right: -14px; color: var(--muted); cursor: pointer; font: 600 13px/1 var(--body); } /* the 14px on the right is reach: a press just past the icon still lands */
     .fab-list .beat { display: flex; align-items: center; justify-content: flex-end; gap: 10px; transform: scale(var(--m, 1)); transform-origin: right center; margin: calc((var(--m, 1) - 1) * 9px) 0; transition: transform 0.32s cubic-bezier(0.2, 0.75, 0.15, 1); }
     .fab-list .tick { width: 12px; height: 2px; border-radius: 1px; background: var(--faint); transition: width 0.3s var(--ease), background 0.3s, opacity 0.2s; }
     .fab-list i { font-size: 14px; width: 18px; text-align: center; color: var(--accent); transition: opacity 0.25s, transform 0.3s var(--ease); }
@@ -622,7 +631,13 @@
     .fab-list a.big .tick { opacity: 0; } .fab-list a.big i { opacity: 1; transform: none; } .fab-list a.big .lab, .fab-list a.here.big .lab { opacity: 1; transform: none; }
     .fab-list :is(a, button):not([data-sec]) i { color: var(--muted); } .fab-list :is(a, button):not([data-sec]):hover i { color: var(--accent); }
     .fab-list :is(a, button):not([data-sec]).big .lab { opacity: 1; transform: none; }
-    .fab-sep { width: 1px; height: 14px; margin: 6px 8px 6px 0; background: var(--line); align-self: flex-end; }
+    /* GitHub, light/dark and settings are things you press, not places on the page: each gets a full-size row, well apart */
+    .fab-list :is(a, button):not([data-sec]) { height: 40px; }
+    .fab-list :is(a, button):not([data-sec]) i { font-size: 16px; }
+    /* they do not swell with the rail: the icon stays where it is, and its name fades in beside it when you point at it */
+    .fab-list :is(a, button):not([data-sec]) .lab { transform: none; }
+    .fab-list :is(a, button):not([data-sec]):is(:hover, :focus-visible) .lab { opacity: 1; }
+    .fab-sep { width: 1px; height: 14px; margin: 8px 8px 4px 0; background: var(--line); align-self: flex-end; }
     #settings-btn[aria-expanded="true"] i { transform: rotate(90deg); }
     .fab .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .fab-tip { display: none; }
@@ -776,7 +791,6 @@
         </div>
         <div>
           <h2 id="contact-title">Say hello.</h2>
-          <p class="lead">For a collaboration, a talk, a class, or a question about any of these projects.</p>
           <div class="ways">
             <a href="mailto:prajwalsouza@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><small>Email</small><strong><b>prajwalsouza</b><em>@gmail.com</em></strong></span><i class="fa-solid fa-arrow-up-right go" aria-hidden="true"></i></a>
             <a href="https://github.com/prajwalsouza" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span><small>GitHub</small><strong><em>github.com/</em><b>prajwalsouza</b></strong></span><i class="fa-solid fa-arrow-up-right go" aria-hidden="true"></i></a>
@@ -1008,7 +1022,7 @@
     function openPanel(open) { if (open) panel.hidden = false; requestAnimationFrame(() => panel.classList.toggle('open', open)); gear.setAttribute('aria-expanded', open); if (!open) setTimeout(() => { if (!panel.classList.contains('open')) panel.hidden = true; }, 320); }
     gear.addEventListener('click', (e) => { e.stopPropagation(); openPanel(!panel.classList.contains('open')); });
     document.addEventListener('click', (e) => { if (panel.classList.contains('open') && !panel.contains(e.target)) openPanel(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) { openPanel(false); gear.focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) { openPanel(false); ($('#fab').classList.contains('open') ? gear : $('#fab-main')).focus(); } });
     const themeListeners = [];
     function onTheme(fn) { themeListeners.push(fn); }
     const setTone = () => { root.dataset.tone = /^(night|matte|blueprint)$/.test(root.dataset.skin) ? 'dark' : 'light'; };
@@ -3395,12 +3409,12 @@
     // The floating menu: one button that opens the section icons, GitHub, light/dark and settings, with a tooltip on hover.
     const buddy = (() => {
       const fab = $('#fab'), main = $('#fab-main'), tip = document.createElement('div'); tip.className = 'fab-tip'; document.body.append(tip);
-      const setOpen = (open) => { fab.classList.toggle('open', open); main.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-shapes'; main.setAttribute('aria-expanded', open); main.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu'); if (!open) { tip.classList.remove('on'); if (panel.classList.contains('open')) openPanel(false); } };
+      const setOpen = (open, keepPanel) => { fab.classList.toggle('open', open); main.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-shapes'; main.setAttribute('aria-expanded', open); main.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu'); if (!open) tip.classList.remove('on'); if (!keepPanel && panel.classList.contains('open')) openPanel(false); };
       main.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!fab.classList.contains('open')); });
       document.addEventListener('click', (e) => { if (fab.classList.contains('open') && !fab.contains(e.target) && !panel.contains(e.target)) setOpen(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fab.classList.contains('open') && !panel.classList.contains('open')) { setOpen(false); main.focus(); } });
-      // it puts itself away after use: any entry, or a good scroll of the page
-      fab.querySelectorAll('#fab-list > a, #fab-list > button').forEach(a => a.addEventListener('click', () => setTimeout(() => setOpen(false), 120)));
+      // it puts itself away after use: any entry, or a good scroll of the page. Settings leaves its panel open behind it.
+      fab.querySelectorAll('#fab-list > a, #fab-list > button').forEach(a => a.addEventListener('click', () => setTimeout(() => setOpen(false, a === gear), 120)));
       let openY = 0; new MutationObserver(() => { openY = scrollY; }).observe(fab, { attributes: true, attributeFilter: ['class'] });
       addEventListener('scroll', () => { if (fab.classList.contains('open') && Math.abs(scrollY - openY) > 240) setOpen(false); }, { passive: true });
       const show = (el) => { const r = el.getBoundingClientRect(); tip.textContent = el.dataset.tip; tip.style.right = (innerWidth - r.left + 10) + 'px'; tip.style.top = (r.top + r.height / 2 - 13) + 'px'; tip.classList.add('on'); };
@@ -3408,9 +3422,9 @@
       const items = [...fab.querySelectorAll('#fab-list > a, #fab-list > button')];
       fab.style.setProperty('--n', items.length); items.forEach((el, k) => { el.style.setProperty('--k', k); const ic = el.querySelector('i'), sr = el.querySelector('.sr'); const beat = document.createElement('span'); beat.className = 'beat';
         beat.innerHTML = `<span class="lab">${el.dataset.tip}</span>${el.dataset.sec ? '<span class="tick"></span>' : ''}`; beat.append(ic); el.prepend(beat); sr?.remove(); el.setAttribute('aria-label', el.dataset.tip); });
-      const list = $('#fab-list'), curve = (x) => x * x * (3 - 2 * x);
-      list.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; for (const el of items) { const r = el.getBoundingClientRect(), d = Math.abs(e.clientY - (r.top + r.height / 2)), m = 1 + 0.7 * curve(clamp(1 - d / 64)); el.querySelector('.beat').style.setProperty('--m', m.toFixed(3)); el.classList.toggle('big', m > 1.3); } });
-      list.addEventListener('pointerleave', () => { for (const el of items) { el.querySelector('.beat').style.setProperty('--m', 1); el.classList.remove('big'); } });
+      const list = $('#fab-list'), curve = (x) => x * x * (3 - 2 * x), swell = items.filter(el => el.dataset.sec);
+      list.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; for (const el of swell) { const r = el.getBoundingClientRect(), d = Math.abs(e.clientY - (r.top + r.height / 2)), m = 1 + 0.7 * curve(clamp(1 - d / 64)); el.querySelector('.beat').style.setProperty('--m', m.toFixed(3)); el.classList.toggle('big', m > 1.3); } });
+      list.addEventListener('pointerleave', () => { for (const el of swell) { el.querySelector('.beat').style.setProperty('--m', 1); el.classList.remove('big'); } });
       // on touch there is no hover, so names show whenever the rail is open
       if (matchMedia('(hover: none)').matches) items.forEach(el => el.classList.add('big'));
       fab.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(el); }); el.addEventListener('focus', () => show(el)); el.addEventListener('pointerleave', () => tip.classList.remove('on')); el.addEventListener('blur', () => tip.classList.remove('on')); });
@@ -3632,7 +3646,7 @@
         try {
           const [THREE, buf] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js'), fetch('Experiments/OpenFlexure/scope-parts.bin').then(r => { if (!r.ok) throw new Error('parts ' + r.status); return r.arrayBuffer(); })]);
           R = build(THREE, buf); mount.classList.remove('shimmer'); kick();
-        } catch (err) { console.warn('Microscope unavailable:', err.message); sec.classList.add('no3d'); mount.classList.remove('shimmer'); }
+        } catch (err) { console.warn('Microscope unavailable:', err.message); sec.classList.add('no3d'); if (document.createElement('canvas').getContext('webgl2')) sec.querySelector('.fallback').textContent = 'This drawing could not load.'; mount.classList.remove('shimmer'); }
       }
       new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !started) start(); if (near) kick(); }, { rootMargin: '100% 0px' }).observe(sec);
       addEventListener('scroll', () => { if (near) kick(); }, { passive: true });
@@ -3658,7 +3672,7 @@
           R = build(THREE, ek, three);
           mount.classList.remove('shimmer');
           render();
-        } catch (err) { console.warn('3D scene unavailable:', err.message); sec.classList.add('no3d'); mount.classList.remove('shimmer'); }
+        } catch (err) { console.warn('3D scene unavailable:', err.message); sec.classList.add('no3d'); if (document.createElement('canvas').getContext('webgl2')) sec.querySelector('.fallback').textContent = 'This scene could not load.'; mount.classList.remove('shimmer'); }
       }
       function build(THREE, ek, three) {
         // The story is one ExplainerKit timeline. Each book and the ball is a scene group; their falls are tracks,
