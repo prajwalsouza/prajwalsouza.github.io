@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "vendor": {
+    "grandlight/vendor/three.core.js": {
+      "url": "assets/vendor/three.core.9edde002.js",
+      "bytes": 1458113,
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+    },
+    "grandlight/vendor/three.module.js": {
+      "url": "assets/vendor/three.module.19040bb6.js",
+      "bytes": 662804,
+      "sha256": "19040bb6b20f3f1b24a293d7b991ed801ba1169cda7e3b413dc22e04fea8282b"
+    }
+  },
+  "core": {
+    "url": "assets/core/app-core.7b8699e6.json",
+    "bytes": 78583,
+    "sha256": "7b8699e6f8efb95de30301c9370fa317d8ab4e3097159f9dd2c04e823a0727e6"
+  },
+  "songs": {
+    "mighty-to-save": {
+      "url": "assets/songs/mighty-to-save.d08a48f5.json",
+      "bytes": 1845568,
+      "sha256": "d08a48f5d76f603b8c72f8fc6e2518ba810f067946fd22e3210e93fdd03bfc25",
+      "title": "Mighty to Save"
+    }
+  },
+  "audio": {},
+  "themeEngine": {
+    "url": "assets/core/theme-engine.7844d390.js",
+    "bytes": 15479,
+    "sha256": "7844d390687e84cda19dc22c8d7780347235e9fa837d9680f9db336679df6a6f"
+  },
+  "performance": {
+    "mighty-to-save": {
+      "url": "media/mighty-to-save-19c637f96e91.mp3",
+      "sha256": "19c637f96e917d41121ec783cf82c7d43eab34cfc9d4abcf08267c6ab37c4004",
+      "bytes": 11448333,
+      "streaming": true
+    }
+  }
+}
